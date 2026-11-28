@@ -135,25 +135,31 @@ footer a{margin:0 .4rem}
 <footer><p>© <span id="yr"></span> Kivoya Ecclessiah Ministries International · Nairobi, Kenya</p>
 <p><a href="https://www.youtube.com/channel/UCR3VW12inO6PcWuyEwEvpxg" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61570920526854" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/254705048844" target="_blank" rel="noopener">WhatsApp</a><a href="http://kivoya-ecclessiah-ministry-store.myshopify.com" target="_blank" rel="noopener">Store</a></p></footer>
 <script>
-var LEADERS={top:[["Founder","Pastor Joshua M. Kivoya"],["Pioneer","Christine Rachael Kivoya"]],
-admin:[["Administrator","Mr Ngao (MC Stero)"]],
-mgmt:[["Chief Executive Officer (CEO)","Name to be added"],["Director","Name to be added"],["Director, Programmes","Name to be added"]],
-com:[["Committee Chair","Name to be added"],["Committee Secretary","Name to be added"],["Committee Treasurer","Name to be added"],["Committee Member","Name to be added"]]};
-var DEPTS=[["Pastoral &amp; Discipleship","Teaching, prayer, mentorship and follow-up."],["Theology School","Certificates, diplomas and degrees."],["Girls’ Dignity Outreach","Sanitary pads and care for girls."],["Children’s Homes Support","Support to 20+ homes in Nairobi."],["Financial Empowerment","Stewardship, workshops, enterprise."],["Publications &amp; Media","Books, podcasts, video and social media."],["Online Study &amp; Technology","Digital skills and remote work."],["Counselling &amp; Family","Marriage, family and emotional care."],["Worship &amp; Music","Services and creative ministry."],["Youth &amp; Children","Next generation ministry."],["Ushering &amp; Hospitality","Welcome and care at events."],["Finance &amp; Administration","Records, accountability and compliance."]];
-function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function card(id,role,name,withBio){var d=document.createElement("div");d.className="card";
-var img=ld("p:"+id);d.innerHTML='<div class="ph">'+(img?'<img alt="'+name+'" src="'+img+'">':"Click to attach photo")+'</div><div class="role"></div><h3></h3>'+(withBio?'<div class="bio" contenteditable="true">Click to add a short bio.</div>':"");
-d.querySelector(".role").textContent=role;d.querySelector("h3").textContent=name;
-var inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;d.appendChild(inp);
-var ph=d.querySelector(".ph");ph.onclick=function(){inp.click()};
-inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);var u=c.toDataURL("image/jpeg",.8);ph.innerHTML='<img alt="" src="'+u+'">';sv("p:"+id,u)};im.src=r.result};r.readAsDataURL(f)};
-if(withBio){var b=d.querySelector(".bio"),sb=ld("b:"+id);if(sb)b.textContent=sb;b.oninput=function(){sv("b:"+id,b.textContent)}}
-return d}
-["top","admin","mgmt","com"].forEach(function(g){var el=document.getElementById("g-"+g);LEADERS[g].forEach(function(p,i){el.appendChild(card(g+i,p[0],p[1],true))})});
-var gd=document.getElementById("g-dep");DEPTS.forEach(function(d,i){var c=document.createElement("div");c.className="card";c.innerHTML="<h3>"+d[0]+"</h3><p>"+d[1]+'</p><div class="role">Head: to be added</div>';gd.appendChild(c)});
-var gg=document.getElementById("g-gal");for(var i=0;i<6;i++)gg.appendChild(card("gal"+i,"Outreach","Photo "+(i+1),false));
-var views=["home","about","leadership","departments","girls","homes","books","learn","give","contact"];
+var LEADERS = {
+  founder: {
+    name: "Pastor Joshua M. Kivoya",
+    role: "Founder & Senior Pastor",
+    photo: "my profile photo.jpg",
+    bio: "Pastor Joshua M. Kivoya is the Founder of Kivoya Ecclessiah Ministries International (KEMI), based in Nairobi, Kenya. A passionate teacher of the Gospel, author, and digital educator, he is dedicated to spiritual transformation and holistic community empowerment. Through KEMI, he leads initiatives supporting over 20 children's homes, championing the Girls' Dignity Outreach, and equipping believers through structured theological education, mentorship, and practical stewardship."
+  }
+};
+
+var DEPTS = [
+  {
+    dept: "Department Name 1",
+    desc: "Department description here.",
+    head: "To be added",
+    photo: "",
+    bio: ""
+  },
+  {
+    dept: "Department Name 2",
+    desc: "Department description here.",
+    head: "To be added",
+    photo: "",
+    bio: ""
+  }
+];
 function route(){var h=location.hash.replace("#","");if(views.indexOf(h)<0)h="home";views.forEach(function(v){document.getElementById("v-"+v).classList.toggle("on",v===h)});
 document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
