@@ -164,6 +164,27 @@ var LEADERS = {
   ]
 };
 
+var LEADERS = {
+  top: [
+    ["Founder", "Pastor Joshua M. Kivoya", "my profile photo.jpg", "Pastor Joshua M. Kivoya is the Founder of Kivoya Ecclessiah Ministries International (KEMI), based in Nairobi, Kenya. A passionate teacher of the Gospel, author, and digital educator, he is dedicated to spiritual transformation and holistic community empowerment. Through KEMI, he leads initiatives supporting over 20 children's homes, championing the Girls' Dignity Outreach, and equipping believers through structured theological education, mentorship, and practical stewardship."],
+    ["Pioneer", "Christine Rachael Kivoya", "rachael office director.jpeg", "Christine Rachael Kivoya is a Pioneer of Kivoya Ecclessiah Ministries International (KEMI) and the leader of the Girls’ Dignity Outreach department. With a deep passion for empowering young women and serving underserved communities in Nairobi, she champions sanitary supply distribution, hygiene education, and holistic mentorship to keep girls in school and restore their confidence."]
+  ],
+  admin: [
+    ["Administrator", "Mr Ngao (MC Stero)", "DERRICK NGAO MC STERO.jpg", ""]
+  ],
+  mgmt: [
+    ["Chief Executive Officer (CEO)", "Name to be added", "", ""],
+    ["Director", "Name to be added", "", ""],
+    ["Director, Programmes", "Name to be added", "", ""]
+  ],
+  com: [
+    ["Committee Chair", "Name to be added", "", ""],
+    ["Committee Secretary", "Name to be added", "", ""],
+    ["Committee Treasurer", "Name to be added", "", ""],
+    ["Committee Member", "Name to be added", "", ""]
+  ]
+};
+
 var DEPTS = [
   ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua M. Kivoya", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua M. Kivoya, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Kivoya Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
   ["Theology School", "Certificates, diplomas and degrees.", "Head: Prof. Bishop Mulwa (PhD)", "bishop mulwa profile photo.jpeg", "A distinguished professor holding a PhD in Theology and lecturing at GRC Theology Campus in Nairobi, Bishop Mulwa leads the Theology School with deep biblical scholarship and academic excellence. He equips emerging ministers, pastors, and church leaders through structured certificate, diploma, and degree programs grounded in sound doctrine and practical ministry."],
@@ -179,14 +200,20 @@ var DEPTS = [
   ["Ushering & Hospitality", "Welcome and care at events.", "Head: Janet Ndinda", "janet profile photo.jpeg", "Under the warm and attentive leadership of Janet Ndinda, the Ushering & Hospitality Department ensures every guest, member, and visitor experiences genuine welcome, order, and care at ministry services and events. She coordinates hospitality teams to create a comforting, joyful, and well-organized environment where everyone feels at home."],
   ["Finance & Administration", "Records, accountability and compliance.", "Head: Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist, and CFFE module 2 qualification and bringing over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu leads the Finance & Administration Department with strong financial discipline and operational rigor. He oversees accurate record-keeping, accountability, and compliance so ministry resources are managed transparently and faithfully."],
   ["Communication & Customer Care", "Member support, inquiries and clear communication.", "Head: Madam Terry (Safaricom Branch Manager)", "terry profile photo.jpeg", "Drawing on her extensive background in Safaricom customer care and her leadership experience as a Safaricom branch manager, Madam Terry brings high-level communication skills, service excellence, and operational order to the Communication & Customer Care Department. She oversees member inquiries, community responsiveness, and clear ministry communication so every person feels heard, valued, and supported."],
-["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpeg", "Holding a degree in Information Technology alongside extensive experience serving Simpetex Company and Sonford Limited as both Chief Accountant and Auditor, Mr. Geoffrey Onditi brings strong technical and financial oversight to the Auditor General Department. He oversees internal audits, financial integrity, and governance standards to ensure transparency, accountability, and stewardship across the ministry."],
-["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Kivoya", "", "Under the leadership of Michael Kivoya, the Events Organizer Department plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events with clarity and order. He oversees logistics, scheduling, and venue coordination so every gathering runs smoothly and creates a welcoming, impactful experience for attendees."],
-["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Holding a Diploma in Sales and Marketing and bringing valuable industry experience from working as a sales marketer with both Safaricom and KCB Bank, Ruth Mwende leads the Sales & Marketing Department with strong communication and outreach expertise. She drives ministry visibility, strategic partnerships, and community engagement so our programs, publications, and initiatives reach and impact more lives."],
-];
+  ["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpeg", "Holding a degree in Information Technology alongside extensive experience serving Simpetex Company and Sonford Limited as both Chief Accountant and Auditor, Mr. Geoffrey Onditi brings strong technical and financial oversight to the Auditor General Department. He oversees internal audits, financial integrity, and governance standards to ensure transparency, accountability, and stewardship across the ministry."],
+  ["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Kivoya", "michael profile photo.jpeg", "Under the leadership of Michael Kivoya, the Events Organizer Department plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events with clarity and order. He oversees logistics, scheduling, and venue coordination so every gathering runs smoothly and creates a welcoming, impactful experience for attendees."],
+  ["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Holding a Diploma in Sales and Marketing and bringing valuable industry experience from working as a sales marketer with both Safaricom and KCB Bank, Ruth Mwende leads the Sales & Marketing Department with strong communication and outreach expertise. She drives ministry visibility, strategic partnerships, and community engagement so our programs, publications, and initiatives reach and impact more lives."],
   ["Human Resource Department", "Talent management, staff welfare and organizational growth.", "Head: Tracy Meu", "tracy profile photo.jpeg", "Holding a Diploma in Information Technology and bringing four years of dedicated experience serving in Human Resources at Jaymill Company, Tracy Meu leads the Human Resource Department with strong organizational, administrative, and people-management expertise. He oversees team recruitment, staff welfare, training coordination, and workplace harmony so every department operates smoothly and effectively to fulfill the ministry’s mission."],
   ["Production Department", "Content creation, media production and resource preparation.", "Head: Madam Irene (Assisted by Ms. Faith)", "", "Led by Madam Irene—who brings a background in the clothing business—and assisted by Ms. Faith, who also has experience in the clothing business, the Production Department oversees practical planning, resource preparation, and quality execution. Together they coordinate workflows and production details to support the ministry's media, outreach, and programs with consistency and excellence."]
-function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+];
+
+function ld(k) {
+  try { return localStorage.getItem(k); } catch (e) { return null; }
+}
+
+function sv(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) {}
+}
 
 function card(id, role, name, withBio, defaultPhoto, defaultBio) {
   var d = document.createElement("div");
@@ -231,42 +258,56 @@ function card(id, role, name, withBio, defaultPhoto, defaultBio) {
 
 ["top", "admin", "mgmt", "com"].forEach(function(g) {
   var el = document.getElementById("g-" + g);
-  LEADERS[g].forEach(function(p, i) {
-    el.appendChild(card(g + i, p[0], p[1], true, p[2], p[3]));
-  });
+  if (el) {
+    LEADERS[g].forEach(function(p, i) {
+      el.appendChild(card(g + i, p[0], p[1], true, p[2], p[3]));
+    });
+  }
 });
 
 var gd = document.getElementById("g-dep");
-DEPTS.forEach(function(d, i) {
-  var c = card("dep" + i, d[2], d[0], true, d[3], d[4]);
-  var desc = document.createElement("p");
-  desc.textContent = d[1];
-  c.insertBefore(desc, c.querySelector(".bio"));
-  gd.appendChild(c);
-});
+if (gd) {
+  DEPTS.forEach(function(d, i) {
+    var c = card("dep" + i, d[2], d[0], true, d[3], d[4]);
+    var desc = document.createElement("p");
+    desc.textContent = d[1];
+    c.insertBefore(desc, c.querySelector(".bio"));
+    gd.appendChild(c);
+  });
+}
 
 var gg = document.getElementById("g-gal");
-for (var i = 0; i < 6; i++) gg.appendChild(card("gal" + i, "Outreach", "Photo " + (i + 1), false, "", ""));
+if (gg) {
+  for (var i = 0; i < 6; i++) gg.appendChild(card("gal" + i, "Outreach", "Photo " + (i + 1), false, "", ""));
+}
 
 var views = ["home", "about", "leadership", "departments", "girls", "homes", "books", "learn", "give", "contact"];
 function route() {
   var h = location.hash.replace("#", "");
   if (views.indexOf(h) < 0) h = "home";
-  views.forEach(function(v) { document.getElementById("v-" + v).classList.toggle("on", v === h); });
-  document.querySelectorAll("#nav a").forEach(function(a) { a.classList.toggle("on", a.getAttribute("href") === "#" + h); });
+  views.forEach(function(v) {
+    var sec = document.getElementById("v-" + v);
+    if (sec) sec.classList.toggle("on", v === h);
+  });
+  document.querySelectorAll("#nav a").forEach(function(a) {
+    a.classList.toggle("on", a.getAttribute("href") === "#" + h);
+  });
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 route();
-document.getElementById("yr").textContent = new Date().getFullYear();
-document.getElementById("cf").onsubmit = function(e) {
-  e.preventDefault();
-  var t = "Hello KEMI. I am " + cn.value + " (" + ce.value + "). Topic: " + ct.value + ". " + cm.value;
-  window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
-};
+
+var yr = document.getElementById("yr");
+if (yr) yr.textContent = new Date().getFullYear();
+
+var cf = document.getElementById("cf");
+if (cf) {
+  cf.onsubmit = function(e) {
+    e.preventDefault();
+    var t = "Hello KEMI. I am " + cn.value + " (" + ce.value + "). Topic: " + ct.value + ". " + cm.value;
+    window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
+  };
+}
 </script>
 </body>
 </html>
-document.getElementById("yr").textContent=new Date().getFullYear();
-document.getElementById("cf").onsubmit=function(e){e.preventDefault();var t="Hello KEMI. I am "+cn.value+" ("+ce.value+"). Topic: "+ct.value+". "+cm.value;window.open("https://wa.me/254705048844?text="+encodeURIComponent(t),"_blank")};
-</script></body></html>
