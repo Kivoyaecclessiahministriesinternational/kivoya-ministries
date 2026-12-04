@@ -433,13 +433,40 @@ function route() {
     var sec = document.getElementById("v-" + v);
     if (sec) sec.classList.toggle("on", v === h);
   });
-  document.querySelectorAll("#nav a").forEach(function(a) {
+ document.querySelectorAll("#nav a").forEach(function(a) {
     a.classList.toggle("on", a.getAttribute("href") === "#" + h);
   });
   window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", route);
+
+var givingBoxHTML = '<div id="ministry-giving-box" style="margin-top:1rem;padding:1rem;border:1px solid #d1d5db;border-radius:10px;background:#f9fafb;color:#111827">' +
+  '<h3 style="margin-top:0">Support &amp; Buy Pads Details</h3>' +
+  '<p style="margin:0.35rem 0"><strong>ABSA Bank Account:</strong> 2053834739</p>' +
+  '<p style="margin:0.35rem 0"><strong>M-Pesa Till Number:</strong> 3183707</p>' +
+  '<p style="margin:0.35rem 0"><strong>M-Pesa / Sendwave / Remitly:</strong> +254705048844</p>' +
+  '<a class="btn" href="https://wa.me/254705048844?text=Hello%2C%20I%20would%20like%20to%20confirm%20support%20or%20pad%20donation" target="_blank" rel="noopener">Confirm on WhatsApp</a>' +
+  '</div>';
+
+function renderGivingDetails() {
+  ["v-give", "v-girls"].forEach(function(id) {
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    if (id === "v-give") {
+      sec.style.display = "block";
+      sec.classList.add("active");
+    }
+    if (!sec.querySelector("#ministry-giving-box")) {
+      sec.insertAdjacentHTML("beforeend", givingBoxHTML);
+    }
+  });
+}
+
+window.addEventListener("hashchange", function() {
+  route();
+  renderGivingDetails();
+});
 route();
+renderGivingDetails();
 
 var yr = document.getElementById("yr");
 if (yr) yr.textContent = new Date().getFullYear();
@@ -452,6 +479,6 @@ if (cf) {
     window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
   };
 }
-</script>
+</script> 
 </body>
 </html>
