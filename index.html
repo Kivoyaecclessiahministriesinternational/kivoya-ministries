@@ -1,358 +1,764 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ecclessiah Ministries International</title>
-<style>
-:root{--bg:#fbf8f2;--sf:#fff;--tx:#1d2433;--mu:#5b6475;--ac:#1f3a6e;--ac2:#b8862b;--bd:#e3dccd;--ac-tx:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--sf:#1b2030;--tx:#eceef4;--mu:#a3abbd;--ac:#8fb0f0;--ac2:#e0b45a;--bd:#2c3347;--ac-tx:#12151c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12151c;--sf:#1b2030;--tx:#eceef4;--mu:#a3abbd;--ac:#8fb0f0;--ac2:#e0b45a;--bd:#2c3347;--ac-tx:#12151c;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Georgia,"Times New Roman",serif}
-h1,h2,h3,nav,button,.btn,label{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--ac)}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--sf);border-bottom:1px solid var(--bd);z-index:5}
-.bar{max-width:1080px;margin:auto;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.logo{font:700 1rem system-ui,sans-serif;color:var(--ac);text-decoration:none;letter-spacing:.03em}
-.logo small{display:block;font-weight:400;color:var(--mu);font-size:.7rem;letter-spacing:.08em}
-nav{display:flex;gap:.2rem;flex-wrap:wrap;margin-left:auto}
-nav a{padding:.35rem .6rem;border-radius:6px;text-decoration:none;color:var(--tx);font-size:.88rem}
-nav a.on,nav a:hover{background:var(--ac);color:var(--ac-tx)}
-main{max-width:1080px;margin:auto;padding:1.5rem 1rem 3rem}
-.view{display:none}.view.on{display:block}
-.hero{background:linear-gradient(135deg,var(--ac),#0f2347);color:#fff;border-radius:14px;padding:2.5rem 1.5rem;margin-bottom:1.5rem}
-.hero h1{margin:0 0 .5rem;font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.15}
-.hero p{max-width:640px;opacity:.92}
-.btn{display:inline-block;background:var(--ac2);color:#1d1400;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none;font-weight:600;border:0;cursor:pointer;margin:.3rem .4rem .3rem 0;font-size:.95rem}
-.btn.o{background:transparent;border:1px solid currentColor;color:inherit}
-h2{color:var(--ac);margin:1.6rem 0 .6rem}h3{margin:.2rem 0 .3rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:1rem}
-.card p{margin:.3rem 0;color:var(--mu);font-size:.93rem}
-.stat{font:700 2rem system-ui;color:var(--ac2)}
-.ph{width:100%;aspect-ratio:1;border-radius:10px;background:var(--bg);border:2px dashed var(--bd);display:flex;align-items:center;justify-content:center;color:var(--mu);font:.8rem system-ui;text-align:center;overflow:hidden;cursor:pointer;margin-bottom:.6rem}
-<a class="logo" href="#home">ECCLESSIAH MINISTRIES<small>INTERNATIONAL</small></a>
-.role{color:var(--ac2);font:600 .78rem system-ui;text-transform:uppercase;letter-spacing:.06em}
-.bio{min-height:3.2rem;outline:none;border-radius:6px;padding:.2rem;font-size:.92rem;color:var(--mu)}
-.bio:focus{background:var(--bg)}
-.tier{margin:1.6rem 0 .5rem;font:600 .8rem system-ui;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
-form{display:grid;gap:.7rem;max-width:520px}
-input,textarea,select{width:100%;padding:.6rem;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit}
-.note{background:var(--sf);border-left:4px solid var(--ac2);padding:.7rem 1rem;border-radius:6px;font-size:.88rem;color:var(--mu);margin:1rem 0}
-footer{border-top:1px solid var(--bd);background:var(--sf);padding:1.5rem 1rem;text-align:center;color:var(--mu);font-size:.85rem}
-footer a{margin:0 .4rem}
-</style></head><body>
-<header><div class="bar"><a class="logo" href="#home">KIVOYA ECCLESSIAH MINISTRIES<small>INTERNATIONAL</small></a>
-<nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#leadership">Leadership</a><a href="#departments">Departments</a><a href="#girls">Girls’ Dignity</a><a href="#homes">Children’s Homes</a><a href="#books">Books</a><a href="#learn">School &amp; Learning</a><a href="#give">Give</a><a href="#contact">Contact</a></nav></div></header>
-<main>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kivoya Ecclessiah Ministries International</title>
+  <meta name="description" content="Transforming lives spiritually, financially and socially through the Word of God — John 10:10. Based in Nairobi, Kenya.">
+  
+  <!-- Browser Tab Favicon & Link Preview Image (WhatsApp / Facebook) -->
+  <link rel="icon" type="image/png" href="Ecclessiah Ministries International Logo.png">
+  <meta property="og:title" content="Kivoya Ecclessiah Ministries International">
+  <meta property="og:description" content="For Spiritual Growth, Financial Growth and Social and Relationship Balance — John 10:10">
+  <meta property="og:image" content="Ecclessiah Ministries International Logo.png">
+  <meta property="og:type" content="website">
 
-<section class="view" id="v-home">
-<div class="hero"><h1>A platform for spiritual, social and financial growth and support</h1>
-<p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
-<a class="btn" href="#give">Support the ministry</a><a class="btn o" href="#about">Who we are</a></div>
-<div class="grid">
-<div class="card"><div class="stat">20+</div><h3>Children’s homes</h3><p>Supported across Nairobi. <a href="#homes">See the work</a></p></div>
-<div class="card"><div class="stat">♥</div><h3>Girls’ Dignity Initiative</h3><p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more</a></p></div>
-<div class="card"><div class="stat">12</div><h3>Departments</h3><p>Worship, discipleship, outreach, education and more. <a href="#departments">Explore</a></p></div>
-<div class="card"><div class="stat">✎</div><h3>Books &amp; publications</h3><p>Titles by Pastor Joshua M. Kivoya. <a href="#books">Browse</a></p></div>
-</div>
-<h2>What we do</h2>
-<div class="grid">
-<div class="card"><h3>Spiritual growth</h3><p>Sound biblical teaching, prayer and discipleship.</p></div>
-<div class="card"><h3>Financial empowerment</h3><p>Biblical stewardship, workshops and business insight.</p></div>
-<div class="card"><h3>Social &amp; relationship growth</h3><p>Christ-centred guidance for marriages, leadership and family.</p></div>
-</div></section>
-
-<section class="view" id="v-about">
-<h2>About us</h2>
-<p>Kivoya Ecclessiah Ministries International exists to bridge timeless biblical truth with practical life transformation. We minister to the whole person: spirit, mind and livelihood, reaching families and communities.</p>
-<div class="grid"><div class="card"><h3>Our vision</h3><p>Transforming lives spiritually, financially and socially through the Word of God, raising empowered believers and restoring dignity in communities.</p></div>
-<div class="card"><h3>Our mission</h3><p>To equip individuals and families with biblical truth, practical financial and relationship wisdom, transformative publications, and compassionate outreach.</p></div>
-<div class="card"><h3>Our values</h3><p>Faith, integrity, compassion, stewardship, excellence.</p></div></div>
-<h2>Founder’s message</h2>
-<p>Pastor Joshua  is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership</a>.</p>
-</section>
-<p>Ecclessiah Ministries International exists to bridge timeless biblical truth with practical life transformation. We minister to the whole person: spirit, mind and livelihood, reaching families and communities.</p>
-<section class="view" id="v-leadership">
-<h2>Leadership &amp; management</h2>
-<p>Click a photo box to attach a photo, and click a bio to edit it. Entries are saved in this browser.</p>
-<div class="tier">Founder &amp; pioneer</div><div class="grid" id="g-top"></div>
-<div class="tier">Administration</div><div class="grid" id="g-admin"></div>
-<div class="tier">Management</div><div class="grid" id="g-mgmt"></div>
-<div class="tier">Committee</div><div class="grid" id="g-com"></div>
-<div class="note">Add or remove committee members by duplicating a card entry in the page’s LEADERS list.</div>
-</section>
-
-<section class="view" id="v-departments">
-<h2>Departments</h2>
-<div class="grid" id="g-dep">
-  <div class="card">
-    <div class="ph"><img src="my profile photo.jpg" alt="Pastor Joshua Musyoka "></div>
-    <div class="role">Headed by: Pastor Joshua Musyoka</div>
-    <h3>Pastoral &amp; Discipleship</h3>
-    <p><strong>Focus:</strong> Teaching, prayer, mentorship and follow-up.</p>
-    <p>Under the leadership of Pastor Joshua M. Kivoya, this department ensures every member is known, prayed for, and spiritually equipped. Through structured discipleship programs and personal follow-up, we help believers grow from new converts into mature, grounded leaders.</p>
-  </div>
-</div></section>
-
-<section class="view" id="v-girls">
-<div class="hero"><h1>Girls’ Dignity &amp; Outreach Initiative</h1><p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
-<a class="btn" href="#give">Donate pads</a><a class="btn o" href="#contact">Volunteer</a></div>
-<p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, care essentials and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
-<div class="grid"><div class="card"><h3>Distribution</h3><p>Pad packs and hygiene kits delivered in communities and schools.</p></div>
-<div class="card"><h3>Mentorship</h3><p>Girls’ talks on dignity, health and purpose.</p></div>
-<div class="card"><h3>Partnerships</h3><p>Schools, children’s homes, businesses and churches.</p></div></div>
-<h2>How you can help</h2>
-<p>Sponsor a pack, buy pads, or volunteer for a distribution day using any of the options below or <a href="#contact">contact us</a>.</p>
-<div class="card" style="max-width:520px;margin-top:1rem">
-  <h3>Buy Pads / Direct Giving Details</h3>
-  <p><strong>ABSA Bank Account:</strong> 2053834739</p>
-  <p><strong>M-Pesa Till Number:</strong> 3183707</p>
-  <p><strong>M-Pesa / Sendwave / Remitly:</strong> +254705048844</p>
-  <a class="btn" href="https://wa.me/254705048844?text=Hello%2C%20I%20would%20like%20to%20support%20the%20Girls'%20Dignity%20Initiative" target="_blank" rel="noopener">Confirm via WhatsApp</a>
-</div>
-</section>
-<section class="view" id="v-homes">
-<h2>Children’s homes support</h2>
-<p>The ministry supports over 20 children’s homes within Nairobi through food, school needs, hygiene supplies, mentorship and prayer.</p>
-<div class="grid"><div class="card"><h3>Essentials</h3><p>Food, clothing and hygiene supplies.</p></div><div class="card"><h3>Education</h3><p>School needs and mentorship.</p></div><div class="card"><h3>Care</h3><p>Visits, counselling and spiritual support.</p></div></div>
-<h2>Gallery</h2><p style="color:var(--mu)">Attach outreach photos (saved in this browser).</p>
-<div class="grid" id="g-gal"></div>
-<p><a class="btn" href="#give">Support a home</a></p></section>
-
-<section class="view" id="v-books">
-  <h2>Books &amp; publications</h2>
-  <p>Transformative books, devotionals and practical guides by Pastor Joshua on faith, discipleship and funding.</p>
-  <a class="btn" href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">View All My Books on Amazon</a>
-  <a class="btn o" style="color:var(--ac)" href="https://mcjackmaster.com" target="_blank" rel="noopener">Visit mcjackmaster.com</a>
-</section>
-
-<section class="view" id="v-learn">
-  <h2>Theology school &amp; learning</h2>
-  <div class="grid">
-    <div class="card"><h3>Theology School</h3><p>Structured theological studies with Certificates, Diplomas, Degrees, Master’s and PhD pathways.</p></div>
-    <div class="card"><h3>Online study &amp; technology</h3><p>Digital skills, AI tools, free learning platforms and legitimate remote work.</p></div>
-    <div class="card"><h3>Counselling</h3><p>Faith-grounded guidance for personal, relational and emotional wellbeing.</p></div>
-  </div>
-  <p><a class="btn" href="#contact">Enquire to enrol</a></p>
-</section>
-
-<section class="view" id="v-give">
-  <h2>Support the ministry</h2>
-  <p>Your generosity helps us share the Gospel, supply pads to girls, support children’s homes and produce free teaching resources. Partner through prayer, volunteering or giving.</p>
-  <div class="grid">
-    <p>© <span id="yr"></span> Ecclessiah Ministries International · Nairobi, Kenya</p>
-    <div class="card"><h3>Donate pads</h3><p>Pad packs for the Girls’ Dignity Initiative.</p><a class="btn" href="#contact">Arrange a donation</a></div>
-    <div class="card"><h3>Volunteer</h3><p>Outreach, media, teaching, distribution.</p><a class="btn" href="#contact">Join us</a></div>
-  </div>
-</section>
-
-<section class="view" id="v-contact">
-  <h2>Contact us</h2>
-  <p>Prayer requests, partnership, outreach or enrolment: send us a message.</p>
-  <form id="cf">
-    <input id="cn" placeholder="Your name" required>
-    <input id="ce" placeholder="Phone or email" required>
-    <select id="ct">
-      <option>Prayer request</option>
-      <option>Partnership</option>
-      <option>Girls’ Dignity donation</option>
-      <option>Children’s home support</option>
-      <option>Theology school</option>
-      <option>Other</option>
-    </select>
-    <textarea id="cm" rows="4" placeholder="Your message" required></textarea>
-    <button class="btn" type="submit">Send via WhatsApp</button>
-  </form>
-  <p>Nairobi, Kenya · WhatsApp <a href="https://wa.me/254705048844">+254 705 048 844</a></p>
-</section>
-</main>
-
-<footer>
-  <p>© <span id="yr"></span> Kivoya Ecclessiah Ministries International · Nairobi, Kenya</p>
-  <p>
-    <a href="https://www.youtube.com/channel/UCR3VW12inO6PcWuyEwEvpxg" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.facebook.com/profile.php?id=61570920526854" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://wa.me/254705048844" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">Amazon Books</a>
-  </p>
-</footer>
-
-<script>
-var LEADERS = {
-  top: [
-    ["Founder", "Pastor Joshua Musyoka", "my profile photo.jpg", "Pastor Joshua is the Founder of Kivoya Ecclessiah Ministries International (KEMI), based in Nairobi, Kenya. A passionate teacher of the Gospel, author, and digital educator, he is dedicated to spiritual transformation and holistic community empowerment. Duties: Casts the overarching spiritual and strategic vision of the ministry, provides pastoral oversight, leads apostolic teaching and broadcasting, and mentors leaders across all departments."],
-    ["Pioneer", "Christine Rachael", "rachael office director.jpeg", "Christine Rachael is a Pioneer of Kivoya Ecclessiah Ministries International (KEMI) and the leader of the Girls’ Dignity Outreach department. With a deep passion for empowering young women and serving underserved communities in Nairobi, she champions sanitary supply distribution, hygiene education, and holistic mentorship. Duties: Co-pioneers ministry initiatives, spearheads community mobilization and women's empowerment programs, and guides foundational outreach strategies."]
-  ],
-  admin: [
-    ["Administrator", "Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist and CFFE Module 2 qualification alongside over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu brings strong organizational discipline and financial rigor to EMI. Duties: Oversees daily administrative operations, manages official ministry records and compliance, coordinates internal logistics, and ensures transparent resource administration."]
-  ],
-  mgmt: [
-    ["Chief Executive Officer (CEO)", "Christine Rachael", "rachael office director.jpeg", "Serving as Chief Executive Officer, Christine Rachael leads the executive direction and operational execution of Ecclessiah Ministries International. Duties: Directs overall organizational operations, translates ministry vision into actionable programs, builds strategic partnerships, and oversees day-to-day management across all operational units."],
-    ["Director", "Pastor Joshua Musyoka", "my profile photo.jpg", "As Director of KEMI, Pastor Joshua provides executive guidance, governance oversight, and strategic alignment for the ministry's local and international initiatives. Duties: Guides long-term strategic planning, approves major ministry policies and publications, oversees leadership development, and represents the ministry in key partnerships."],
-    ["Director, Programmes", "Bishop Steve", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Duties: Designs, coordinates, and supervises all ministry programs—including discipleship, theology training, conferences, and community outreach—ensuring every initiative delivers measurable spiritual and social impact."]
-  ],
-  com: [
-    ["Committee Chair", "Pamela Josphine", "pamela  josphine profile photo.jpeg", "Serving as Committee Chair, Pamela Josphine brings visionary leadership, structured coordination, and governance oversight to the executive committee. Duties: Chairs committee meetings, coordinates strategic agendas, guides policy deliberations, upholds constitutional and doctrinal alignment, and tracks the execution of committee resolutions and ministry projects."],
-    ["Committee Secretary", "Nancy Mutindi", "nancy profile photo.jpeg", "Nancy Mutindi brings strong organizational coordination and a dedicated heart for ministry service to the executive committee. Duties: Prepares meeting agendas, records and maintains official minutes, manages committee correspondence, and tracks the implementation of committee resolutions."],
-    ["Committee Treasurer", "Stacy Mukisa", "mukisa profile photo.jpeg", "Stacy Mukisa serves on the executive committee with a commitment to integrity, transparency, and faithful stewardship of ministry resources. Duties: Monitors committee budgets and funds, oversees financial reporting for committee initiatives, tracks approved disbursements, and upholds financial accountability."],
-    ["Committee Member", "Pastor Geoffrey Onditi", "geofrey profile photo.jpg", "Holding a degree in Information Technology alongside extensive experience as Chief Accountant and Auditor at Simpetex Company and Sonford Limited, Pastor Geoffrey Onditi brings financial oversight and pastoral insight to the committee. Duties: Advises on governance, risk management, and financial integrity, reviews internal controls, and supports strategic committee initiatives."]
-  ]
-};
-
-var DEPTS = [
-  ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Leading the Pastoral & Discipleship department, he guides believers in sound teaching, prayer, mentorship, and personal follow-up so members grow in spiritual maturity, grounded leadership, and faithful service."],
-  ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
-  ["Theology School", "Certificates, diplomas and degrees.", "Head: Prof. Bishop Mulwa (PhD)", "bishop mulwa profile photo.jpeg", "A distinguished professor holding a PhD in Theology and lecturing at GRC Theology Campus in Nairobi, Bishop Mulwa leads the Theology School with deep biblical scholarship and academic excellence. He equips emerging ministers, pastors, and church leaders through structured certificate, diploma, and degree programs grounded in sound doctrine and practical ministry."],
-  ["Girls’ Dignity Outreach", "Sanitary pads and care for girls.", "Head: Christine Rachael", "rachael office director.jpeg", "Under the compassionate leadership of Christine Rachael, this outreach restores confidence and keeps young girls in school by providing essential sanitary supplies, hygiene education, and holistic mentorship. She is dedicated to ensuring every girl feels valued, supported, and empowered to thrive."],
-  ["Children’s Homes Support", "Support to 20+ homes in Nairobi.", "Head: Mr. Derrick Ngao (MC Stero)", "DERRICK NGAO MC STERO.jpg", "Mr. Derrick Ngao, widely known as MC Stero, leads the ministry’s hands-on outreach to over 20 children’s homes across Nairobi. Through resource mobilization, regular visits, and uplifting youth engagement, he brings practical care and lasting hope to every child served."],
-  ["Financial Supervisor", "Stewardship, workshops, enterprise.", "Head: Madam Naomi Ng'ang'a", "", "This department equips believers and community members with biblical stewardship principles, practical financial workshops, and enterprise skills. Drawing on her experience in Bank management alongside a heart for ministry, Madam Naomi brings practical financial wisdom, balance, and structure to help individuals and families build sustainable livelihoods and walk in financial freedom."],
-  ["Publications", "Books, study manuals and written resources.", "Head: Sera Vaati", "sara best profile photo.jpeg", "Under the dedicated leadership of Sera Vaati, the Publications Department oversees the writing, editing, design, and distribution of ministry books, study manuals, and discipleship resources. She ensures every publication communicates biblical truth with clarity, excellence, and lasting spiritual impact."],
-  ["Media", "Podcasts, video production and social media.", "Head: Stacy Mukisa", "mukisa profile photo.jpeg", "Led by Stacy Mukisa, the Media Department drives the ministry’s digital presence through video production, podcasts, live broadcasts, and social media outreach. Her creative direction amplifies the Gospel message and connects believers across Kenya and around the world."],
-  ["Online Study & Technology", "Digital skills and remote work.", "Head: Morris Yulluh", "morris profile photo.jpeg", "Holding a degree in Information Technology and ICT, Morris Yulluh leads the Online Study & Technology Department with strong technical expertise and practical teaching insight. He equips learners with in-demand digital skills, AI productivity tools, and legitimate remote work pathways to thrive in the modern digital economy."],
-  ["Counselling & Family", "Marriage, family and emotional care.", "Head: Abigael Maingi", "abigael profile photo.jpeg", "Under the compassionate guidance of Abigael Maingi, the Counselling & Family Department provides confidential spiritual support, premarital and marriage mentorship, and emotional care for individuals and households. She is dedicated to fostering healing, restoring healthy relationships, and building strong, Christ-centered families."],
-  ["Worship & Music", "Services and creative ministry.", "Head: Joshua Ngau", "joshua ngao profile photo.jpeg", "Under the leadership of Joshua Ngau, the Worship & Music Department coordinates spirit-filled worship services, musical excellence, and creative expressions across ministry gatherings. He mentors vocalists, instrumentalists, and creative team members to cultivate an atmosphere of authentic praise, unity, and spiritual renewal."],
-  ["Youth & Children", "Next generation ministry.", "Head: Nancy Mutindi", "nancy profile photo.jpeg", "Under the leadership of Nancy Mutindi, the Youth & Children Department nurtures the next generation in faith, character, and purpose through engaging teaching, mentorship, and age-appropriate discipleship. She is passionate about guiding young people and children to grow in Christ and step confidently into their calling."],
-  ["Ushering & Hospitality", "Welcome and care at events.", "Head: Janet Ndinda", "janet profile photo.jpeg", "Under the warm and attentive leadership of Janet Ndinda, the Ushering & Hospitality Department ensures every guest, member, and visitor experiences genuine welcome, order, and care at ministry services and events. She coordinates hospitality teams to create a comforting, joyful, and well-organized environment where everyone feels at home."],
-  ["Finance & Administration", "Records, accountability and compliance.", "Head: Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist, and CFFE module 2 qualification and bringing over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu leads the Finance & Administration Department with strong financial discipline and operational rigor. He oversees accurate record-keeping, accountability, and compliance so ministry resources are managed transparently and faithfully."],
-  ["Communication & Customer Care", "Member support, inquiries and clear communication.", "Head: Terry Wanza", "terry profile photo.jpeg", "Drawing on her extensive background in Safaricom customer care and her leadership experience as a Safaricom branch manager, Madam Terry brings high-level communication skills, service excellence, and operational order to the Communication & Customer Care Department. She oversees member inquiries, community responsiveness, and clear ministry communication so every person feels heard, valued, and supported."],
-  ["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpg", "Holding a degree in Information Technology alongside extensive experience serving Simpetex Company and Sonford Limited as both Chief Accountant and Auditor, Mr. Geoffrey Onditi brings strong technical and financial oversight to the Auditor General Department. He oversees internal audits, financial integrity, and governance standards to ensure transparency, accountability, and stewardship across the ministry."],
-  ["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Muli", "michael profile photo.jpeg", "Under the leadership of Michael Muli, the Events Organizer Department plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events with clarity and order. He oversees logistics, scheduling, and venue coordination so every gathering runs smoothly and creates a welcoming, impactful experience for attendees."],
-  ["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Holding a Diploma in Sales and Marketing and bringing valuable industry experience from working as a sales marketer with both Safaricom and KCB Bank, Ruth Mwende leads the Sales & Marketing Department with strong communication and outreach expertise. She drives ministry visibility, strategic partnerships, and community engagement so our programs, publications, and initiatives reach and impact more lives."],
-  ["Human Resource Department", "Talent management, staff welfare and organizational growth.", "Head: Tracy Meu", "tracy best profile.jpeg", "Holding a Diploma in Information Technology and bringing four years of dedicated experience serving in Human Resources at Jaymill Company, Tracy Meu leads the Human Resource Department with strong organizational, administrative, and people-management expertise. He oversees team recruitment, staff welfare, training coordination, and workplace harmony so every department operates smoothly and effectively to fulfill the ministry’s mission."],
-  ["Production Department", "Content creation, media production and resource preparation.", "Head: Madam Irene (Assisted by Ms. Faith)", "irene profile photo.jpeg", "Led by Madam Irene—who brings a background in the clothing business—and assisted by Ms. Faith, who also has experience in the clothing business, the Production Department oversees practical planning, resource preparation, and quality execution. Together they coordinate workflows and production details to support the ministry's media, outreach, and programs with consistency and excellence."],
-  ["Projects Manager", "Project planning, investment management and supervision.", "Head: Pamela Josphine", "pamela  josphine profile photo.jpeg", "Under the dedicated leadership of Pamela Josphine, the Projects Manager Department oversees the planning, execution, and monitoring of strategic ministry projects and sustainable investments. She manages investment initiatives, supervises resource allocation, and ensures long-term growth and accountability across all development ventures so the ministry’s mission expands with stability and lasting impact."]
-];
-
-function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
-function card(id, role, name, withBio, defaultPhoto, defaultBio) {
-  var d = document.createElement("div");
-  d.className = "card";
-  var img = ld("p:" + id) || defaultPhoto;
-  d.innerHTML = '<div class="ph">' + (img ? '<img alt="' + name + '" src="' + img + '">' : "Click to attach photo") + '</div><div class="role"></div><h3></h3>' + (withBio ? '<div class="bio" contenteditable="true">Click to add a short bio.</div>' : "");
-  d.querySelector(".role").textContent = role;
-  d.querySelector("h3").textContent = name;
-
-  var inp = document.createElement("input");
-  inp.type = "file";
-  inp.accept = "image/*";
-  inp.hidden = true;
-  d.appendChild(inp);
-
-  var ph = d.querySelector(".ph");
-  ph.onclick = function() { inp.click(); };
-  inp.onchange = function() {
-    var f = inp.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function() {
-      var im = new Image();
-      im.onload = function() {
-        var c = document.createElement("canvas");
-        var s = Math.min(1, 500 / Math.max(im.width, im.height));
-        c.width = im.width * s;
-        c.height = im.height * s;
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-        var u = c.toDataURL("image/jpeg", 0.8);
-        ph.innerHTML = '<img alt="" src="' + u + '">';
-        sv("p:" + id, u);
-      };
-      im.src = r.result;
-    };
-    r.readAsDataURL(f);
-  };
-
-  if (withBio) {
-    var b = d.querySelector(".bio");
-    var sb = ld("b:" + id) || defaultBio;
-    if (sb) b.textContent = sb;
-    b.oninput = function() { sv("b:" + id, b.textContent); };
-  }
-  return d;
-}
-
-["top", "admin", "mgmt", "com"].forEach(function(g) {
-  var el = document.getElementById("g-" + g);
-  if (el) {
-    LEADERS[g].forEach(function(p, i) {
-      el.appendChild(card(g + i, p[0], p[1], true, p[2], p[3]));
-    });
-  }
-});
-
-var gd = document.getElementById("g-dep");
-if (gd) {
-  gd.innerHTML = "";
-  DEPTS.forEach(function(d, i) {
-    var c = card("dep" + i, d[2], d[0], true, d[3], d[4]);
-    var desc = document.createElement("p");
-    desc.textContent = d[1];
-    c.insertBefore(desc, c.querySelector(".bio"));
-    gd.appendChild(c);
-  });
-}
-
-var gg = document.getElementById("g-gal");
-if (gg) {
-  for (var i = 0; i < 6; i++) {
-    gg.appendChild(card("gal" + i, "Outreach", "Photo " + (i + 1), false, "", ""));
-  }
-}
-
-var views = ["home", "about", "leadership", "departments", "girls", "homes", "books", "learn", "give", "contact"];
-function route() {
-  var h = location.hash.replace("#", "");
-  if (views.indexOf(h) < 0) h = "home";
-  views.forEach(function(v) {
-    var sec = document.getElementById("v-" + v);
-    if (sec) sec.classList.toggle("on", v === h);
-  });
-  document.querySelectorAll("#nav a").forEach(function(a) {
-    a.classList.toggle("on", a.getAttribute("href") === "#" + h);
-  });
-  window.scrollTo(0, 0);
-}
-
-var givingBoxHTML = '<div id="ministry-giving-box" style="margin-top:1rem;padding:1rem;border:1px solid #d1d5db;border-radius:10px;background:#f9fafb;color:#111827">' +
-  '<h3 style="margin-top:0">Support &amp; Buy Pads Details</h3>' +
-  '<p style="margin:0.35rem 0"><strong>ABSA Bank Account:</strong> 2053834739</p>' +
-  '<p style="margin:0.35rem 0"><strong>M-Pesa Till Number:</strong> 3183707</p>' +
-  '<p style="margin:0.35rem 0"><strong>M-Pesa / Sendwave / Remitly:</strong> +254705048844</p>' +
-  '<a class="btn" href="https://wa.me/254705048844?text=Hello%2C%20I%20would%20like%20to%20confirm%20support%20or%20pad%20donation" target="_blank" rel="noopener">Confirm on WhatsApp</a>' +
-  '</div>';
-
-function renderGivingDetails() {
-  ["v-give", "v-girls"].forEach(function(id) {
-    var sec = document.getElementById(id);
-    if (sec && !sec.querySelector("#ministry-giving-box")) {
-      sec.insertAdjacentHTML("beforeend", givingBoxHTML);
+  <style>
+    :root {
+      --bg: #fbf8f2;
+      --sf: #ffffff;
+      --tx: #1d2433;
+      --mu: #5b6475;
+      --ac: #102a5c;
+      --ac2: #d49b27;
+      --bd: #e3dccd;
+      --ac-tx: #ffffff;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-  });
-}
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e131f;
+        --sf: #171e2e;
+        --tx: #eceef4;
+        --mu: #a3abbd;
+        --ac: #8fb0f0;
+        --ac2: #e5b342;
+        --bd: #2c354a;
+        --ac-tx: #0e131f;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e131f;
+      --sf: #171e2e;
+      --tx: #eceef4;
+      --mu: #a3abbd;
+      --ac: #8fb0f0;
+      --ac2: #e5b342;
+      --bd: #2c354a;
+      --ac-tx: #0e131f;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.65 Georgia, "Times New Roman", serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Subtle full-page background watermark */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("Ecclessiah Ministries International Logo.png") center center / min(75vw, 680px) no-repeat;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 0;
+    }
+    h1, h2, h3, nav, button, .btn, label {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--ac); }
 
-window.addEventListener("hashchange", function() {
-  route();
-  renderGivingDetails();
-});
-route();
-renderGivingDetails();
+    /* Header & Logo Branding */
+    header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      background: var(--sf);
+      border-bottom: 2px solid var(--ac2);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      z-index: 10;
+    }
+    .bar {
+      max-width: 1120px;
+      margin: auto;
+      padding: .55rem 1rem;
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font: 800 .98rem system-ui, sans-serif;
+      color: var(--ac);
+      text-decoration: none;
+      letter-spacing: .03em;
+    }
+    .logo img {
+      height: 44px;
+      width: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #081226;
+      padding: 2px;
+      border: 1px solid var(--ac2);
+    }
+    .logo small {
+      display: block;
+      font-weight: 600;
+      color: var(--ac2);
+      font-size: .68rem;
+      letter-spacing: .1em;
+    }
+    nav {
+      display: flex;
+      gap: .15rem;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    nav a {
+      padding: .35rem .58rem;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--tx);
+      font-size: .86rem;
+      font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    nav a.on, nav a:hover {
+      background: var(--ac);
+      color: var(--ac-tx);
+    }
 
-var yr = document.getElementById("yr");
-if (yr) yr.textContent = new Date().getFullYear();
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 1.5rem 1rem 3rem;
+      position: relative;
+      z-index: 1;
+    }
+    .view { display: none; }
+    .view.on { display: block; animation: fadeIn .35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-var cf = document.getElementById("cf");
-if (cf) {
-  cf.onsubmit = function(e) {
-    e.preventDefault();
-    var cn = document.getElementById("cn").value;
-    var ce = document.getElementById("ce").value;
-    var ct = document.getElementById("ct").value;
-    var cm = document.getElementById("cm").value;
-    var t = "Hello EMI. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
-    window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
-  };
-}
-</script>
+    /* Standalone Welcome Identity Spotlight */
+    .brand-spotlight {
+      background: radial-gradient(circle at center, #132c63 0%, #070d1a 100%);
+      border: 2px solid var(--ac2);
+      border-radius: 16px;
+      padding: 1.75rem 1.25rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(7, 13, 26, 0.25);
+    }
+    .brand-spotlight img {
+      max-width: 440px;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(212, 155, 39, 0.45);
+      margin-bottom: .9rem;
+    }
+    .brand-spotlight .welcome-tag {
+      display: inline-block;
+      background: rgba(212, 155, 39, 0.18);
+      border: 1px solid var(--ac2);
+      color: #ffd97d;
+      font: 700 .76rem system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      margin-bottom: .5rem;
+    }
+    .brand-spotlight p {
+      margin: .3rem auto 0;
+      max-width: 650px;
+      color: #e2e8f0;
+      font-size: .96rem;
+    }
+
+    /* Hero Section with Logo Image Behind It */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 42, 92, 0.90), rgba(9, 20, 46, 0.93)),
+                  url("Ecclessiah Ministries International Logo.png") center center / cover no-repeat;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 2.6rem 1.6rem;
+      margin-bottom: 1.6rem;
+      border: 1px solid rgba(212, 155, 39, 0.35);
+      box-shadow: 0 10px 25px rgba(15, 35, 71, 0.18);
+    }
+    .hero h1 {
+      margin: 0 0 .6rem;
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+      line-height: 1.18;
+    }
+    .hero p {
+      max-width: 650px;
+      opacity: .95;
+      font-size: 1.02rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--ac2);
+      color: #1a1100;
+      padding: .65rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      margin: .35rem .45rem .35rem 0;
+      font-size: .94rem;
+      transition: transform .15s, filter .15s;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .btn.o {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid currentColor;
+      color: inherit;
+    }
+
+    h2 {
+      color: var(--ac);
+      margin: 1.8rem 0 .7rem;
+      border-bottom: 2px solid var(--bd);
+      padding-bottom: .35rem;
+    }
+    h3 { margin: .2rem 0 .35rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 1.1rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    }
+    .card p {
+      margin: .35rem 0;
+      color: var(--mu);
+      font-size: .93rem;
+    }
+    .stat {
+      font: 800 2rem system-ui;
+      color: var(--ac2);
+    }
+    .ph {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 2px dashed var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mu);
+      font: .8rem system-ui;
+      text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: .65rem;
+    }
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .role {
+      color: var(--ac2);
+      font: 700 .78rem system-ui;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .bio {
+      min-height: 3.2rem;
+      outline: none;
+      border-radius: 6px;
+      padding: .25rem;
+      font-size: .92rem;
+      color: var(--mu);
+    }
+    .bio:focus { background: var(--bg); }
+    .tier {
+      margin: 1.6rem 0 .5rem;
+      font: 700 .82rem system-ui;
+      color: var(--ac);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+    form {
+      display: grid;
+      gap: .75rem;
+      max-width: 520px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: .65rem;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--sf);
+      color: var(--tx);
+      font: inherit;
+    }
+    .note {
+      background: var(--sf);
+      border-left: 4px solid var(--ac2);
+      padding: .75rem 1rem;
+      border-radius: 6px;
+      font-size: .88rem;
+      color: var(--mu);
+      margin: 1rem 0;
+    }
+    footer {
+      border-top: 2px solid var(--ac2);
+      background: var(--sf);
+      padding: 2rem 1rem;
+      text-align: center;
+      color: var(--mu);
+      font-size: .88rem;
+      position: relative;
+      z-index: 1;
+    }
+    footer img {
+      height: 64px;
+      width: auto;
+      border-radius: 8px;
+      margin-bottom: .5rem;
+      border: 1px solid var(--ac2);
+    }
+    footer a {
+      margin: 0 .45rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="logo" href="#home">
+        <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Logo">
+        <span>KIVOYA ECCLESSIAH MINISTRIES<small>INTERNATIONAL · JOHN 10:10</small></span>
+      </a>
+      <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#departments">Departments</a>
+        <a href="#girls">Girls’ Dignity</a>
+        <a href="#homes">Children’s Homes</a>
+        <a href="#books">Books</a>
+        <a href="#learn">School &amp; Learning</a>
+        <a href="#give">Give</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section class="view" id="v-home">
+      <!-- Standalone Logo Spotlight Banner -->
+      <div class="brand-spotlight">
+        <div class="welcome-tag">Welcome to the Official Portal</div><br>
+        <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Official Crest">
+        <p><strong>Ecclessiah Ministries International</strong> — Transforming Lives for God’s Kingdom (John 10:10)</p>
+      </div>
+
+      <!-- Main Hero with Logo Behind It -->
+      <div class="hero">
+        <h1>A platform for spiritual, social and financial growth and support</h1>
+        <p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
+        <a class="btn" href="#give">Support the ministry</a>
+        <a class="btn o" href="#about">Who we are</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="stat">20+</div>
+          <h3>Children’s homes</h3>
+          <p>Supported across Nairobi. <a href="#homes">See the work</a></p>
+        </div>
+        <div class="card">
+          <div class="stat">♥</div>
+          <h3>Girls’ Dignity Initiative</h3>
+          <p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more</a></p>
+        </div>
+        <div class="card">
+          <div class="stat">21</div>
+          <h3>Departments</h3>
+          <p>Worship, discipleship, outreach, education, media and more. <a href="#departments">Explore</a></p>
+        </div>
+        <div class="card">
+          <div class="stat">✎</div>
+          <h3>Books &amp; publications</h3>
+          <p>Titles by Pastor Joshua M. Kivoya. <a href="#books">Browse</a></p>
+        </div>
+      </div>
+
+      <h2>What we do — Our Five Pillars</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Christian Spiritual Development</h3>
+          <p>Sound biblical teaching, prayer, theology training and discipleship.</p>
+        </div>
+        <div class="card">
+          <h3>Education &amp; Youth Empowerment</h3>
+          <p>Equipping the next generation with theological, digital and leadership skills.</p>
+        </div>
+        <div class="card">
+          <h3>Girls’ Dignity &amp; Outreach</h3>
+          <p>Protecting dignity and keeping vulnerable girls in school with hygiene care.</p>
+        </div>
+        <div class="card">
+          <h3>Humanitarian &amp; Community Support</h3>
+          <p>Practical relief, food, clothing and mentorship across 20+ children’s homes.</p>
+        </div>
+        <div class="card">
+          <h3>Financial &amp; Family Balance</h3>
+          <p>Biblical stewardship workshops and Christ-centred guidance for marriages and families.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT VIEW -->
+    <section class="view" id="v-about">
+      <h2>About us</h2>
+      <p>Kivoya Ecclessiah Ministries International exists to bridge timeless biblical truth with practical life transformation. We minister to the whole person: spirit, mind and livelihood, reaching families and communities.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Our vision</h3>
+          <p>Transforming lives spiritually, financially and socially through the Word of God, raising empowered believers and restoring dignity in communities.</p>
+        </div>
+        <div class="card">
+          <h3>Our mission</h3>
+          <p>To equip individuals and families with biblical truth, practical financial and relationship wisdom, transformative publications, and compassionate outreach.</p>
+        </div>
+        <div class="card">
+          <h3>Our values</h3>
+          <p>Faith, integrity, compassion, stewardship, excellence.</p>
+        </div>
+      </div>
+      <h2>Founder’s message</h2>
+      <p>Pastor Joshua M. Kivoya is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership</a>.</p>
+    </section>
+
+    <!-- LEADERSHIP VIEW -->
+    <section class="view" id="v-leadership">
+      <h2>Leadership &amp; management</h2>
+      <p>Click a photo box to attach a photo, and click a bio to edit it. Entries are saved in this browser.</p>
+      <div class="tier">Founder &amp; pioneer</div>
+      <div class="grid" id="g-top"></div>
+      <div class="tier">Administration</div>
+      <div class="grid" id="g-admin"></div>
+      <div class="tier">Management</div>
+      <div class="grid" id="g-mgmt"></div>
+      <div class="tier">Committee</div>
+      <div class="grid" id="g-com"></div>
+      <div class="note">Add or remove committee members by duplicating a card entry in the page’s LEADERS list.</div>
+    </section>
+
+    <!-- DEPARTMENTS VIEW -->
+    <section class="view" id="v-departments">
+      <h2>Departments</h2>
+      <div class="grid" id="g-dep"></div>
+    </section>
+
+    <!-- GIRLS DIGNITY VIEW -->
+    <section class="view" id="v-girls">
+      <div class="hero">
+        <h1>Girls’ Dignity &amp; Outreach Initiative</h1>
+        <p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
+        <a class="btn" href="#give">Donate pads</a>
+        <a class="btn o" href="#contact">Volunteer</a>
+      </div>
+      <p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, care essentials and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
+      <div class="grid">
+        <div class="card"><h3>Distribution</h3><p>Pad packs and hygiene kits delivered in communities and schools.</p></div>
+        <div class="card"><h3>Mentorship</h3><p>Girls’ talks on dignity, health and purpose.</p></div>
+        <div class="card"><h3>Partnerships</h3><p>Schools, children’s homes, businesses and churches.</p></div>
+      </div>
+      <h2>How you can help</h2>
+      <p>Sponsor a pack, buy pads, or volunteer for a distribution day using any of the options below or <a href="#contact">contact us</a>.</p>
+    </section>
+
+    <!-- CHILDRENS HOMES VIEW -->
+    <section class="view" id="v-homes">
+      <h2>Children’s homes support</h2>
+      <p>The ministry supports over 20 children’s homes within Nairobi through food, school needs, hygiene supplies, mentorship and prayer.</p>
+      <div class="grid">
+        <div class="card"><h3>Essentials</h3><p>Food, clothing and hygiene supplies.</p></div>
+        <div class="card"><h3>Education</h3><p>School needs and mentorship.</p></div>
+        <div class="card"><h3>Care</h3><p>Visits, counselling and spiritual support.</p></div>
+      </div>
+      <h2>Gallery</h2>
+      <p style="color:var(--mu)">Attach outreach photos (saved in this browser).</p>
+      <div class="grid" id="g-gal"></div>
+      <p><a class="btn" href="#give">Support a home</a></p>
+    </section>
+
+    <!-- BOOKS VIEW -->
+    <section class="view" id="v-books">
+      <h2>Books &amp; publications</h2>
+      <p>Transformative books, devotionals and practical guides by Pastor Joshua on faith, discipleship and funding.</p>
+      <a class="btn" href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">View All My Books on Amazon</a>
+      <a class="btn o" style="color:var(--ac)" href="https://mcjackmaster.com" target="_blank" rel="noopener">Visit mcjackmaster.com</a>
+    </section>
+
+    <!-- SCHOOL & LEARNING VIEW -->
+    <section class="view" id="v-learn">
+      <h2>Theology school &amp; learning</h2>
+      <div class="grid">
+        <div class="card"><h3>Theology School</h3><p>Structured theological studies with Certificates, Diplomas, Degrees, Master’s and PhD pathways.</p></div>
+        <div class="card"><h3>Online study &amp; technology</h3><p>Digital skills, AI tools, free learning platforms and legitimate remote work.</p></div>
+        <div class="card"><h3>Counselling</h3><p>Faith-grounded guidance for personal, relational and emotional wellbeing.</p></div>
+      </div>
+      <p><a class="btn" href="#contact">Enquire to enrol</a></p>
+    </section>
+
+    <!-- GIVE VIEW -->
+    <section class="view" id="v-give">
+      <h2>Support the ministry</h2>
+      <p>Your generosity helps us share the Gospel, supply pads to girls, support children’s homes and produce free teaching resources. Partner through prayer, volunteering or giving.</p>
+      <div class="grid">
+        <div class="card"><h3>Donate pads</h3><p>Pad packs for the Girls’ Dignity Initiative.</p><a class="btn" href="#contact">Arrange a donation</a></div>
+        <div class="card"><h3>Volunteer</h3><p>Outreach, media, teaching, distribution.</p><a class="btn" href="#contact">Join us</a></div>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section class="view" id="v-contact">
+      <h2>Contact us</h2>
+      <p>Prayer requests, partnership, outreach or enrolment: send us a message.</p>
+      <form id="cf">
+        <input id="cn" placeholder="Your name" required>
+        <input id="ce" placeholder="Phone or email" required>
+        <select id="ct">
+          <option>Prayer request</option>
+          <option>Partnership</option>
+          <option>Girls’ Dignity donation</option>
+          <option>Children’s home support</option>
+          <option>Theology school</option>
+          <option>Other</option>
+        </select>
+        <textarea id="cm" rows="4" placeholder="Your message" required></textarea>
+        <button class="btn" type="submit">Send via WhatsApp</button>
+      </form>
+      <p>Nairobi, Kenya · WhatsApp <a href="https://wa.me/254705048844">+254 705 048 844</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Emblem">
+    <p>© <span id="yr"></span> Kivoya Ecclessiah Ministries International · Nairobi, Kenya</p>
+    <p>
+      <a href="https://www.youtube.com/channel/UCR3VW12inO6PcWuyEwEvpxg" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.facebook.com/profile.php?id=61570920526854" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://wa.me/254705048844" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">Amazon Books</a>
+    </p>
+  </footer>
+
+  <script>
+    var LEADERS = {
+      top: [
+        ["Founder", "Pastor Joshua Musyoka", "my profile photo.jpg", "Pastor Joshua is the Founder of Kivoya Ecclessiah Ministries International (KEMI), based in Nairobi, Kenya. A passionate teacher of the Gospel, author, and digital educator, he is dedicated to spiritual transformation and holistic community empowerment. Duties: Casts the overarching spiritual and strategic vision of the ministry, provides pastoral oversight, leads apostolic teaching and broadcasting, and mentors leaders across all departments."],
+        ["Pioneer", "Christine Rachael", "rachael office director.jpeg", "Christine Rachael is a Pioneer of Kivoya Ecclessiah Ministries International (KEMI) and the leader of the Girls’ Dignity Outreach department. With a deep passion for empowering young women and serving underserved communities in Nairobi, she champions sanitary supply distribution, hygiene education, and holistic mentorship. Duties: Co-pioneers ministry initiatives, spearheads community mobilization and women's empowerment programs, and guides foundational outreach strategies."]
+      ],
+      admin: [
+        ["Administrator", "Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist and CFFE Module 2 qualification alongside over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu brings strong organizational discipline and financial rigor to EMI. Duties: Oversees daily administrative operations, manages official ministry records and compliance, coordinates internal logistics, and ensures transparent resource administration."]
+      ],
+      mgmt: [
+        ["Chief Executive Officer (CEO)", "Christine Rachael", "rachael office director.jpeg", "Serving as Chief Executive Officer, Christine Rachael leads the executive direction and operational execution of Ecclessiah Ministries International. Duties: Directs overall organizational operations, translates ministry vision into actionable programs, builds strategic partnerships, and oversees day-to-day management across all operational units."],
+        ["Director", "Pastor Joshua Musyoka", "my profile photo.jpg", "As Director of KEMI, Pastor Joshua provides executive guidance, governance oversight, and strategic alignment for the ministry's local and international initiatives. Duties: Guides long-term strategic planning, approves major ministry policies and publications, oversees leadership development, and represents the ministry in key partnerships."],
+        ["Director, Programmes", "Bishop Steve", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Duties: Designs, coordinates, and supervises all ministry programs—including discipleship, theology training, conferences, and community outreach—ensuring every initiative delivers measurable spiritual and social impact."]
+      ],
+      com: [
+        ["Committee Chair", "Pamela Josphine", "pamela  josphine profile photo.jpeg", "Serving as Committee Chair, Pamela Josphine brings visionary leadership, structured coordination, and governance oversight to the executive committee. Duties: Chairs committee meetings, coordinates strategic agendas, guides policy deliberations, upholds constitutional and doctrinal alignment, and tracks the execution of committee resolutions and ministry projects."],
+        ["Committee Secretary", "Nancy Mutindi", "nancy profile photo.jpeg", "Nancy Mutindi brings strong organizational coordination and a dedicated heart for ministry service to the executive committee. Duties: Prepares meeting agendas, records and maintains official minutes, manages committee correspondence, and tracks the implementation of committee resolutions."],
+        ["Committee Treasurer", "Stacy Mukisa", "mukisa profile photo.jpeg", "Stacy Mukisa serves on the executive committee with a commitment to integrity, transparency, and faithful stewardship of ministry resources. Duties: Monitors committee budgets and funds, oversees financial reporting for committee initiatives, tracks approved disbursements, and upholds financial accountability."],
+        ["Committee Member", "Pastor Geoffrey Onditi", "geofrey profile photo.jpg", "Holding a degree in Information Technology alongside extensive experience as Chief Accountant and Auditor at Simpetex Company and Sonford Limited, Pastor Geoffrey Onditi brings financial oversight and pastoral insight to the committee. Duties: Advises on governance, risk management, and financial integrity, reviews internal controls, and supports strategic committee initiatives."]
+      ]
+    };
+
+    var DEPTS = [
+      ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Leading the Pastoral & Discipleship department, he guides believers in sound teaching, prayer, mentorship, and personal follow-up so members grow in spiritual maturity, grounded leadership, and faithful service."],
+      ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
+      ["Theology School", "Certificates, diplomas and degrees.", "Head: Prof. Bishop Mulwa (PhD)", "bishop mulwa profile photo.jpeg", "A distinguished professor holding a PhD in Theology and lecturing at GRC Theology Campus in Nairobi, Bishop Mulwa leads the Theology School with deep biblical scholarship and academic excellence. He equips emerging ministers, pastors, and church leaders through structured certificate, diploma, and degree programs grounded in sound doctrine and practical ministry."],
+      ["Girls’ Dignity Outreach", "Sanitary pads and care for girls.", "Head: Christine Rachael", "rachael office director.jpeg", "Under the compassionate leadership of Christine Rachael, this outreach restores confidence and keeps young girls in school by providing essential sanitary supplies, hygiene education, and holistic mentorship. She is dedicated to ensuring every girl feels valued, supported, and empowered to thrive."],
+      ["Children’s Homes Support", "Support to 20+ homes in Nairobi.", "Head: Mr. Derrick Ngao (MC Stero)", "DERRICK NGAO MC STERO.jpg", "Mr. Derrick Ngao, widely known as MC Stero, leads the ministry’s hands-on outreach to over 20 children’s homes across Nairobi. Through resource mobilization, regular visits, and uplifting youth engagement, he brings practical care and lasting hope to every child served."],
+      ["Financial Supervisor", "Stewardship, workshops, enterprise.", "Head: Madam Naomi Ng'ang'a", "", "This department equips believers and community members with biblical stewardship principles, practical financial workshops, and enterprise skills. Drawing on her experience in Bank management alongside a heart for ministry, Madam Naomi brings practical financial wisdom, balance, and structure to help individuals and families build sustainable livelihoods and walk in financial freedom."],
+      ["Publications", "Books, study manuals and written resources.", "Head: Sera Vaati", "sara best profile photo.jpeg", "Under the dedicated leadership of Sera Vaati, the Publications Department oversees the writing, editing, design, and distribution of ministry books, study manuals, and discipleship resources. She ensures every publication communicates biblical truth with clarity, excellence, and lasting spiritual impact."],
+      ["Media", "Podcasts, video production and social media.", "Head: Stacy Mukisa", "mukisa profile photo.jpeg", "Led by Stacy Mukisa, the Media Department drives the ministry’s digital presence through video production, podcasts, live broadcasts, and social media outreach. Her creative direction amplifies the Gospel message and connects believers across Kenya and around the world."],
+      ["Online Study & Technology", "Digital skills and remote work.", "Head: Morris Yulluh", "morris profile photo.jpeg", "Holding a degree in Information Technology and ICT, Morris Yulluh leads the Online Study & Technology Department with strong technical expertise and practical teaching insight. He equips learners with in-demand digital skills, AI productivity tools, and legitimate remote work pathways to thrive in the modern digital economy."],
+      ["Counselling & Family", "Marriage, family and emotional care.", "Head: Abigael Maingi", "abigael profile photo.jpeg", "Under the compassionate guidance of Abigael Maingi, the Counselling & Family Department provides confidential spiritual support, premarital and marriage mentorship, and emotional care for individuals and households. She is dedicated to fostering healing, restoring healthy relationships, and building strong, Christ-centered families."],
+      ["Worship & Music", "Services and creative ministry.", "Head: Joshua Ngau", "joshua ngao profile photo.jpeg", "Under the leadership of Joshua Ngau, the Worship & Music Department coordinates spirit-filled worship services, musical excellence, and creative expressions across ministry gatherings. He mentors vocalists, instrumentalists, and creative team members to cultivate an atmosphere of authentic praise, unity, and spiritual renewal."],
+      ["Youth & Children", "Next generation ministry.", "Head: Nancy Mutindi", "nancy profile photo.jpeg", "Under the leadership of Nancy Mutindi, the Youth & Children Department nurtures the next generation in faith, character, and purpose through engaging teaching, mentorship, and age-appropriate discipleship. She is passionate about guiding young people and children to grow in Christ and step confidently into their calling."],
+      ["Ushering & Hospitality", "Welcome and care at events.", "Head: Janet Ndinda", "janet profile photo.jpeg", "Under the warm and attentive leadership of Janet Ndinda, the Ushering & Hospitality Department ensures every guest, member, and visitor experiences genuine welcome, order, and care at ministry services and events. She coordinates hospitality teams to create a comforting, joyful, and well-organized environment where everyone feels at home."],
+      ["Finance & Administration", "Records, accountability and compliance.", "Head: Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist, and CFFE module 2 qualification and bringing over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu leads the Finance & Administration Department with strong financial discipline and operational rigor. He oversees accurate record-keeping, accountability, and compliance so ministry resources are managed transparently and faithfully."],
+      ["Communication & Customer Care", "Member support, inquiries and clear communication.", "Head: Terry Wanza", "terry profile photo.jpeg", "Drawing on her extensive background in Safaricom customer care and her leadership experience as a Safaricom branch manager, Madam Terry brings high-level communication skills, service excellence, and operational order to the Communication & Customer Care Department. She oversees member inquiries, community responsiveness, and clear ministry communication so every person feels heard, valued, and supported."],
+      ["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpg", "Holding a degree in Information Technology alongside extensive experience serving Simpetex Company and Sonford Limited as both Chief Accountant and Auditor, Mr. Geoffrey Onditi brings strong technical and financial oversight to the Auditor General Department. He oversees internal audits, financial integrity, and governance standards to ensure transparency, accountability, and stewardship across the ministry."],
+      ["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Muli", "michael profile photo.jpeg", "Under the leadership of Michael Muli, the Events Organizer Department plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events with clarity and order. He oversees logistics, scheduling, and venue coordination so every gathering runs smoothly and creates a welcoming, impactful experience for attendees."],
+      ["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Holding a Diploma in Sales and Marketing and bringing valuable industry experience from working as a sales marketer with both Safaricom and KCB Bank, Ruth Mwende leads the Sales & Marketing Department with strong communication and outreach expertise. She drives ministry visibility, strategic partnerships, and community engagement so our programs, publications, and initiatives reach and impact more lives."],
+      ["Human Resource Department", "Talent management, staff welfare and organizational growth.", "Head: Tracy Meu", "tracy best profile.jpeg", "Holding a Diploma in Information Technology and bringing four years of dedicated experience serving in Human Resources at Jaymill Company, Tracy Meu leads the Human Resource Department with strong organizational, administrative, and people-management expertise. He oversees team recruitment, staff welfare, training coordination, and workplace harmony so every department operates smoothly and effectively to fulfill the ministry’s mission."],
+      ["Production Department", "Content creation, media production and resource preparation.", "Head: Madam Irene (Assisted by Ms. Faith)", "irene profile photo.jpeg", "Led by Madam Irene—who brings a background in the clothing business—and assisted by Ms. Faith, who also has experience in the clothing business, the Production Department oversees practical planning, resource preparation, and quality execution. Together they coordinate workflows and production details to support the ministry's media, outreach, and programs with consistency and excellence."],
+      ["Projects Manager", "Project planning, investment management and supervision.", "Head: Pamela Josphine", "pamela  josphine profile photo.jpeg", "Under the dedicated leadership of Pamela Josphine, the Projects Manager Department oversees the planning, execution, and monitoring of strategic ministry projects and sustainable investments. She manages investment initiatives, supervises resource allocation, and ensures long-term growth and accountability across all development ventures so the ministry’s mission expands with stability and lasting impact."]
+    ];
+
+    function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+    function card(id, role, name, withBio, defaultPhoto, defaultBio) {
+      var d = document.createElement("div");
+      d.className = "card";
+      var img = ld("p:" + id) || defaultPhoto;
+      d.innerHTML = '<div class="ph">' + (img ? '<img alt="' + name + '" src="' + img + '">' : "Click to attach photo") + '</div><div class="role"></div><h3></h3>' + (withBio ? '<div class="bio" contenteditable="true">Click to add a short bio.</div>' : "");
+      d.querySelector(".role").textContent = role;
+      d.querySelector("h3").textContent = name;
+      var inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      inp.hidden = true;
+      d.appendChild(inp);
+      var ph = d.querySelector(".ph");
+      ph.onclick = function() { inp.click(); };
+      inp.onchange = function() {
+        var f = inp.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function() {
+          var im = new Image();
+          im.onload = function() {
+            var c = document.createElement("canvas");
+            var s = Math.min(1, 500 / Math.max(im.width, im.height));
+            c.width = im.width * s;
+            c.height = im.height * s;
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            var u = c.toDataURL("image/jpeg", 0.8);
+            ph.innerHTML = '<img alt="" src="' + u + '">';
+            sv("p:" + id, u);
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+      };
+      if (withBio) {
+        var b = d.querySelector(".bio");
+        var sb = ld("b:" + id) || defaultBio;
+        if (sb) b.textContent = sb;
+        b.oninput = function() { sv("b:" + id, b.textContent); };
+      }
+      return d;
+    }
+
+    ["top", "admin", "mgmt", "com"].forEach(function(g) {
+      var el = document.getElementById("g-" + g);
+      if (el) {
+        LEADERS[g].forEach(function(p, i) {
+          el.appendChild(card(g + i, p[0], p[1], true, p[2], p[3]));
+        });
+      }
+    });
+
+    var gd = document.getElementById("g-dep");
+    if (gd) {
+      gd.innerHTML = "";
+      DEPTS.forEach(function(d, i) {
+        var c = card("dep" + i, d[2], d[0], true, d[3], d[4]);
+        var desc = document.createElement("p");
+        desc.textContent = d[1];
+        c.insertBefore(desc, c.querySelector(".bio"));
+        gd.appendChild(c);
+      });
+    }
+
+    var gg = document.getElementById("g-gal");
+    if (gg) {
+      for (var i = 0; i < 6; i++) {
+        gg.appendChild(card("gal" + i, "Outreach", "Photo " + (i + 1), false, "", ""));
+      }
+    }
+
+    var views = ["home", "about", "leadership", "departments", "girls", "homes", "books", "learn", "give", "contact"];
+    function route() {
+      var h = location.hash.replace("#", "");
+      if (views.indexOf(h) < 0) h = "home";
+      views.forEach(function(v) {
+        var sec = document.getElementById("v-" + v);
+        if (sec) sec.classList.toggle("on", v === h);
+      });
+      document.querySelectorAll("#nav a").forEach(function(a) {
+        a.classList.toggle("on", a.getAttribute("href") === "#" + h);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    var givingBoxHTML =
+      '<div id="ministry-giving-box" style="margin-top:1.2rem;padding:1.1rem;border:1px solid #d49b27;border-radius:10px;background:#f9fafb;color:#111827">' +
+      '<h3 style="margin-top:0;color:#102a5c">Support &amp; Buy Pads Details</h3>' +
+      '<p style="margin:0.35rem 0"><strong>ABSA Bank Account:</strong> 2053834739</p>' +
+      '<p style="margin:0.35rem 0"><strong>M-Pesa Till Number:</strong> 3183707</p>' +
+      '<p style="margin:0.35rem 0"><strong>M-Pesa / Sendwave / Remitly:</strong> +254705048844</p>' +
+      '<a class="btn" href="https://wa.me/254705048844?text=Hello%2C%20I%20would%20like%20to%20confirm%20support%20or%20pad%20donation" target="_blank" rel="noopener">Confirm on WhatsApp</a>' +
+      '</div>';
+
+    function renderGivingDetails() {
+      ["v-give", "v-girls"].forEach(function(id) {
+        var sec = document.getElementById(id);
+        if (sec && !sec.querySelector("#ministry-giving-box")) {
+          sec.insertAdjacentHTML("beforeend", givingBoxHTML);
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", function() {
+      route();
+      renderGivingDetails();
+    });
+    route();
+    renderGivingDetails();
+
+    var yr = document.getElementById("yr");
+    if (yr) yr.textContent = new Date().getFullYear();
+
+    var cf = document.getElementById("cf");
+    if (cf) {
+      cf.onsubmit = function(e) {
+        e.preventDefault();
+        var cn = document.getElementById("cn").value;
+        var ce = document.getElementById("ce").value;
+        var ct = document.getElementById("ct").value;
+        var cm = document.getElementById("cm").value;
+        var t = "Hello EMI. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
+        window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
+      };
+    }
+  </script>
 </body>
 </html>
