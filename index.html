@@ -528,6 +528,38 @@ line-height: 1.65;
         <div class="card"><h3>Distribution</h3><p>Pad packs and hygiene kits delivered in communities and schools.</p></div>
         <div class="card"><h3>Mentorship</h3><p>Girls’ talks on dignity, health and purpose.</p></div>
         <div class="card"><h3>Partnerships</h3><p>Schools, children’s homes, businesses and churches.</p></div>
+      </div><h2>Sanitary Pad Outreach Moments</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="ph"><img src="group%201%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">Sanitary Pad Drive</div>
+          <h3>School Outreach 1</h3>
+        </div>
+        <div class="card">
+          <div class="ph"><img src="group%202%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">Sanitary Pad Drive</div>
+          <h3>School Outreach 2</h3>
+        </div>
+        <div class="card">
+          <div class="ph"><img src="group%204%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">Sanitary Pad Drive</div>
+          <h3>School Outreach 3</h3>
+        </div>
+        <div class="card">
+          <div class="ph"><img src="group%206%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">Sanitary Pad Drive</div>
+          <h3>School Outreach 4</h3>
+        </div>
+        <div class="card">
+          <div class="ph"><img src="group%207%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">Sanitary Pad Drive</div>
+          <h3>School Outreach 5</h3>
+        </div>
+        <div class="card">
+          <div class="ph"><img src="group%208.jpeg" alt="Community and dignity outreach"></div>
+          <div class="role">Community Outreach</div>
+          <h3>Outreach Moment 6</h3>
+        </div>
       </div>
       <h2>How you can help</h2>
       <p>Sponsor a pack, buy pads, or volunteer for a distribution day using any of the options below or <a href="#contact">contact us</a>.</p>
@@ -723,12 +755,24 @@ line-height: 1.65;
       });
     }
 
-    var gg = document.getElementById("g-gal");
-    if (gg) {
-      for (var i = 0; i < 6; i++) {
-        gg.appendChild(card("gal" + i, "Outreach", "Photo " + (i + 1), false, "", ""));
-      }
-    }
+    var GALLERY_PHOTOS = [
+  ["Sanitary Pad & School Outreach", "Institution Outreach 1", "group 1 school.jpeg"],
+  ["Sanitary Pad & School Outreach", "Institution Outreach 2", "group 2 school.jpeg"],
+  ["Sanitary Pad & School Outreach", "Institution Outreach 3", "group 4 school.jpeg"],
+  ["Sanitary Pad & School Outreach", "Institution Outreach 4", "group 6 school.jpeg"],
+  ["Sanitary Pad & School Outreach", "Institution Outreach 5", "group 7 school.jpeg"],
+  ["Community & Dignity Outreach", "Institution Outreach 6", "group 8.jpeg"]
+];
+
+var gg = document.getElementById("g-gal");
+if (gg) {
+  gg.innerHTML = "";
+  GALLERY_PHOTOS.forEach(function (item, i) {
+    gg.appendChild(
+      card("gal" + i, item[0], item[1], false, encodeURI(item[2]), "")
+    );
+  });
+}
 
     var views = ["home", "about", "leadership", "departments", "girls", "homes", "books", "learn", "give", "contact"];
     function route() {
