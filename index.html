@@ -3,384 +3,665 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ecclessiah Ministries International</title>
+  <title>Kivoya Ecclessiah Ministries International | John 10:10</title>
   <meta name="description" content="Transforming lives spiritually, financially and socially through the Word of God — John 10:10. Based in Nairobi, Kenya.">
-  
-  <!-- Browser Tab Favicon & Link Preview Image (WhatsApp / Facebook) -->
+
+  <!-- Browser Tab Favicon & Link Preview (WhatsApp / Facebook) -->
   <link rel="icon" type="image/png" href="Ecclessiah Ministries International Logo.png">
   <meta property="og:title" content="Kivoya Ecclessiah Ministries International">
   <meta property="og:description" content="For Spiritual Growth, Financial Growth and Social and Relationship Balance — John 10:10">
   <meta property="og:image" content="Ecclessiah Ministries International Logo.png">
   <meta property="og:type" content="website">
-  <!-- Modern Typography: Playfair Display + Plus Jakarta Sans -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Structured Data for Google Search (SEO) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Kivoya Ecclessiah Ministries International",
-  "description": "Transforming lives spiritually, financially and socially through the Word of God — John 10:10.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Nairobi",
-    "addressCountry": "KE"
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Structured Data for Google Search (SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Kivoya Ecclessiah Ministries International",
+    "description": "Transforming lives spiritually, financially and socially through the Word of God — John 10:10.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    }
   }
-}
-</script>
+  </script>
 
   <style>
     :root {
-      --bg: #fbf8f2;
+      --bg: #faf7f0;
+      --bg-alt: #f2ede2;
       --sf: #ffffff;
-      --tx: #1d2433;
-      --mu: #5b6475;
-      --ac: #102a5c;
+      --tx: #141c2e;
+      --mu: #525d73;
+      --ac: #0b1e45;
+      --ac-mid: #16336e;
       --ac2: #d49b27;
-      --bd: #e3dccd;
+      --ac2-light: #f6e7c1;
+      --emerald: #0f766e;
+      --bd: #e4dccb;
       --ac-tx: #ffffff;
+      --shadow-sm: 0 4px 14px rgba(11, 30, 69, 0.05);
+      --shadow-md: 0 12px 30px rgba(11, 30, 69, 0.09);
+      --shadow-lg: 0 20px 45px rgba(7, 15, 36, 0.22);
       color-scheme: light;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0e131f;
-        --sf: #171e2e;
-        --tx: #eceef4;
-        --mu: #a3abbd;
-        --ac: #8fb0f0;
-        --ac2: #e5b342;
-        --bd: #2c354a;
-        --ac-tx: #0e131f;
+        --bg: #0b101b;
+        --bg-alt: #111827;
+        --sf: #161f33;
+        --tx: #f1f4fa;
+        --mu: #9ca7bd;
+        --ac: #8fb3f5;
+        --ac-mid: #1e3a73;
+        --ac2: #e6b445;
+        --ac2-light: rgba(230, 180, 69, 0.16);
+        --emerald: #2dd4bf;
+        --bd: #27334d;
+        --ac-tx: #0b101b;
+        --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+        --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
         color-scheme: dark;
       }
     }
+
     :root[data-theme="dark"] {
-      --bg: #0e131f;
-      --sf: #171e2e;
-      --tx: #eceef4;
-      --mu: #a3abbd;
-      --ac: #8fb0f0;
-      --ac2: #e5b342;
-      --bd: #2c354a;
-      --ac-tx: #0e131f;
+      --bg: #0b101b;
+      --bg-alt: #111827;
+      --sf: #161f33;
+      --tx: #f1f4fa;
+      --mu: #9ca7bd;
+      --ac: #8fb3f5;
+      --ac-mid: #1e3a73;
+      --ac2: #e6b445;
+      --ac2-light: rgba(230, 180, 69, 0.16);
+      --emerald: #2dd4bf;
+      --bd: #27334d;
+      --ac-tx: #0b101b;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
       color-scheme: dark;
     }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--tx);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-font-size: 16px;
-line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.68;
       position: relative;
       overflow-x: hidden;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
-    /* Subtle full-page background watermark */
+
+    /* Subtle Royal Watermark */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: url("Ecclessiah Ministries International Logo.png") center center / min(75vw, 680px) no-repeat;
-      opacity: 0.045;
+      background: url("Ecclessiah Ministries International Logo.png") center center / min(70vw, 620px) no-repeat;
+      opacity: 0.035;
       pointer-events: none;
       z-index: 0;
     }
-    h1, h2, h3, nav, button, .btn, label {
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    a { color: var(--ac); }
 
-    /* Header & Logo Branding */
+    h1, h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    h3, h4, nav, button, .btn, label {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      color: var(--ac);
+      transition: color 0.2s ease;
+    }
+
+    /* Top Gold Accent Ribbon */
+    .top-ribbon {
+      background: linear-gradient(90deg, #07132c 0%, #102a5c 50%, #07132c 100%);
+      color: #f8e5b7;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.42rem 1rem;
+      border-bottom: 1px solid rgba(212, 155, 39, 0.35);
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Sticky Header */
     header {
       position: sticky;
-      top: env(safe-area-inset-top, 0px);
+      top: 0;
       background: var(--sf);
       border-bottom: 2px solid var(--ac2);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-      z-index: 10;
+      box-shadow: var(--shadow-sm);
+      z-index: 15;
     }
+
     .bar {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: auto;
-      padding: .55rem 1rem;
+      padding: 0.65rem 1.25rem;
       display: flex;
-      gap: .8rem;
+      gap: 1rem;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
     }
+
     .logo {
       display: flex;
       align-items: center;
-      gap: .65rem;
-      font: 800 .98rem system-ui, sans-serif;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 0.98rem;
       color: var(--ac);
       text-decoration: none;
-      letter-spacing: .03em;
+      letter-spacing: 0.02em;
     }
+
     .logo img {
-      height: 44px;
+      height: 46px;
       width: auto;
-      border-radius: 6px;
+      border-radius: 8px;
       object-fit: contain;
-      background: #081226;
-      padding: 2px;
-      border: 1px solid var(--ac2);
+      background: #07132c;
+      padding: 3px;
+      border: 1.5px solid var(--ac2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
     }
+
     .logo small {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ac2);
-      font-size: .68rem;
-      letter-spacing: .1em;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
     }
+
     nav {
       display: flex;
-      gap: .15rem;
+      gap: 0.25rem;
       flex-wrap: wrap;
-      margin-left: auto;
+      align-items: center;
     }
+
     nav a {
-      padding: .35rem .58rem;
-      border-radius: 6px;
+      padding: 0.42rem 0.68rem;
+      border-radius: 8px;
       text-decoration: none;
       color: var(--tx);
-      font-size: .86rem;
-      font-weight: 500;
-      transition: background .2s, color .2s;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
     }
-    nav a.on, nav a:hover {
+
+    nav a:hover {
+      background: var(--ac2-light);
+      color: var(--ac);
+    }
+
+    nav a.on {
       background: var(--ac);
       color: var(--ac-tx);
+      box-shadow: 0 3px 10px rgba(11, 30, 69, 0.2);
+    }
+
+    .theme-btn {
+      background: var(--bg-alt);
+      border: 1px solid var(--bd);
+      color: var(--tx);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--ac2);
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: auto;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.75rem 1.25rem 4rem;
       position: relative;
       z-index: 1;
     }
-    .view { display: none; }
-    .view.on { display: block; animation: fadeIn .35s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+
+    .view {
+      display: none;
+    }
+
+    .view.on {
+      display: block;
+      animation: fadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Standalone Welcome Identity Spotlight */
+    /* Royal Welcome Crest Spotlight */
     .brand-spotlight {
-      background: radial-gradient(circle at center, #132c63 0%, #070d1a 100%);
+      background: radial-gradient(circle at top center, #183778 0%, #09152e 65%, #050b18 100%);
       border: 2px solid var(--ac2);
-      border-radius: 16px;
-      padding: 1.75rem 1.25rem;
-      margin-bottom: 1.5rem;
+      border-radius: 20px;
+      padding: 2.25rem 1.5rem;
+      margin-bottom: 1.75rem;
       text-align: center;
       color: #ffffff;
-      box-shadow: 0 12px 30px rgba(7, 13, 26, 0.25);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
     }
-    .brand-spotlight img {
-      max-width: 440px;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(212, 155, 39, 0.45);
-      margin-bottom: .9rem;
+
+    .brand-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(212, 155, 39, 0.18), transparent 70%);
+      pointer-events: none;
     }
+
     .brand-spotlight .welcome-tag {
       display: inline-block;
       background: rgba(212, 155, 39, 0.18);
       border: 1px solid var(--ac2);
-      color: #ffd97d;
-      font: 700 .76rem system-ui, sans-serif;
+      color: #ffe08a;
+      font-weight: 700;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: .12em;
-      padding: .3rem .85rem;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 1rem;
       border-radius: 999px;
-      margin-bottom: .5rem;
-    }
-    .brand-spotlight p {
-      margin: .3rem auto 0;
-      max-width: 650px;
-      color: #e2e8f0;
-      font-size: .96rem;
+      margin-bottom: 1rem;
     }
 
-    /* Hero Section with Logo Image Behind It */
+    .brand-spotlight img {
+      max-width: 380px;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border: 1.5px solid rgba(212, 155, 39, 0.55);
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .brand-spotlight p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    /* Hero Banner */
     .hero {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(16, 42, 92, 0.90), rgba(9, 20, 46, 0.93)),
+      background: linear-gradient(135deg, rgba(11, 30, 69, 0.93), rgba(7, 17, 41, 0.96)),
                   url("Ecclessiah Ministries International Logo.png") center center / cover no-repeat;
       color: #ffffff;
-      border-radius: 14px;
-      padding: 2.6rem 1.6rem;
-      margin-bottom: 1.6rem;
-      border: 1px solid rgba(212, 155, 39, 0.35);
-      box-shadow: 0 10px 25px rgba(15, 35, 71, 0.18);
-    }
-    .hero h1 {
-      margin: 0 0 .6rem;
-      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
-      line-height: 1.18;
-    }
-    .hero p {
-      max-width: 650px;
-      opacity: .95;
-      font-size: 1.02rem;
+      border-radius: 18px;
+      padding: 3rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(212, 155, 39, 0.45);
+      box-shadow: var(--shadow-md);
     }
 
-    .btn {
+    .hero-badge {
       display: inline-block;
-      background: var(--ac2);
-      color: #1a1100;
-      padding: .65rem 1.2rem;
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 155, 39, 0.5);
+      color: #ffd97d;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #e5eaf5;
+      font-size: 1.05rem;
+      margin: 0 0 1.4rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%);
+      color: #140d00;
+      padding: 0.72rem 1.35rem;
+      border-radius: 10px;
       text-decoration: none;
       font-weight: 700;
       border: 0;
       cursor: pointer;
-      margin: .35rem .45rem .35rem 0;
-      font-size: .94rem;
-      transition: transform .15s, filter .15s;
+      margin: 0.3rem 0.5rem 0.3rem 0;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 14px rgba(212, 155, 39, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
+
     .btn:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 155, 39, 0.4);
+      filter: brightness(1.05);
     }
+
     .btn.o {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid currentColor;
+      border: 1.5px solid currentColor;
       color: inherit;
+      box-shadow: none;
+    }
+
+    .btn.o:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn.navy {
+      background: var(--ac);
+      color: var(--ac-tx);
+      box-shadow: 0 4px 14px rgba(11, 30, 69, 0.2);
     }
 
     h2 {
       color: var(--ac);
-      margin: 1.8rem 0 .7rem;
+      margin: 2rem 0 0.9rem;
       border-bottom: 2px solid var(--bd);
-      padding-bottom: .35rem;
+      padding-bottom: 0.45rem;
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
     }
-    h3 { margin: .2rem 0 .35rem; }
 
+    h3 {
+      margin: 0.2rem 0 0.4rem;
+      font-size: 1.12rem;
+      color: var(--tx);
+    }
+
+    /* Responsive Cards & Grids */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.1rem;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.25rem;
     }
+
     .card {
       background: var(--sf);
       border: 1px solid var(--bd);
-      border-radius: 12px;
-      padding: 1.1rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+      border-top: 3px solid var(--ac2);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
     }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--ac2);
+    }
+
     .card p {
-      margin: .35rem 0;
+      margin: 0.35rem 0;
       color: var(--mu);
-      font-size: .93rem;
+      font-size: 0.94rem;
     }
+
     .stat {
-      font: 800 2rem system-ui;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      line-height: 1.1;
       color: var(--ac2);
+      margin-bottom: 0.35rem;
     }
+
     .ph {
       width: 100%;
       aspect-ratio: 1;
       border-radius: 10px;
-      background: var(--bg);
-      border: 2px dashed var(--bd);
+      background: var(--bg-alt);
+      border: 1.5px dashed var(--bd);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--mu);
-      font: .8rem system-ui;
+      font-size: 0.82rem;
+      font-weight: 600;
       text-align: center;
       overflow: hidden;
       cursor: pointer;
-      margin-bottom: .65rem;
+      margin-bottom: 0.8rem;
+      position: relative;
     }
+
     .ph img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.35s ease;
     }
+
+    .card:hover .ph img {
+      transform: scale(1.03);
+    }
+
     .role {
       color: var(--ac2);
-      font: 700 .78rem system-ui;
+      font-weight: 700;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: .06em;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
     }
+
     .bio {
       min-height: 3.2rem;
       outline: none;
-      border-radius: 6px;
-      padding: .25rem;
-      font-size: .92rem;
+      border-radius: 8px;
+      padding: 0.35rem;
+      font-size: 0.91rem;
       color: var(--mu);
+      line-height: 1.6;
     }
-    .bio:focus { background: var(--bg); }
+
+    .bio:focus {
+      background: var(--bg-alt);
+      box-shadow: inset 0 0 0 1px var(--ac2);
+    }
+
     .tier {
-      margin: 1.6rem 0 .5rem;
-      font: 700 .82rem system-ui;
+      margin: 2rem 0 0.75rem;
+      font-weight: 800;
+      font-size: 0.82rem;
       color: var(--ac);
       text-transform: uppercase;
-      letter-spacing: .1em;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
+
+    .tier::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--bd);
+    }
+
+    /* Giving & Payment Card */
+    .giving-card {
+      margin-top: 1.75rem;
+      padding: 1.6rem;
+      border: 2px solid var(--ac2);
+      border-radius: 16px;
+      background: var(--sf);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .giving-badge {
+      display: inline-block;
+      background: rgba(15, 118, 110, 0.12);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .pay-row {
+      background: var(--bg-alt);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin: 0.55rem 0;
+      font-size: 0.94rem;
+    }
+
+    .giving-qr img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: 12px;
+      border: 1.5px solid var(--ac2);
+      display: block;
+      margin: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Forms */
     form {
       display: grid;
-      gap: .75rem;
-      max-width: 520px;
+      gap: 0.85rem;
+      max-width: 560px;
+      background: var(--sf);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--bd);
+      box-shadow: var(--shadow-sm);
     }
+
     input, textarea, select {
       width: 100%;
-      padding: .65rem;
+      padding: 0.72rem 0.85rem;
       border: 1px solid var(--bd);
-      border-radius: 8px;
-      background: var(--sf);
+      border-radius: 10px;
+      background: var(--bg);
       color: var(--tx);
       font: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--ac2);
+      box-shadow: 0 0 0 3px var(--ac2-light);
+    }
+
     .note {
       background: var(--sf);
       border-left: 4px solid var(--ac2);
-      padding: .75rem 1rem;
-      border-radius: 6px;
-      font-size: .88rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
       color: var(--mu);
-      margin: 1rem 0;
+      margin: 1.25rem 0;
+      box-shadow: var(--shadow-sm);
     }
+
+    /* Footer */
     footer {
       border-top: 2px solid var(--ac2);
-      background: var(--sf);
-      padding: 2rem 1rem;
+      background: #07132c;
+      color: #cbd5e1;
+      padding: 2.75rem 1.25rem;
       text-align: center;
-      color: var(--mu);
-      font-size: .88rem;
+      font-size: 0.9rem;
       position: relative;
       z-index: 1;
     }
+
     footer img {
-      height: 64px;
+      height: 70px;
       width: auto;
-      border-radius: 8px;
-      margin-bottom: .5rem;
-      border: 1px solid var(--ac2);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      border: 1.5px solid var(--ac2);
     }
+
     footer a {
-      margin: 0 .45rem;
+      color: #ffd97d;
+      margin: 0 0.6rem;
       font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
+
+  <div class="top-ribbon">
+    “I have come that they may have life, and have it to the full.” — John 10:10 &nbsp;·&nbsp; Nairobi, Kenya
+  </div>
+
   <header>
     <div class="bar">
       <a class="logo" href="#home">
@@ -394,10 +675,12 @@ line-height: 1.65;
         <a href="#departments">Departments</a>
         <a href="#girls">Girls’ Dignity</a>
         <a href="#homes">Children’s Homes</a>
+        <a href="#videos">Videos</a>
         <a href="#books">Books</a>
         <a href="#learn">School &amp; Learning</a>
         <a href="#give">Give</a>
         <a href="#contact">Contact</a>
+        <button type="button" class="theme-btn" id="themeToggle" title="Switch Light/Dark Theme">◐ Theme</button>
       </nav>
     </div>
   </header>
@@ -405,15 +688,14 @@ line-height: 1.65;
   <main>
     <!-- HOME VIEW -->
     <section class="view" id="v-home">
-      <!-- Standalone Logo Spotlight Banner -->
       <div class="brand-spotlight">
-        <div class="welcome-tag">Welcome to the Official Portal</div><br>
+        <div class="welcome-tag">Welcome to the Official Portal</div>
         <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Official Crest">
-        <p><strong>Ecclessiah Ministries International</strong> — Transforming Lives for God’s Kingdom (John 10:10)</p>
+        <p><strong>Kivoya Ecclessiah Ministries International</strong> — Transforming Lives for God’s Kingdom (John 10:10)</p>
       </div>
 
-      <!-- Main Hero with Logo Behind It -->
       <div class="hero">
+        <div class="hero-badge">Faith · Stewardship · Community Impact</div>
         <h1>A platform for spiritual, social and financial growth and support</h1>
         <p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
         <a class="btn" href="#give">Support the ministry</a>
@@ -424,44 +706,49 @@ line-height: 1.65;
         <div class="card">
           <div class="stat">20+</div>
           <h3>Children’s homes</h3>
-          <p>Supported across Nairobi. <a href="#homes">See the work</a></p>
+          <p>Supported across Nairobi with food, clothing and mentorship. <a href="#homes">See the work →</a></p>
         </div>
         <div class="card">
           <div class="stat">♥</div>
           <h3>Girls’ Dignity Initiative</h3>
-          <p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more</a></p>
+          <p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more →</a></p>
         </div>
         <div class="card">
           <div class="stat">21</div>
-          <h3>Departments</h3>
-          <p>Worship, discipleship, outreach, education, media and more. <a href="#departments">Explore</a></p>
+          <h3>Active Departments</h3>
+          <p>Worship, discipleship, outreach, education, media and governance. <a href="#departments">Explore →</a></p>
         </div>
         <div class="card">
           <div class="stat">✎</div>
-          <h3>Books &amp; publications</h3>
-          <p>Titles by Pastor Joshua M. Kivoya. <a href="#books">Browse</a></p>
+          <h3>Books &amp; Publications</h3>
+          <p>Practical guides &amp; devotionals by Pastor Joshua M. Kivoya. <a href="#books">Browse →</a></p>
         </div>
       </div>
 
       <h2>What we do — Our Five Pillars</h2>
       <div class="grid">
         <div class="card">
+          <div class="role">Pillar 01</div>
           <h3>Christian Spiritual Development</h3>
           <p>Sound biblical teaching, prayer, theology training and discipleship.</p>
         </div>
         <div class="card">
+          <div class="role">Pillar 02</div>
           <h3>Education &amp; Youth Empowerment</h3>
           <p>Equipping the next generation with theological, digital and leadership skills.</p>
         </div>
         <div class="card">
+          <div class="role">Pillar 03</div>
           <h3>Girls’ Dignity &amp; Outreach</h3>
           <p>Protecting dignity and keeping vulnerable girls in school with hygiene care.</p>
         </div>
         <div class="card">
+          <div class="role">Pillar 04</div>
           <h3>Humanitarian &amp; Community Support</h3>
           <p>Practical relief, food, clothing and mentorship across 20+ children’s homes.</p>
         </div>
         <div class="card">
+          <div class="role">Pillar 05</div>
           <h3>Financial &amp; Family Balance</h3>
           <p>Biblical stewardship workshops and Christ-centred guidance for marriages and families.</p>
         </div>
@@ -474,166 +761,263 @@ line-height: 1.65;
       <p>Kivoya Ecclessiah Ministries International exists to bridge timeless biblical truth with practical life transformation. We minister to the whole person: spirit, mind and livelihood, reaching families and communities.</p>
       <div class="grid">
         <div class="card">
-          <h3>Our vision</h3>
+          <div class="role">Direction</div>
+          <h3>Our Vision</h3>
           <p>Transforming lives spiritually, financially and socially through the Word of God, raising empowered believers and restoring dignity in communities.</p>
         </div>
         <div class="card">
-          <h3>Our mission</h3>
+          <div class="role">Purpose</div>
+          <h3>Our Mission</h3>
           <p>To equip individuals and families with biblical truth, practical financial and relationship wisdom, transformative publications, and compassionate outreach.</p>
         </div>
         <div class="card">
-          <h3>Our values</h3>
-          <p>Faith, integrity, compassion, stewardship, excellence.</p>
+          <div class="role">Foundation</div>
+          <h3>Our Values</h3>
+          <p>Faith, integrity, compassion, stewardship, and excellence in every service and outreach.</p>
         </div>
       </div>
-      <h2>Founder’s message</h2>
-      <p>Pastor Joshua M. Kivoya is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership</a>.</p>
+
+      <h2>Founder’s Message</h2>
+      <div class="card">
+        <p>Pastor Joshua M. Kivoya is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership team →</a></p>
+      </div>
     </section>
 
     <!-- LEADERSHIP VIEW -->
     <section class="view" id="v-leadership">
-      <h2>Leadership &amp; management</h2>
-      <p>Click a photo box to attach a photo, and click a bio to edit it. Entries are saved in this browser.</p>
-      <div class="tier">Founder &amp; pioneer</div>
+      <h2>Leadership &amp; Management</h2>
+      <p>Click a photo box to update a portrait, or click any bio text to edit it locally in your browser.</p>
+
+      <div class="tier">Founder &amp; Pioneer</div>
       <div class="grid" id="g-top"></div>
+
       <div class="tier">Administration</div>
       <div class="grid" id="g-admin"></div>
+
       <div class="tier">Management</div>
       <div class="grid" id="g-mgmt"></div>
-      <div class="tier">Committee</div>
+
+      <div class="tier">Executive Committee</div>
       <div class="grid" id="g-com"></div>
-      <div class="note">Add or remove committee members by duplicating a card entry in the page’s LEADERS list.</div>
+
+      <div class="note">Tip: All leadership profiles and duties are pre-loaded above. You can click any bio directly to customize notes on this device.</div>
     </section>
 
     <!-- DEPARTMENTS VIEW -->
     <section class="view" id="v-departments">
-      <h2>Departments</h2>
+      <h2>Ministry Departments (21)</h2>
+      <p>Structured ministry units driving spiritual growth, outreach, education, governance, and community empowerment.</p>
       <div class="grid" id="g-dep"></div>
     </section>
 
     <!-- GIRLS DIGNITY VIEW -->
     <section class="view" id="v-girls">
       <div class="hero">
+        <div class="hero-badge">Keeping Girls in School</div>
         <h1>Girls’ Dignity &amp; Outreach Initiative</h1>
         <p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
-        <a class="btn" href="#give">Donate pads</a>
-        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e5e7eb; text-align: center;">
-  <p style="margin: 4px 0; font-size: 14px;"><strong>Unaitas Paybill:</strong> 544600 | <strong>Account:</strong> 965815</p>
-  <img src="unaitas%20ecclessiah%20paybill.jpeg" alt="Lipa Na Unaitas Paybill 544600 Account Number 965815" style="max-width: 100%; height: auto; border-radius: 6px; margin-top: 8px;" />
-</div>
-        <a class="btn o" href="#contact">Volunteer</a>
+        <a class="btn" href="#give">Sponsor a Pad Pack</a>
+        <a class="btn o" href="#contact">Volunteer With Us</a>
       </div>
-      <p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, care essentials and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
-      <div class="grid">
-        <div class="card"><h3>Distribution</h3><p>Pad packs and hygiene kits delivered in communities and schools.</p></div>
-        <div class="card"><h3>Mentorship</h3><p>Girls’ talks on dignity, health and purpose.</p></div>
-        <div class="card"><h3>Partnerships</h3><p>Schools, children’s homes, businesses and churches.</p></div>
-      </div><h2>Sanitary Pad Outreach Moments</h2>
+
+      <p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, reusable hygiene kits, and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
+
       <div class="grid">
         <div class="card">
-          <div class="ph"><img src="group%201%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="role">01 · Relief</div>
+          <h3>Distribution</h3>
+          <p>Disposable and reusable sanitary pad packs delivered directly in communities and schools.</p>
+        </div>
+        <div class="card">
+          <div class="role">02 · Education</div>
+          <h3>Mentorship</h3>
+          <p>Interactive girls’ sessions on menstrual hygiene, self-worth, health and purpose.</p>
+        </div>
+        <div class="card">
+          <div class="role">03 · Collaboration</div>
+          <h3>Partnerships</h3>
+          <p>Working hand-in-hand with schools, children’s homes, businesses and churches.</p>
+        </div>
+      </div>
+
+      <h2>Sanitary Pad Outreach Moments</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="ph"><img src="group%201%20school.jpeg" alt="Sanitary pad outreach at school 1" loading="lazy"></div>
           <div class="role">Sanitary Pad Drive</div>
           <h3>School Outreach 1</h3>
         </div>
         <div class="card">
-          <div class="ph"><img src="group%202%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="ph"><img src="group%202%20school.jpeg" alt="Sanitary pad outreach at school 2" loading="lazy"></div>
           <div class="role">Sanitary Pad Drive</div>
           <h3>School Outreach 2</h3>
         </div>
         <div class="card">
-          <div class="ph"><img src="group%204%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="ph"><img src="group%204%20school.jpeg" alt="Sanitary pad outreach at school 3" loading="lazy"></div>
           <div class="role">Sanitary Pad Drive</div>
           <h3>School Outreach 3</h3>
         </div>
         <div class="card">
-          <div class="ph"><img src="group%206%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="ph"><img src="group%206%20school.jpeg" alt="Sanitary pad outreach at school 4" loading="lazy"></div>
           <div class="role">Sanitary Pad Drive</div>
           <h3>School Outreach 4</h3>
         </div>
         <div class="card">
-          <div class="ph"><img src="group%207%20school.jpeg" alt="Sanitary pad outreach at school"></div>
+          <div class="ph"><img src="group%207%20school.jpeg" alt="Sanitary pad outreach at school 5" loading="lazy"></div>
           <div class="role">Sanitary Pad Drive</div>
           <h3>School Outreach 5</h3>
         </div>
         <div class="card">
-          <div class="ph"><img src="group%208.jpeg" alt="Community and dignity outreach"></div>
+          <div class="ph"><img src="group%208.jpeg" alt="Community and dignity outreach" loading="lazy"></div>
           <div class="role">Community Outreach</div>
           <h3>Outreach Moment 6</h3>
         </div>
       </div>
-      <h2>How you can help</h2>
-      <p>Sponsor a pack, buy pads, or volunteer for a distribution day using any of the options below or <a href="#contact">contact us</a>.</p>
+
+      <div id="girls-giving-slot"></div>
     </section>
 
     <!-- CHILDRENS HOMES VIEW -->
     <section class="view" id="v-homes">
-      <h2>Children’s homes support</h2>
-      <p>The ministry supports over 20 children’s homes within Nairobi through food, school needs, hygiene supplies, mentorship and prayer.</p>
+      <h2>Children’s Homes Support (20+ Homes)</h2>
+      <p>The ministry supports over 20 children’s homes within Nairobi through food supplies, school requirements, hygiene essentials, mentorship and prayer.</p>
+
       <div class="grid">
-        <div class="card"><h3>Essentials</h3><p>Food, clothing and hygiene supplies.</p></div>
-        <div class="card"><h3>Education</h3><p>School needs and mentorship.</p></div>
-        <div class="card"><h3>Care</h3><p>Visits, counselling and spiritual support.</p></div>
+        <div class="card">
+          <div class="role">Daily Care</div>
+          <h3>Essentials</h3>
+          <p>Nutritious food baskets, clothing, bedding and personal hygiene supplies.</p>
+        </div>
+        <div class="card">
+          <div class="role">Future Readiness</div>
+          <h3>Education</h3>
+          <p>School stationery, uniforms, revision materials and youth mentorship.</p>
+        </div>
+        <div class="card">
+          <div class="role">Holistic Support</div>
+          <h3>Care &amp; Prayer</h3>
+          <p>Regular fellowship visits, emotional counselling and spiritual nourishment.</p>
+        </div>
       </div>
-      <h2>Gallery</h2>
-      <p style="color:var(--mu)">Attach outreach photos (saved in this browser).</p>
+
+      <h2>Upload Additional Outreach Photos</h2>
+      <p style="color:var(--mu)">Click any slot below to add new children’s home visit photos (saved locally in this browser).</p>
       <div class="grid" id="g-gal"></div>
-      <p><a class="btn" href="#give">Support a home</a></p>
+
+      <p style="margin-top:1.25rem;"><a class="btn" href="#give">Support a Children’s Home</a></p>
+    </section>
+
+    <!-- VIDEOS VIEW -->
+    <section class="view" id="v-videos">
+      <h2>Ministry &amp; Outreach Videos</h2>
+      <p>Watch our field outreach demonstrations or upload additional ministry videos directly from your device.</p>
+      <div class="grid" id="g-videos"></div>
     </section>
 
     <!-- BOOKS VIEW -->
     <section class="view" id="v-books">
-      <h2>Books &amp; publications</h2>
-      <p>Transformative books, devotionals and practical guides by Pastor Joshua on faith, discipleship and funding.</p>
-      <a class="btn" href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">View All My Books on Amazon</a>
-      <a class="btn o" style="color:var(--ac)" href="https://mcjackmaster.com" target="_blank" rel="noopener">Visit mcjackmaster.com</a>
+      <h2>Books &amp; Publications</h2>
+      <p>Transformative books, devotionals and practical guides by Pastor Joshua M. Kivoya on faith, wealth creation, online funding, investing and natural health.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="role">Wealth &amp; Stewardship</div>
+          <h3>Digital Wealth Blueprint</h3>
+          <p>A practical starter guide to building legitimate digital income streams and publishing on Amazon.</p>
+        </div>
+        <div class="card">
+          <div class="role">Grants &amp; Capital</div>
+          <h3>Online Funding Platforms</h3>
+          <p>10 proven places to find grants, crowdfunding, donations, investors and financial support.</p>
+        </div>
+        <div class="card">
+          <div class="role">Financial Wisdom</div>
+          <h3>From Poverty to Prosperity &amp; Investing</h3>
+          <p>Simple, applicable biblical and practical strategies to create and grow wealth from zero finance.</p>
+        </div>
+        <div class="card">
+          <div class="role">Holistic Wellness</div>
+          <h3>Mystery of Vegetables</h3>
+          <p>Be Your Own Doctor — natural herbs, fruits and vegetables for healthy living.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <a class="btn" href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">View All Books on Amazon</a>
+        <a class="btn o" style="color:var(--ac)" href="https://mcjackmaster.com" target="_blank" rel="noopener">Visit mcjackmaster.com</a>
+      </div>
     </section>
 
     <!-- SCHOOL & LEARNING VIEW -->
     <section class="view" id="v-learn">
-      <h2>Theology school &amp; learning</h2>
+      <h2>Theology School &amp; Digital Learning</h2>
       <div class="grid">
-        <div class="card"><h3>Theology School</h3><p>Structured theological studies with Certificates, Diplomas, Degrees, Master’s and PhD pathways.</p></div>
-        <div class="card"><h3>Online study &amp; technology</h3><p>Digital skills, AI tools, free learning platforms and legitimate remote work.</p></div>
-        <div class="card"><h3>Counselling</h3><p>Faith-grounded guidance for personal, relational and emotional wellbeing.</p></div>
+        <div class="card">
+          <div class="role">Biblical Scholarship</div>
+          <h3>Theology School</h3>
+          <p>Structured theological studies offering Certificates, Diplomas, Degrees, Master’s and PhD pathways.</p>
+        </div>
+        <div class="card">
+          <div class="role">21st-Century Skills</div>
+          <h3>Online Study &amp; Technology</h3>
+          <p>Practical training in digital skills, AI productivity tools, free learning platforms and remote work.</p>
+        </div>
+        <div class="card">
+          <div class="role">Family &amp; Wellbeing</div>
+          <h3>Counselling &amp; Mentorship</h3>
+          <p>Faith-grounded guidance for personal growth, marriage, and emotional wellbeing.</p>
+        </div>
       </div>
-      <p><a class="btn" href="#contact">Enquire to enrol</a></p>
+      <p style="margin-top:1.25rem;"><a class="btn" href="#contact">Enquire to Enrol</a></p>
     </section>
 
     <!-- GIVE VIEW -->
     <section class="view" id="v-give">
-      <h2>Support the ministry</h2>
-      <p>Your generosity helps us share the Gospel, supply pads to girls, support children’s homes and produce free teaching resources. Partner through prayer, volunteering or giving.</p>
+      <h2>Support the Ministry</h2>
+      <p>Your generosity helps us share the Gospel, supply sanitary pads to schoolgirls, support 20+ children’s homes and produce free teaching resources.</p>
       <div class="grid">
-        <div class="card"><h3>Donate pads</h3><p>Pad packs for the Girls’ Dignity Initiative.</p><a class="btn" href="#contact">Arrange a donation</a></div>
-        <div class="card"><h3>Volunteer</h3><p>Outreach, media, teaching, distribution.</p><a class="btn" href="#contact">Join us</a></div>
+        <div class="card">
+          <div class="role">Direct Impact</div>
+          <h3>Sponsor Sanitary Pads</h3>
+          <p>Provide disposable or reusable pad kits for the Girls’ Dignity Initiative.</p>
+          <a class="btn" href="#contact">Arrange a Donation</a>
+        </div>
+        <div class="card">
+          <div class="role">Serve With Us</div>
+          <h3>Volunteer</h3>
+          <p>Join our outreach, media, teaching, or distribution teams in Nairobi.</p>
+          <a class="btn navy" href="#contact">Join as Volunteer</a>
+        </div>
       </div>
+
+      <div id="main-giving-slot"></div>
     </section>
 
     <!-- CONTACT VIEW -->
     <section class="view" id="v-contact">
-      <h2>Contact us</h2>
-      <p>Prayer requests, partnership, outreach or enrolment: send us a message.</p>
+      <h2>Contact Us</h2>
+      <p>Prayer requests, partnership, outreach support or school enrolment — send us a direct message via WhatsApp.</p>
       <form id="cf">
-        <input id="cn" placeholder="Your name" required>
-        <input id="ce" placeholder="Phone or email" required>
+        <input id="cn" placeholder="Your full name" required>
+        <input id="ce" placeholder="Phone number or email" required>
         <select id="ct">
           <option>Prayer request</option>
-          <option>Partnership</option>
+          <option>Ministry partnership</option>
           <option>Girls’ Dignity donation</option>
           <option>Children’s home support</option>
-          <option>Theology school</option>
-          <option>Other</option>
+          <option>Theology school &amp; learning</option>
+          <option>Other inquiry</option>
         </select>
-        <textarea id="cm" rows="4" placeholder="Your message" required></textarea>
+        <textarea id="cm" rows="4" placeholder="Write your message here..." required></textarea>
         <button class="btn" type="submit">Send via WhatsApp</button>
       </form>
-      <p>Nairobi, Kenya · WhatsApp <a href="https://wa.me/254705048844">+254 705 048 844</a></p>
+      <p style="margin-top:1rem;"><strong>Location:</strong> Nairobi, Kenya &nbsp;·&nbsp; <strong>Direct WhatsApp:</strong> <a href="https://wa.me/254705048844" target="_blank" rel="noopener">+254 705 048 844</a></p>
     </section>
   </main>
 
   <footer>
     <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Emblem">
-    <p>© <span id="yr"></span> Kivoya Ecclessiah Ministries International · Nairobi, Kenya</p>
+    <p>© <span id="yr"></span> Kivoya Ecclessiah Ministries International · Nairobi, Kenya · John 10:10</p>
     <p>
       <a href="https://www.youtube.com/channel/UCR3VW12inO6PcWuyEwEvpxg" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.facebook.com/profile.php?id=61570920526854" target="_blank" rel="noopener">Facebook</a>
@@ -643,6 +1027,24 @@ line-height: 1.65;
   </footer>
 
   <script>
+    /* Theme Switcher (Light / Dark) */
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem("emi_theme"); } catch (e) {}
+      if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+      if (btn) {
+        btn.onclick = function () {
+          var current = document.documentElement.getAttribute("data-theme");
+          var next = current === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("emi_theme", next); } catch (e) {}
+        };
+      }
+    })();
+
+    /* Leadership Data */
     var LEADERS = {
       top: [
         ["Founder", "Pastor Joshua Musyoka", "my profile photo.jpg", "Pastor Joshua is the Founder of Kivoya Ecclessiah Ministries International (KEMI), based in Nairobi, Kenya. A passionate teacher of the Gospel, author, and digital educator, he is dedicated to spiritual transformation and holistic community empowerment. Duties: Casts the overarching spiritual and strategic vision of the ministry, provides pastoral oversight, leads apostolic teaching and broadcasting, and mentors leaders across all departments."],
@@ -664,6 +1066,7 @@ line-height: 1.65;
       ]
     };
 
+    /* 21 Departments Data */
     var DEPTS = [
       ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Leading the Pastoral & Discipleship department, he guides believers in sound teaching, prayer, mentorship, and personal follow-up so members grow in spiritual maturity, grounded leadership, and faithful service."],
       ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
@@ -691,289 +1094,264 @@ line-height: 1.65;
     function ld(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-    function card(id, role, name, withBio, defaultPhoto, defaultBio) {
+    function createCard(id, role, name, withBio, defaultPhoto, defaultBio) {
       var d = document.createElement("div");
       d.className = "card";
       var img = ld("p:" + id) || defaultPhoto;
-      d.innerHTML = '<div class="ph">' + (img ? '<img alt="' + name + '" src="' + img + '">' : "Click to attach photo") + '</div><div class="role"></div><h3></h3>' + (withBio ? '<div class="bio" contenteditable="true">Click to add a short bio.</div>' : "");
+      d.innerHTML =
+        '<div class="ph" title="Click to upload or replace photo">' +
+          (img ? '<img alt="' + name + '" src="' + img + '" loading="lazy">' : "+ Click to attach photo") +
+        '</div>' +
+        '<div class="role"></div>' +
+        '<h3></h3>' +
+        (withBio ? '<div class="bio" contenteditable="true" title="Click to edit bio">Click to add a short bio.</div>' : "");
+
       d.querySelector(".role").textContent = role;
       d.querySelector("h3").textContent = name;
+
       var inp = document.createElement("input");
       inp.type = "file";
       inp.accept = "image/*";
       inp.hidden = true;
       d.appendChild(inp);
+
       var ph = d.querySelector(".ph");
-      ph.onclick = function() { inp.click(); };
-      inp.onchange = function() {
+      ph.onclick = function () { inp.click(); };
+      inp.onchange = function () {
         var f = inp.files[0];
         if (!f) return;
         var r = new FileReader();
-        r.onload = function() {
+        r.onload = function () {
           var im = new Image();
-          im.onload = function() {
+          im.onload = function () {
             var c = document.createElement("canvas");
             var s = Math.min(1, 500 / Math.max(im.width, im.height));
             c.width = im.width * s;
             c.height = im.height * s;
             c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-            var u = c.toDataURL("image/jpeg", 0.8);
-            ph.innerHTML = '<img alt="" src="' + u + '">';
+            var u = c.toDataURL("image/jpeg", 0.82);
+            ph.innerHTML = '<img alt="' + name + '" src="' + u + '">';
             sv("p:" + id, u);
           };
           im.src = r.result;
         };
         r.readAsDataURL(f);
       };
+
       if (withBio) {
         var b = d.querySelector(".bio");
         var sb = ld("b:" + id) || defaultBio;
         if (sb) b.textContent = sb;
-        b.oninput = function() { sv("b:" + id, b.textContent); };
+        b.oninput = function () { sv("b:" + id, b.textContent); };
       }
+
       return d;
     }
 
-    ["top", "admin", "mgmt", "com"].forEach(function(g) {
+    /* Render Leadership Tiers */
+    ["top", "admin", "mgmt", "com"].forEach(function (g) {
       var el = document.getElementById("g-" + g);
       if (el) {
-        LEADERS[g].forEach(function(p, i) {
-          el.appendChild(card(g + i, p[0], p[1], true, p[2], p[3]));
+        LEADERS[g].forEach(function (p, i) {
+          el.appendChild(createCard(g + i, p[0], p[1], true, p[2], p[3]));
         });
       }
     });
 
+    /* Render 21 Departments */
     var gd = document.getElementById("g-dep");
     if (gd) {
       gd.innerHTML = "";
-      DEPTS.forEach(function(d, i) {
-        var c = card("dep" + i, d[2], d[0], true, d[3], d[4]);
+      DEPTS.forEach(function (d, i) {
+        var c = createCard("dep" + i, d[2], d[0], true, d[3], d[4]);
         var desc = document.createElement("p");
+        desc.style.fontWeight = "600";
+        desc.style.color = "var(--tx)";
         desc.textContent = d[1];
         c.insertBefore(desc, c.querySelector(".bio"));
         gd.appendChild(c);
       });
     }
 
-    var GALLERY_PHOTOS = [
-  ["Sanitary Pad & School Outreach", "Institution Outreach 1", "group 1 school.jpeg"],
-  ["Sanitary Pad & School Outreach", "Institution Outreach 2", "group 2 school.jpeg"],
-  ["Sanitary Pad & School Outreach", "Institution Outreach 3", "group 4 school.jpeg"],
-  ["Sanitary Pad & School Outreach", "Institution Outreach 4", "group 6 school.jpeg"],
-  ["Sanitary Pad & School Outreach", "Institution Outreach 5", "group 7 school.jpeg"],
-  ["Community & Dignity Outreach", "Institution Outreach 6", "group 8.jpeg"]
-];
+    /* Render Open Upload Slots for Children's Homes */
+    var gg = document.getElementById("g-gal");
+    if (gg) {
+      gg.innerHTML = "";
+      for (var gIdx = 1; gIdx <= 4; gIdx++) {
+        gg.appendChild(createCard("homes_gal" + gIdx, "Children’s Home Visit", "Outreach Visit Photo " + gIdx, false, "", ""));
+      }
+    }
 
-var gg = document.getElementById("g-gal");
-if (gg) {
-  gg.innerHTML = "";
-  GALLERY_PHOTOS.forEach(function (item, i) {
-    gg.appendChild(
-      card("gal" + i, item[0], item[1], false, encodeURI(item[2]), "")
-    );
-  });
-}
+    /* Unified Giving Card (Rendered cleanly in Give & Girls' Dignity views) */
+    var givingCardHTML =
+      '<div class="giving-card">' +
+        '<div>' +
+          '<span class="giving-badge">Verified Official Ministry Accounts</span>' +
+          '<h3 style="margin-top:0.25rem;font-size:1.3rem;">Support &amp; Sponsor Sanitary Pads</h3>' +
+          '<p style="color:var(--mu);margin-bottom:0.8rem;">Every contribution directly supports vulnerable schoolgirls, children’s homes, and Gospel outreach.</p>' +
+          '<div class="pay-row"><strong>Lipa Na Unaitas Paybill:</strong> 544600 &nbsp;|&nbsp; <strong>Account:</strong> 965815</div>' +
+          '<div class="pay-row"><strong>M-Pesa Till Number:</strong> 3183707</div>' +
+          '<div class="pay-row"><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div>' +
+          '<a class="btn" style="margin-top:0.6rem;" href="https://wa.me/254705048844?text=Hello%20EMI%2C%20I%20would%20like%20to%20confirm%20my%20ministry%20support%20or%20sanitary%20pad%20donation." target="_blank" rel="noopener">Confirm Contribution on WhatsApp</a>' +
+        '</div>' +
+        '<div class="giving-qr">' +
+          '<img src="unaitas%20ecclessiah%20paybill.jpeg" alt="Lipa Na Unaitas Paybill 544600 Account Number 965815" loading="lazy">' +
+        '</div>' +
+      '</div>';
 
-    var views = ["home", "about", "leadership", "departments", "girls", "homes", "books", "learn", "give", "contact"];
+    var mainGivingSlot = document.getElementById("main-giving-slot");
+    var girlsGivingSlot = document.getElementById("girls-giving-slot");
+    if (mainGivingSlot) mainGivingSlot.innerHTML = givingCardHTML;
+    if (girlsGivingSlot) girlsGivingSlot.innerHTML = givingCardHTML;
+
+    /* Videos Section (Pre-loaded with your repository MP4 + 3 extra upload slots) */
+    var VIDEO_SLOTS = [
+      {
+        id: "vid1",
+        defaultSrc: "Rachael%20Demostrating%20how%20to%20use%20sanitary%20pad.mp4",
+        defaultTitle: "Christine Rachael: Reusable Sanitary Pads Demo — Mtwapa Secondary School (Mombasa)",
+        defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County, explaining why the sewn-in liner prevents leaks and shifting, makes washing and changing at school easier, and avoids plastic sweating or chafing."
+      },
+      {
+        id: "vid2",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 2",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      },
+      {
+        id: "vid3",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 3",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      },
+      {
+        id: "vid4",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 4",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      }
+    ];
+
+    var gv = document.getElementById("g-videos");
+    if (gv) {
+      gv.innerHTML = "";
+      VIDEO_SLOTS.forEach(function (slot) {
+        var box = document.createElement("div");
+        box.className = "card";
+
+        var savedTitle = ld("vt:" + slot.id) || slot.defaultTitle;
+        var savedDesc = ld("vd:" + slot.id) || slot.defaultDesc;
+        var savedSrc = ld("vs:" + slot.id) || slot.defaultSrc;
+
+        box.innerHTML =
+          '<div style="margin-bottom:0.75rem;border-radius:10px;overflow:hidden;background:#07132c;border:1px solid var(--bd);">' +
+            '<video controls preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000;"></video>' +
+          '</div>' +
+          '<label style="display:block;font-size:0.74rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">Video Title</label>' +
+          '<input type="text" class="vid-title" placeholder="Enter video title" style="margin-bottom:0.65rem;">' +
+          '<label style="display:block;font-size:0.74rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">Description</label>' +
+          '<textarea class="vid-desc" rows="3" placeholder="Write a description for this video" style="margin-bottom:0.75rem;"></textarea>' +
+          '<button type="button" class="btn navy vid-upload-btn" style="margin:0;">Select / Replace Video File</button>' +
+          '<p class="vid-status" style="font-size:0.8rem;color:var(--mu);margin-top:0.45rem;"></p>';
+
+        var videoEl = box.querySelector("video");
+        var titleInp = box.querySelector(".vid-title");
+        var descInp = box.querySelector(".vid-desc");
+        var uploadBtn = box.querySelector(".vid-upload-btn");
+        var statusEl = box.querySelector(".vid-status");
+
+        titleInp.value = savedTitle;
+        descInp.value = savedDesc;
+
+        if (savedSrc) {
+          videoEl.src = savedSrc;
+          statusEl.textContent = slot.defaultSrc && savedSrc === slot.defaultSrc
+            ? "Official outreach video ready to play."
+            : "Saved video loaded.";
+        } else {
+          statusEl.textContent = "No video selected yet (MP4, WebM, MOV).";
+        }
+
+        titleInp.oninput = function () { sv("vt:" + slot.id, titleInp.value); };
+        descInp.oninput = function () { sv("vd:" + slot.id, descInp.value); };
+
+        var fileInp = document.createElement("input");
+        fileInp.type = "file";
+        fileInp.accept = "video/*";
+        fileInp.hidden = true;
+        box.appendChild(fileInp);
+
+        uploadBtn.onclick = function () { fileInp.click(); };
+
+        fileInp.onchange = function () {
+          var file = fileInp.files[0];
+          if (!file) return;
+
+          var objectUrl = URL.createObjectURL(file);
+          videoEl.src = objectUrl;
+          videoEl.load();
+
+          if (slot.id !== "vid1" && (!titleInp.value || titleInp.value === slot.defaultTitle)) {
+            var cleanName = file.name.replace(/\.[^/.]+$/, "");
+            titleInp.value = cleanName;
+            sv("vt:" + slot.id, cleanName);
+          }
+
+          if (file.size <= 3500000) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                sv("vs:" + slot.id, reader.result);
+                statusEl.textContent = "Uploaded & saved: " + file.name;
+              } catch (err) {
+                statusEl.textContent = "Playing in session: " + file.name;
+              }
+            };
+            reader.readAsDataURL(file);
+          } else {
+            statusEl.textContent = "Playing in session: " + file.name;
+          }
+        };
+
+        gv.appendChild(box);
+      });
+    }
+
+    /* Single-Page View Routing */
+    var views = ["home", "about", "leadership", "departments", "girls", "homes", "videos", "books", "learn", "give", "contact"];
     function route() {
       var h = location.hash.replace("#", "");
       if (views.indexOf(h) < 0) h = "home";
-      views.forEach(function(v) {
+      views.forEach(function (v) {
         var sec = document.getElementById("v-" + v);
         if (sec) sec.classList.toggle("on", v === h);
       });
-      document.querySelectorAll("#nav a").forEach(function(a) {
+      document.querySelectorAll("#nav a").forEach(function (a) {
         a.classList.toggle("on", a.getAttribute("href") === "#" + h);
       });
       window.scrollTo(0, 0);
     }
 
-    var givingBoxHTML = '<div id="ministry-giving-box" style="margin-top:1.2rem;padding:1.1rem;border:1px solid #d49b27;border-radius:10px;background:#f9fafb;color:#111827">' +
-  '<h3 style="margin-top:0;color:#102a5c">Support &amp; Buy Pads Details</h3>' +
-  '<p style="margin:0.35rem 0"><strong>Unaitas Paybill:</strong> 544600 &nbsp;|&nbsp; <strong>Account Number:</strong> 965815</p>' +
-  '<p style="margin:0.35rem 0"><strong>M-Pesa Till Number:</strong> 3183707</p>' +
-  '<p style="margin:0.35rem 0"><strong>M-Pesa / Sendwave / Remitly:</strong> +254705048844</p>' +
-  '<a class="btn" href="https://wa.me/254705048844?text=Hello%2C%20I%20would%20like%20to%20confirm%20support%20or%20pad%20donation" target="_blank" rel="noopener">Confirm on WhatsApp</a>' +
-'</div>';
-
-    function renderGivingDetails() {
-      ["v-give", "v-girls"].forEach(function(id) {
-        var sec = document.getElementById(id);
-        if (sec && !sec.querySelector("#ministry-giving-box")) {
-          sec.insertAdjacentHTML("beforeend", givingBoxHTML);
-        }
-      });
-    }
-
-    window.addEventListener("hashchange", function() {
-      route();
-      renderGivingDetails();
-    });
+    window.addEventListener("hashchange", route);
     route();
-    renderGivingDetails();
 
+    /* Current Year */
     var yr = document.getElementById("yr");
     if (yr) yr.textContent = new Date().getFullYear();
 
+    /* WhatsApp Contact Form */
     var cf = document.getElementById("cf");
     if (cf) {
-      cf.onsubmit = function(e) {
+      cf.onsubmit = function (e) {
         e.preventDefault();
         var cn = document.getElementById("cn").value;
         var ce = document.getElementById("ce").value;
         var ct = document.getElementById("ct").value;
         var cm = document.getElementById("cm").value;
-        var t = "Hello EMI. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
+        var t = "Hello Kivoya Ecclessiah Ministries International. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
         window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
       };
-    }<!-- VIDEOS VIEW -->
-<section class="view" id="v-videos">
-  <h2>Ministry &amp; Outreach Videos</h2>
-  <p>Upload at least 4 videos directly from your device, set a custom name and description for each, and click play to watch.</p>
-  <div class="grid" id="g-videos"></div>
-</section>
-
-<script>
-(function () {
-  var nav = document.getElementById("nav");
-  if (nav && !nav.querySelector('a[href="#videos"]')) {
-    var vidLink = document.createElement("a");
-    vidLink.href = "#videos";
-    vidLink.textContent = "Videos";
-    var homesLink = nav.querySelector('a[href="#homes"]');
-    if (homesLink && homesLink.nextSibling) {
-      nav.insertBefore(vidLink, homesLink.nextSibling);
-    } else {
-      nav.appendChild(vidLink);
     }
-  }
-
-  if (typeof views !== "undefined" && views.indexOf("videos") === -1) {
-    var hIdx = views.indexOf("homes");
-    if (hIdx > -1) {
-      views.splice(hIdx + 1, 0, "videos");
-    } else {
-      views.push("videos");
-    }
-    if (typeof route === "function") route();
-  }
-
-  var VIDEO_SLOTS = [
-    {
-      id: "vid1",
-      defaultTitle: "Christine Rachael: Reusable Sanitary Pads Demo — Mtwapa Secondary School (Mombasa)",
-      defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County, explaining why the sewn-in liner prevents leaks and shifting, makes washing and changing at school easier, and avoids plastic sweating or chafing."
-    },
-    {
-      id: "vid2",
-      defaultTitle: "Outreach Video 2",
-      defaultDesc: "Add a short description for this video."
-    },
-    {
-      id: "vid3",
-      defaultTitle: "Outreach Video 3",
-      defaultDesc: "Add a short description for this video."
-    },
-    {
-      id: "vid4",
-      defaultTitle: "Outreach Video 4",
-      defaultDesc: "Add a short description for this video."
-    }
-  ];
-
-  var memoryVideos = {};
-  var gv = document.getElementById("g-videos");
-  if (!gv) return;
-
-  gv.innerHTML = "";
-  VIDEO_SLOTS.forEach(function (slot) {
-    var box = document.createElement("div");
-    box.className = "card";
-
-    var savedTitle = (typeof ld === "function" ? ld("vt:" + slot.id) : null) || slot.defaultTitle;
-    var savedDesc = (typeof ld === "function" ? ld("vd:" + slot.id) : null) || slot.defaultDesc;
-    var savedSrc = (typeof ld === "function" ? ld("vs:" + slot.id) : null) || "";
-
-    box.innerHTML =
-      '<div class="video-player-wrap" style="margin-bottom:0.65rem;border-radius:10px;overflow:hidden;background:#09142e;border:1px solid var(--bd);">' +
-        '<video controls preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000;"></video>' +
-      '</div>' +
-      '<label style="display:block;font-size:0.78rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">Video Name</label>' +
-      '<input type="text" class="vid-title" placeholder="Enter video name" style="margin-bottom:0.6rem;">' +
-      '<label style="display:block;font-size:0.78rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">Description</label>' +
-      '<textarea class="vid-desc" rows="3" placeholder="Write a description for this video" style="margin-bottom:0.65rem;"></textarea>' +
-      '<button type="button" class="btn vid-upload-btn" style="margin:0;">Upload Video File</button>' +
-      '<p class="vid-status" style="font-size:0.8rem;color:var(--mu);margin-top:0.4rem;"></p>';
-
-    var videoEl = box.querySelector("video");
-    var titleInp = box.querySelector(".vid-title");
-    var descInp = box.querySelector(".vid-desc");
-    var uploadBtn = box.querySelector(".vid-upload-btn");
-    var statusEl = box.querySelector(".vid-status");
-
-    titleInp.value = savedTitle;
-    descInp.value = savedDesc;
-    if (savedSrc) {
-      videoEl.src = savedSrc;
-      statusEl.textContent = "Loaded saved video.";
-    } else {
-      statusEl.textContent = slot.id === "vid1"
-        ? "Ready for Mtwapa Secondary School video upload (MP4, WebM, MOV)."
-        : "No video uploaded yet (MP4, WebM, MOV).";
-    }
-
-    titleInp.oninput = function () {
-      if (typeof sv === "function") sv("vt:" + slot.id, titleInp.value);
-    };
-
-    descInp.oninput = function () {
-      if (typeof sv === "function") sv("vd:" + slot.id, descInp.value);
-    };
-
-    var fileInp = document.createElement("input");
-    fileInp.type = "file";
-    fileInp.accept = "video/*";
-    fileInp.hidden = true;
-    box.appendChild(fileInp);
-
-    uploadBtn.onclick = function () {
-      fileInp.click();
-    };
-
-    fileInp.onchange = function () {
-      var file = fileInp.files[0];
-      if (!file) return;
-
-      var objectUrl = URL.createObjectURL(file);
-      memoryVideos[slot.id] = objectUrl;
-      videoEl.src = objectUrl;
-      videoEl.load();
-
-      if (slot.id !== "vid1" && (!titleInp.value || titleInp.value === slot.defaultTitle)) {
-        var cleanName = file.name.replace(/\.[^/.]+$/, "");
-        titleInp.value = cleanName;
-        if (typeof sv === "function") sv("vt:" + slot.id, cleanName);
-      }
-
-      if (file.size <= 3500000) {
-        var reader = new FileReader();
-        reader.onload = function () {
-          try {
-            if (typeof sv === "function") sv("vs:" + slot.id, reader.result);
-            statusEl.textContent = "Uploaded & saved: " + file.name;
-          } catch (err) {
-            statusEl.textContent = "Playing in this session: " + file.name + " (large file not persisted)";
-          }
-        };
-        reader.readAsDataURL(file);
-      } else {
-        statusEl.textContent = "Playing in this session: " + file.name + " (large file; re-select if you reload)";
-      }
-    };
-
-    gv.appendChild(box);
-  });
-})();
   </script>
 </body>
 </html>
