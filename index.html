@@ -1206,4 +1206,161 @@
       }
     }
 
-    /* Unified Giving Card (Rendered cleanly in Give & Girls' Dignity views
+    /* Unified Giving Card (Rendered cleanly in Give & Girls' Dignity views) */
+    var givingCardHTML =
+      '<div class="giving-card">' +
+        '<div>' +
+          '<span class="giving-badge">Verified Official Ministry Accounts</span>' +
+          '<h3 style="margin-top:0.25rem;font-size:1.3rem;">Support &amp; Sponsor Sanitary Pads</h3>' +
+          '<p style="color:var(--mu);margin-bottom:0.8rem;">Every contribution directly supports vulnerable schoolgirls, children’s homes, and Gospel outreach.</p>' +
+          '<div class="pay-row"><strong>Lipa Na Unaitas Paybill:</strong> 544600 &nbsp;|&nbsp; <strong>Account:</strong> 965815</div>' +
+          '<div class="pay-row"><strong>M-Pesa Till Number:</strong> 3183707</div>' +
+          '<div class="pay-row"><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div>' +
+          '<a class="btn" style="margin-top:0.6rem;" href="https://wa.me/254705048844?text=Hello%20EMI%2C%20I%20would%20like%20to%20confirm%20my%20ministry%20support%20or%20sanitary%20pad%20donation." target="_blank" rel="noopener noreferrer">Confirm Contribution on WhatsApp</a>' +
+        '</div>' +
+        '<div class="giving-qr">' +
+          '<img src="unaitas%20ecclessiah%20paybill.jpeg" alt="Lipa Na Unaitas Paybill 544600 Account Number 965815" loading="lazy">' +
+        '</div>' +
+      '</div>';
+
+    var mainGivingSlot = document.getElementById("main-giving-slot");
+    var girlsGivingSlot = document.getElementById("girls-giving-slot");
+    if (mainGivingSlot) mainGivingSlot.innerHTML = givingCardHTML;
+    if (girlsGivingSlot) girlsGivingSlot.innerHTML = givingCardHTML;
+
+    /* Videos Section */
+    var VIDEO_SLOTS = [
+      {
+        id: "vid1",
+        defaultSrc: "Rachael%20Demostrating%20how%20to%20use%20sanitary%20pad.mp4",
+        defaultTitle: "Christine Rachael: Reusable Sanitary Pads Demo — Mtwapa Secondary School (Mombasa)",
+        defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County, explaining why the sewn-in liner prevents leaks and shifting, makes washing and changing at school easier, and avoids plastic sweating or chafing."
+      },
+      {
+        id: "vid2",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 2",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      },
+      {
+        id: "vid3",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 3",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      },
+      {
+        id: "vid4",
+        defaultSrc: "",
+        defaultTitle: "Ministry Outreach & Teaching Video 4",
+        defaultDesc: "Upload a video from your device and add a custom title and description."
+      }
+    ];
+
+    var gv = document.getElementById("g-videos");
+    if (gv) {
+      gv.innerHTML = "";
+      VIDEO_SLOTS.forEach(function (slot) {
+        var box = document.createElement("div");
+        box.className = "card";
+
+        var savedTitle = ld("vt:" + slot.id) || slot.defaultTitle;
+        var savedDesc = ld("vd:" + slot.id) || slot.defaultDesc;
+        var savedSrc = slot.defaultSrc;
+
+        box.innerHTML =
+          '<div style="margin-bottom:0.75rem;border-radius:10px;overflow:hidden;background:#07132c;border:1px solid var(--bd);">' +
+            '<video controls preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000;"></video>' +
+          '</div>' +
+          '<label style="display:block;font-size:0.74rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">Video Title</label>' +
+          '<input type="text" class="vid-title" placeholder="Enter video title" style="margin-bottom:0.65rem;">' +
+          '<label style="display:block;font-size:0.74rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem;">Description</label>' +
+          '<textarea class="vid-desc" rows="3" placeholder="Write a description for this video" style="margin-bottom:0.75rem;"></textarea>' +
+          '<button type="button" class="btn navy vid-upload-btn" style="margin:0;">Select / Replace Video File</button>' +
+          '<p class="vid-status" style="font-size:0.8rem;color:var(--mu);margin-top:0.45rem;"></p>';
+
+        var videoEl = box.querySelector("video");
+        var titleInp = box.querySelector(".vid-title");
+        var descInp = box.querySelector(".vid-desc");
+        var uploadBtn = box.querySelector(".vid-upload-btn");
+        var statusEl = box.querySelector(".vid-status");
+
+        titleInp.value = savedTitle;
+        descInp.value = savedDesc;
+
+        if (savedSrc) {
+          videoEl.src = savedSrc;
+          statusEl.textContent = "Official outreach video ready to play.";
+        } else {
+          statusEl.textContent = "No video selected yet (MP4, WebM, MOV).";
+        }
+
+        titleInp.oninput = function () { sv("vt:" + slot.id, titleInp.value); };
+        descInp.oninput = function () { sv("vd:" + slot.id, descInp.value); };
+
+        var fileInp = document.createElement("input");
+        fileInp.type = "file";
+        fileInp.accept = "video/*";
+        fileInp.hidden = true;
+        box.appendChild(fileInp);
+
+        uploadBtn.onclick = function () { fileInp.click(); };
+
+        fileInp.onchange = function () {
+          var file = fileInp.files && fileInp.files[0];
+          if (!file) return;
+
+          var objectUrl = URL.createObjectURL(file);
+          videoEl.src = objectUrl;
+          videoEl.load();
+
+          if (slot.id !== "vid1" && (!titleInp.value || titleInp.value === slot.defaultTitle)) {
+            var cleanName = file.name.replace(/\.[^/.]+$/, "");
+            titleInp.value = cleanName;
+            sv("vt:" + slot.id, cleanName);
+          }
+
+          statusEl.textContent = "Playing in session: " + file.name;
+        };
+
+        gv.appendChild(box);
+      });
+    }
+
+    /* Single-Page View Routing */
+    var views = ["home", "about", "leadership", "departments", "girls", "homes", "videos", "books", "learn", "give", "contact"];
+    function route() {
+      var h = location.hash.replace("#", "");
+      if (views.indexOf(h) < 0) h = "home";
+      views.forEach(function (v) {
+        var sec = document.getElementById("v-" + v);
+        if (sec) sec.classList.toggle("on", v === h);
+      });
+      document.querySelectorAll("#nav a").forEach(function (a) {
+        a.classList.toggle("on", a.getAttribute("href") === "#" + h);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", route);
+    route();
+
+    /* Current Year */
+    var yr = document.getElementById("yr");
+    if (yr) yr.textContent = new Date().getFullYear();
+
+    /* WhatsApp Contact Form */
+    var cf = document.getElementById("cf");
+    if (cf) {
+      cf.onsubmit = function (e) {
+        e.preventDefault();
+        var cn = document.getElementById("cn").value;
+        var ce = document.getElementById("ce").value;
+        var ct = document.getElementById("ct").value;
+        var cm = document.getElementById("cm").value;
+        var t = "Hello Ecclessiah Ministries International. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
+        window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank", "noopener,noreferrer");
+      };
+    }
+  </script>
+</body>
+</html>
