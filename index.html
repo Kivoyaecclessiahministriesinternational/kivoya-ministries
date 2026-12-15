@@ -826,7 +826,154 @@ if (gg) {
         var t = "Hello EMI. I am " + cn + " (" + ce + "). Topic: " + ct + ". " + cm;
         window.open("https://wa.me/254705048844?text=" + encodeURIComponent(t), "_blank");
       };
+    }<!-- VIDEOS VIEW -->
+<section class="view" id="v-videos">
+  <h2>Ministry &amp; Outreach Videos</h2>
+  <p>Upload at least 4 videos directly from your device, set a custom name and description for each, and click play to watch.</p>
+  <div class="grid" id="g-videos"></div>
+</section>
+
+<script>
+(function () {
+  var nav = document.getElementById("nav");
+  if (nav && !nav.querySelector('a[href="#videos"]')) {
+    var vidLink = document.createElement("a");
+    vidLink.href = "#videos";
+    vidLink.textContent = "Videos";
+    var homesLink = nav.querySelector('a[href="#homes"]');
+    if (homesLink && homesLink.nextSibling) {
+      nav.insertBefore(vidLink, homesLink.nextSibling);
+    } else {
+      nav.appendChild(vidLink);
     }
+  }
+
+  if (typeof views !== "undefined" && views.indexOf("videos") === -1) {
+    var hIdx = views.indexOf("homes");
+    if (hIdx > -1) {
+      views.splice(hIdx + 1, 0, "videos");
+    } else {
+      views.push("videos");
+    }
+    if (typeof route === "function") route();
+  }
+
+  var VIDEO_SLOTS = [
+    {
+      id: "vid1",
+      defaultTitle: "Christine Rachael: Reusable Sanitary Pads Demo — Mtwapa Secondary School (Mombasa)",
+      defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County, explaining why the sewn-in liner prevents leaks and shifting, makes washing and changing at school easier, and avoids plastic sweating or chafing."
+    },
+    {
+      id: "vid2",
+      defaultTitle: "Outreach Video 2",
+      defaultDesc: "Add a short description for this video."
+    },
+    {
+      id: "vid3",
+      defaultTitle: "Outreach Video 3",
+      defaultDesc: "Add a short description for this video."
+    },
+    {
+      id: "vid4",
+      defaultTitle: "Outreach Video 4",
+      defaultDesc: "Add a short description for this video."
+    }
+  ];
+
+  var memoryVideos = {};
+  var gv = document.getElementById("g-videos");
+  if (!gv) return;
+
+  gv.innerHTML = "";
+  VIDEO_SLOTS.forEach(function (slot) {
+    var box = document.createElement("div");
+    box.className = "card";
+
+    var savedTitle = (typeof ld === "function" ? ld("vt:" + slot.id) : null) || slot.defaultTitle;
+    var savedDesc = (typeof ld === "function" ? ld("vd:" + slot.id) : null) || slot.defaultDesc;
+    var savedSrc = (typeof ld === "function" ? ld("vs:" + slot.id) : null) || "";
+
+    box.innerHTML =
+      '<div class="video-player-wrap" style="margin-bottom:0.65rem;border-radius:10px;overflow:hidden;background:#09142e;border:1px solid var(--bd);">' +
+        '<video controls preload="metadata" style="width:100%;aspect-ratio:16/9;display:block;background:#000;"></video>' +
+      '</div>' +
+      '<label style="display:block;font-size:0.78rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">Video Name</label>' +
+      '<input type="text" class="vid-title" placeholder="Enter video name" style="margin-bottom:0.6rem;">' +
+      '<label style="display:block;font-size:0.78rem;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.2rem;">Description</label>' +
+      '<textarea class="vid-desc" rows="3" placeholder="Write a description for this video" style="margin-bottom:0.65rem;"></textarea>' +
+      '<button type="button" class="btn vid-upload-btn" style="margin:0;">Upload Video File</button>' +
+      '<p class="vid-status" style="font-size:0.8rem;color:var(--mu);margin-top:0.4rem;"></p>';
+
+    var videoEl = box.querySelector("video");
+    var titleInp = box.querySelector(".vid-title");
+    var descInp = box.querySelector(".vid-desc");
+    var uploadBtn = box.querySelector(".vid-upload-btn");
+    var statusEl = box.querySelector(".vid-status");
+
+    titleInp.value = savedTitle;
+    descInp.value = savedDesc;
+    if (savedSrc) {
+      videoEl.src = savedSrc;
+      statusEl.textContent = "Loaded saved video.";
+    } else {
+      statusEl.textContent = slot.id === "vid1"
+        ? "Ready for Mtwapa Secondary School video upload (MP4, WebM, MOV)."
+        : "No video uploaded yet (MP4, WebM, MOV).";
+    }
+
+    titleInp.oninput = function () {
+      if (typeof sv === "function") sv("vt:" + slot.id, titleInp.value);
+    };
+
+    descInp.oninput = function () {
+      if (typeof sv === "function") sv("vd:" + slot.id, descInp.value);
+    };
+
+    var fileInp = document.createElement("input");
+    fileInp.type = "file";
+    fileInp.accept = "video/*";
+    fileInp.hidden = true;
+    box.appendChild(fileInp);
+
+    uploadBtn.onclick = function () {
+      fileInp.click();
+    };
+
+    fileInp.onchange = function () {
+      var file = fileInp.files[0];
+      if (!file) return;
+
+      var objectUrl = URL.createObjectURL(file);
+      memoryVideos[slot.id] = objectUrl;
+      videoEl.src = objectUrl;
+      videoEl.load();
+
+      if (slot.id !== "vid1" && (!titleInp.value || titleInp.value === slot.defaultTitle)) {
+        var cleanName = file.name.replace(/\.[^/.]+$/, "");
+        titleInp.value = cleanName;
+        if (typeof sv === "function") sv("vt:" + slot.id, cleanName);
+      }
+
+      if (file.size <= 3500000) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            if (typeof sv === "function") sv("vs:" + slot.id, reader.result);
+            statusEl.textContent = "Uploaded & saved: " + file.name;
+          } catch (err) {
+            statusEl.textContent = "Playing in this session: " + file.name + " (large file not persisted)";
+          }
+        };
+        reader.readAsDataURL(file);
+      } else {
+        statusEl.textContent = "Playing in this session: " + file.name + " (large file; re-select if you reload)";
+      }
+    };
+
+    gv.appendChild(box);
+  });
+})();
   </script>
 </body>
 </html>
