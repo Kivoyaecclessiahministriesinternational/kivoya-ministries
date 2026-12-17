@@ -1624,6 +1624,7 @@
           "• Lipa Na Unaitas Paybill: 544600\n" +
           "• Account Number: 965815\n" +
           "• Alternative M-Pesa Till: 3183707\n" +
+          "• M-Pesa / Sendwave / Remitly: +254 705 048 844\n" +
           "Use the 'Become a Partner — KES 1,000' section to send your confirmation directly on WhatsApp (+254 705 048 844)."
       },
       {
@@ -1808,7 +1809,7 @@
           {
             sender: "bot",
             text:
-              "Welcome to Ecclessiah Ministries International! Ask me about our KES 1,000 partnership, Paybill 544600 (Account 965815), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership. If I can't answer your question, you can forward the chat to WhatsApp (+254 705 048 844).",
+              "Welcome to Ecclessiah Ministries International! Ask me about our KES 1,000 partnership, Paybill 544600 (Account 965815), M-Pesa / Sendwave / Remitly (+254 705 048 844), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership. If I can't answer your question, you can forward the chat to WhatsApp (+254 705 048 844).",
             canForward: false
           }
         ];
@@ -1845,19 +1846,20 @@
 
         '    <section class="emi-box" id="emi-partner-section" aria-label="Become a Partner">',
         '      <h3>Become a Partner — KES 1,000</h3>',
-        '      <p class="emi-sub">Partner with Ecclessiah Ministries International by contributing <strong>KES 1,000</strong> via our official Paybill.</p>',
+        '      <p class="emi-sub">Partner with Ecclessiah Ministries International by contributing <strong>KES 1,000</strong> via our official Paybill or M-Pesa / Sendwave / Remitly.</p>',
         '      <div class="emi-pay-highlight">',
         '        <div><strong>Partnership Contribution:</strong> KES 1,000</div>',
         '        <div><strong>Lipa Na Unaitas Paybill:</strong> 544600</div>',
         '        <div><strong>Account Number:</strong> 965815</div>',
         '        <div><strong>Alternative Till:</strong> 3183707</div>',
+        '        <div><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div>',
         '      </div>',
         '      <div class="emi-field">',
-        '        <label for="emi-p-ref">M-Pesa / Payment Reference or Note (Optional)</label>',
+        '        <label for="emi-p-ref">M-Pesa / Sendwave / Remitly Reference or Note (Optional)</label>',
         '        <input id="emi-p-ref" type="text" placeholder="e.g. KES 1,000 Partner — Transaction code">',
         '      </div>',
         '      <button type="button" class="emi-btn wa" id="emi-partner-wa-btn">Confirm KES 1,000 Partnership on WhatsApp</button>',
-        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> to Paybill <strong>544600</strong>, Account <strong>965815</strong>, then click above to confirm on WhatsApp (+254 705 048 844).</div>',
+        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> via Paybill <strong>544600</strong> (Account <strong>965815</strong>) or M-Pesa / Sendwave / Remitly (<strong>+254 705 048 844</strong>), then click above to confirm on WhatsApp.</div>',
         '    </section>',
         '  </div>',
 
@@ -1901,7 +1903,7 @@
         '    <p class="emi-sub">Ask questions about the ministry. If I cannot answer a question, you can forward the chat directly to WhatsApp (<strong>+254 705 048 844</strong>).</p>',
         '    <div class="emi-chat-log" id="emi-chat-log" role="log" aria-live="polite"></div>',
         '    <form class="emi-chat-row" id="emi-chat-form">',
-        '      <input id="emi-chat-input" type="text" placeholder="Ask about KES 1,000 partnership, Paybill 544600, Girls\' Dignity, children\'s homes, books, theology..." required>',
+        '      <input id="emi-chat-input" type="text" placeholder="Ask about KES 1,000 partnership, Paybill 544600, Sendwave/Remitly, Girls\' Dignity, children\'s homes, books, theology..." required>',
         '      <button type="submit" class="emi-btn navy">Ask</button>',
         '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn" title="Forward conversation to WhatsApp">WhatsApp</button>',
         '    </form>',
@@ -1981,7 +1983,7 @@
           var text = [
             "Hello " + CONFIG.ministryName + ",",
             memberLabel + " would like to confirm a KES 1,000 partnership contribution.",
-            "Paybill: " + CONFIG.paybill + " | Account: " + CONFIG.account + " (Amount: KES 1,000)",
+            "Paybill: " + CONFIG.paybill + " | Account: " + CONFIG.account + " | M-Pesa/Sendwave/Remitly: " + CONFIG.whatsappDisplay + " (Amount: KES 1,000)",
             refVal ? "Reference / Note: " + refVal : ""
           ].filter(Boolean).join("\n");
 
@@ -2095,37 +2097,30 @@
 
           if (!authorVal || !commentVal) return;
 
-          if (reviewForm) {
-  reviewForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var authorVal = cleanText(rNameInput ? rNameInput.value : "");
-    var commentVal = cleanText(rCommentInput ? rCommentInput.value : "");
-    var ratingVal = parseInt(rRatingSelect ? rRatingSelect.value : "5", 10) || 5;
+          var positive = isPositiveReview(ratingVal, commentVal);
+          var entry = {
+            id: "rev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+            author: authorVal,
+            role: currentMember && currentMember.role ? currentMember.role : "Community Visitor",
+            rating: ratingVal,
+            comment: commentVal,
+            date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" }),
+            status: positive ? "approved" : "pending"
+          };
 
-    if (!authorVal || !commentVal) return;
-
-    try {
-      await submitLiveReview({
-        authorName: authorVal,
-        rating: ratingVal,
-        comment: commentVal
-      });
-
-      await loadLiveReviews();
-
-      if (reviewFeedback) {
-        reviewFeedback.innerHTML =
-          '<div class="emi-status">Thank you! Your review is now live for everyone.</div>';
-      }
-      if (rCommentInput) rCommentInput.value = "";
-    } catch (err) {
-      if (reviewFeedback) {
-        reviewFeedback.innerHTML =
-          '<div class="emi-status">Could not publish review right now. Please try again.</div>';
-      }
-    }
-  });
-}
+          if (positive) {
+            publishedReviews.unshift(entry);
+            saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+            renderPublishedReviews();
+            if (reviewFeedback) {
+              reviewFeedback.innerHTML = '<div class="emi-status">Thank you! Your positive review has been published.</div>';
+            }
+          } else {
+            pendingReviews.unshift(entry);
+            saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+            renderPendingReviews();
+            if (reviewFeedback) {
+              reviewFeedback.innerHTML = '<div class="emi-status">Your review has been placed under <strong>Pending Your Verification</strong> before public display.</div>';
             }
           }
 
