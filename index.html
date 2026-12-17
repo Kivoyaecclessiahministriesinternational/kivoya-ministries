@@ -798,11 +798,17 @@
     .emi-chat-row {
       display: flex;
       gap: 0.5rem;
+      flex-wrap: wrap;
       max-width: none;
       padding: 0;
       background: transparent;
       border: 0;
       box-shadow: none;
+    }
+
+    .emi-chat-row input {
+      flex: 1 1 240px;
+      width: auto;
     }
 
     footer {
@@ -1542,6 +1548,10 @@
   (function () {
     "use strict";
 
+    // Optional: paste your Gemini API key from Google AI Studio below, or leave blank to use local ministry guide + WhatsApp fallback
+    var GEMINI_API_KEY = "";
+    var GEMINI_MODEL = "gemini-2.5-flash";
+
     var MEMORY_STORE = {};
 
     function readStorage(key) {
@@ -1615,6 +1625,19 @@
       }
     ];
 
+    var MINISTRY_SYSTEM_PROMPT = [
+      "You are the helpful customer-care and ministry assistant for Ecclessiah Ministries International (John 10:10), based in Nairobi, Kenya.",
+      "Answer clearly, warmly, and accurately using these official details:",
+      "- Partnership: KES 1,000 contribution.",
+      "- Giving & Payment Methods: Lipa Na Unaitas Paybill 544600, Account 965815; M-Pesa Till 3183707; M-Pesa / Sendwave / Remitly +254 705 048 844.",
+      "- Girls' Dignity & Outreach Initiative: Sanitary pads (disposable & reusable), hygiene education, and mentorship in slums, street communities, and schools (including reusable pad demonstrations led by Christine Rachael).",
+      "- Children's Homes Support: 20+ children's homes in Nairobi supported with food, clothing, hygiene supplies, school items, mentorship, and prayer (coordinated with Mr. Derrick Ngao / MC Stero).",
+      "- Books by Pastor Joshua M. Kivoya: Digital Wealth Blueprint, Online Funding Platforms, From Poverty to Prosperity & Investing, and Mystery of Vegetables (Be Your Own Doctor).",
+      "- Theology School & Digital Learning: Certificates, Diplomas, Degrees, Master's & PhD pathways; digital skills, AI tools, remote work; counselling & family support.",
+      "- Leadership: Founder & Director Pastor Joshua Musyoka (M. Kivoya); Pioneer & CEO Christine Rachael; Administrator Alfred Okumu; Business Analyst & Enterprise Advisor Daniel Kamau; Director of Programmes Bishop Steve; Executive Committee (Pamela Josphine, Nancy Mutindi, Stacy Mukisa, Pastor Geoffrey Onditi).",
+      "Keep answers concise and helpful, and invite the user to chat with our customer care agent on WhatsApp (+254 705 048 844) if they need personal assistance."
+    ].join("\n");
+
     var BOT_KNOWLEDGE = [
       {
         keywords: ["partner", "partnership", "1000", "kes 1000", "ksh 1000", "become a partner", "join partner"],
@@ -1684,12 +1707,12 @@
           "Ecclessiah Ministries International operates across 22 departments including Pastoral & Discipleship, Directorial, Theology School, Girls' Dignity Outreach, Children's Homes Support, Business Analyst & Enterprise Advisor, Financial Supervisor, Publications, Media, Online Study & Technology, Counselling & Family, Worship & Music, Youth & Children, Ushering & Hospitality, Finance & Administration, Communication & Customer Care, Auditor General, Events Organizer, Sales & Marketing, Human Resource, Production, and Projects Manager."
       },
       {
-        keywords: ["mission", "vision", "values", "pillars", "john 10:10", "about", "who are you", "location", "where", "contact", "whatsapp", "phone"],
+        keywords: ["mission", "vision", "values", "pillars", "john 10:10", "about", "who are you", "location", "where", "contact", "whatsapp", "phone", "customer care", "agent"],
         answer:
           "About Ecclessiah Ministries International (John 10:10):\n" +
           "• Vision: Transforming lives spiritually, financially, and socially through the Word of God.\n" +
           "• Five Pillars: Christian Spiritual Development, Education & Youth Empowerment, Girls' Dignity & Outreach, Humanitarian & Community Support, and Financial & Family Balance.\n" +
-          "• Location: Nairobi, Kenya · WhatsApp: +254 705 048 844."
+          "• Location: Nairobi, Kenya · Customer Care WhatsApp: +254 705 048 844."
       }
     ];
 
@@ -1725,7 +1748,7 @@
       writeStorage(key, JSON.stringify(val));
     }
 
-    function getBotReply(questionText) {
+    function getLocalBotReply(questionText) {
       var q = cleanText(questionText).toLowerCase();
       if (!q) {
         return {
@@ -1740,7 +1763,7 @@
           if (q.indexOf(entry.keywords[k]) !== -1) {
             return {
               text: entry.answer,
-              canForward: false
+              canForward: true
             };
           }
         }
@@ -1748,7 +1771,70 @@
 
       return {
         text:
-          "I don't have a specific answer for that question in my ministry guide yet. You can forward this conversation directly to our team on WhatsApp (+254 705 048 844) so they can assist you personally.",
+          "I don't have a specific answer for that question in my local guide yet. You can chat directly with our customer care agent on WhatsApp (+254 705 048 844) using the button below.",
+        canForward: true
+      };
+    }
+
+    async function getGeminiBotReply(questionText, messages) {
+      if (!GEMINI_API_KEY) {
+        return getLocalBotReply(questionText);
+      }
+
+      var recentTurns = (messages || [])
+        .filter(function (m) { return m && m.text && m.text !== "Thinking..."; })
+        .slice(-6)
+        .map(function (m) {
+          return {
+            role: m.sender === "user" ? "user" : "model",
+            parts: [{ text: String(m.text || "") }]
+          };
+        });
+
+      recentTurns.push({
+        role: "user",
+        parts: [{ text: questionText }]
+      });
+
+      var endpoint =
+        "https://generativelanguage.googleapis.com/v1beta/models/" +
+        encodeURIComponent(GEMINI_MODEL) +
+        ":generateContent?key=" +
+        encodeURIComponent(GEMINI_API_KEY);
+
+      var res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: MINISTRY_SYSTEM_PROMPT }]
+          },
+          contents: recentTurns
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("Gemini API error (" + res.status + ")");
+      }
+
+      var data = await res.json();
+      var parts =
+        data &&
+        data.candidates &&
+        data.candidates[0] &&
+        data.candidates[0].content &&
+        data.candidates[0].content.parts;
+
+      var aiText = Array.isArray(parts)
+        ? parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim()
+        : "";
+
+      if (!aiText) {
+        return getLocalBotReply(questionText);
+      }
+
+      return {
+        text: aiText,
         canForward: true
       };
     }
@@ -1762,15 +1848,15 @@
         ? member.name + (member.contact ? " (" + member.contact + ")" : "")
         : "Website Visitor";
       var lines = [
-        "Hello " + CONFIG.ministryName + " (" + CONFIG.whatsappDisplay + "),",
+        "Hello " + CONFIG.ministryName + " Customer Care (" + CONFIG.whatsappDisplay + "),",
         "Forwarded from " + CONFIG.siteUrl,
         "From: " + who,
         "--- Conversation ---"
       ];
-      var slice = messages.slice(-8);
+      var slice = messages.filter(function (m) { return m && m.text !== "Thinking..."; }).slice(-8);
       for (var i = 0; i < slice.length; i++) {
         var m = slice[i];
-        lines.push((m.sender === "user" ? "Client" : "Bot") + ": " + m.text);
+        lines.push((m.sender === "user" ? "Client" : "Assistant") + ": " + m.text);
       }
       return lines.join("\n");
     }
@@ -1809,8 +1895,8 @@
           {
             sender: "bot",
             text:
-              "Welcome to Ecclessiah Ministries International! Ask me about our KES 1,000 partnership, Paybill 544600 (Account 965815), M-Pesa / Sendwave / Remitly (+254 705 048 844), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership. If I can't answer your question, you can forward the chat to WhatsApp (+254 705 048 844).",
-            canForward: false
+              "Welcome to Ecclessiah Ministries International! Ask any question about our KES 1,000 partnership, Paybill 544600 (Account 965815), M-Pesa / Sendwave / Remitly (+254 705 048 844), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership—or click Customer Care WhatsApp anytime to speak with our team.",
+            canForward: true
           }
         ];
       }
@@ -1899,13 +1985,13 @@
         '  </section>',
 
         '  <section class="emi-box" id="emi-bot-section" aria-label="Ministry Assistant Bot">',
-        '    <h3>Ministry Q&amp;A Assistant</h3>',
-        '    <p class="emi-sub">Ask questions about the ministry. If I cannot answer a question, you can forward the chat directly to WhatsApp (<strong>+254 705 048 844</strong>).</p>',
+        '    <h3>Ministry AI Assistant &amp; Customer Care</h3>',
+        '    <p class="emi-sub">Ask any question below, or click <strong>Customer Care WhatsApp</strong> to chat directly with our team on <strong>+254 705 048 844</strong>.</p>',
         '    <div class="emi-chat-log" id="emi-chat-log" role="log" aria-live="polite"></div>',
         '    <form class="emi-chat-row" id="emi-chat-form">',
-        '      <input id="emi-chat-input" type="text" placeholder="Ask about KES 1,000 partnership, Paybill 544600, Sendwave/Remitly, Girls\' Dignity, children\'s homes, books, theology..." required>',
-        '      <button type="submit" class="emi-btn navy">Ask</button>',
-        '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn" title="Forward conversation to WhatsApp">WhatsApp</button>',
+        '      <input id="emi-chat-input" type="text" placeholder="Type your question here (partnership, Paybill 544600, Sendwave/Remitly, Girls\' Dignity, children\'s homes, books, theology)..." required>',
+        '      <button type="submit" class="emi-btn navy">Ask AI</button>',
+        '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn" title="Chat with Customer Care on WhatsApp">Customer Care WhatsApp</button>',
         '    </form>',
         '  </section>',
         '</div>'
@@ -2143,7 +2229,7 @@
           if (!isUser && msg.canForward) {
             forwardHtml = [
               '<div class="emi-msg-actions">',
-              '  <button type="button" class="emi-btn wa emi-forward-item-btn" data-msg-index="' + idx + '">Forward to WhatsApp (+254 705 048 844)</button>',
+              '  <button type="button" class="emi-btn wa emi-forward-item-btn" data-msg-index="' + idx + '">Chat with Customer Care on WhatsApp (+254 705 048 844)</button>',
               '</div>'
             ].join("");
           }
@@ -2167,120 +2253,44 @@
       }
 
       if (chatForm) {
-        var GEMINI_API_KEY = ""; // Optional: paste your Gemini API key here, or leave blank to use local ministry guide + WhatsApp fallback
-var GEMINI_MODEL = "gemini-2.5-flash";
+        chatForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          var q = cleanText(chatInput ? chatInput.value : "");
+          if (!q) return;
 
-var MINISTRY_SYSTEM_PROMPT = [
-  "You are the helpful assistant for Ecclessiah Ministries International (John 10:10), based in Nairobi, Kenya.",
-  "Answer clearly, warmly, and accurately using these official details:",
-  "- Partnership: KES 1,000 contribution.",
-  "- Giving & Payment Methods: Lipa Na Unaitas Paybill 544600, Account 965815; M-Pesa Till 3183707; M-Pesa / Sendwave / Remitly +254 705 048 844.",
-  "- Girls' Dignity & Outreach Initiative: Sanitary pads (disposable & reusable), hygiene education, and mentorship in slums, street communities, and schools (including reusable pad demonstrations led by Christine Rachael).",
-  "- Children's Homes Support: 20+ children's homes in Nairobi supported with food, clothing, hygiene supplies, school items, mentorship, and prayer (coordinated with Mr. Derrick Ngao / MC Stero).",
-  "- Books by Pastor Joshua M. Kivoya: Digital Wealth Blueprint, Online Funding Platforms, From Poverty to Prosperity & Investing, and Mystery of Vegetables (Be Your Own Doctor).",
-  "- Theology School & Digital Learning: Certificates, Diplomas, Degrees, Master's & PhD pathways; digital skills, AI tools, remote work; counselling & family support.",
-  "- Leadership: Founder & Director Pastor Joshua Musyoka (M. Kivoya); Pioneer & CEO Christine Rachael; Administrator Alfred Okumu; Business Analyst & Enterprise Advisor Daniel Kamau; Director of Programmes Bishop Steve; Executive Committee (Pamela Josphine, Nancy Mutindi, Stacy Mukisa, Pastor Geoffrey Onditi).",
-  "If you are unsure about something specific or the user wants personal help, invite them to forward the chat to WhatsApp (+254 705 048 844)."
-].join("\n");
+          var historySnapshot = chatMessages.slice();
+          chatMessages.push({ sender: "user", text: q, canForward: false });
+          var pendingIdx = chatMessages.push({
+            sender: "bot",
+            text: "Thinking...",
+            canForward: false
+          }) - 1;
 
-async function getAiBotReply(questionText, messages) {
-  if (!GEMINI_API_KEY) {
-    return getBotReply(questionText);
-  }
+          saveJson(STORAGE_KEYS.chatHistory, chatMessages);
+          renderChat();
+          if (chatInput) chatInput.value = "";
 
-  var recentTurns = (messages || []).slice(-6).map(function (m) {
-    return {
-      role: m.sender === "user" ? "user" : "model",
-      parts: [{ text: String(m.text || "") }]
-    };
-  });
+          try {
+            var reply = await getGeminiBotReply(q, historySnapshot);
+            chatMessages[pendingIdx] = {
+              sender: "bot",
+              text: reply.text,
+              canForward: reply.canForward !== false
+            };
+          } catch (err) {
+            console.error(err);
+            var fallback = getLocalBotReply(q);
+            chatMessages[pendingIdx] = {
+              sender: "bot",
+              text: fallback.text,
+              canForward: true
+            };
+          }
 
-  recentTurns.push({
-    role: "user",
-    parts: [{ text: questionText }]
-  });
-
-  var endpoint =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
-    encodeURIComponent(GEMINI_MODEL) +
-    ":generateContent?key=" +
-    encodeURIComponent(GEMINI_API_KEY);
-
-  var res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: MINISTRY_SYSTEM_PROMPT }]
-      },
-      contents: recentTurns
-    })
-  });
-
-  if (!res.ok) {
-    throw new Error("Gemini API error (" + res.status + ")");
-  }
-
-  var data = await res.json();
-  var parts =
-    data &&
-    data.candidates &&
-    data.candidates[0] &&
-    data.candidates[0].content &&
-    data.candidates[0].content.parts;
-
-  var aiText = Array.isArray(parts)
-    ? parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim()
-    : "";
-
-  if (!aiText) {
-    return getBotReply(questionText);
-  }
-
-  return {
-    text: aiText,
-    canForward: true
-  };
-}
-
-if (chatForm) {
-  chatForm.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var q = cleanText(chatInput ? chatInput.value : "");
-    if (!q) return;
-
-    chatMessages.push({ sender: "user", text: q, canForward: false });
-    var pendingIdx = chatMessages.push({
-      sender: "bot",
-      text: "Thinking...",
-      canForward: false
-    }) - 1;
-
-    saveJson(STORAGE_KEYS.chatHistory, chatMessages);
-    renderChat();
-    if (chatInput) chatInput.value = "";
-
-    try {
-      var reply = await getAiBotReply(q, chatMessages.slice(0, pendingIdx));
-      chatMessages[pendingIdx] = {
-        sender: "bot",
-        text: reply.text,
-        canForward: Boolean(reply.canForward)
-      };
-    } catch (err) {
-      console.error(err);
-      var fallback = getBotReply(q);
-      chatMessages[pendingIdx] = {
-        sender: "bot",
-        text: fallback.text,
-        canForward: true
-      };
-    }
-
-    saveJson(STORAGE_KEYS.chatHistory, chatMessages);
-    renderChat();
-  });
-}
+          saveJson(STORAGE_KEYS.chatHistory, chatMessages);
+          renderChat();
+        });
+      }
 
       if (forwardNowBtn) {
         forwardNowBtn.addEventListener("click", function () {
