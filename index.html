@@ -2095,31 +2095,37 @@
 
           if (!authorVal || !commentVal) return;
 
-          var positive = isPositiveReview(ratingVal, commentVal);
+          if (reviewForm) {
+  reviewForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var authorVal = cleanText(rNameInput ? rNameInput.value : "");
+    var commentVal = cleanText(rCommentInput ? rCommentInput.value : "");
+    var ratingVal = parseInt(rRatingSelect ? rRatingSelect.value : "5", 10) || 5;
 
-          var entry = {
-            id: "rev_" + Date.now(),
-            author: authorVal,
-            role: currentMember && currentMember.role ? currentMember.role : "Community Visitor",
-            rating: ratingVal,
-            comment: commentVal,
-            date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" }),
-            status: positive ? "approved" : "pending"
-          };
+    if (!authorVal || !commentVal) return;
 
-          if (positive) {
-            publishedReviews.unshift(entry);
-            saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
-            renderPublishedReviews();
-            if (reviewFeedback) {
-              reviewFeedback.innerHTML = '<div class="emi-status">Thank you! Your positive review has been published directly to the page.</div>';
-            }
-          } else {
-            pendingReviews.unshift(entry);
-            saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
-            renderPendingReviews();
-            if (reviewFeedback) {
-              reviewFeedback.innerHTML = '<div class="emi-status">Your review has been placed in <strong>Pending Your Verification</strong> so you can review and verify it before it appears publicly.</div>';
+    try {
+      await submitLiveReview({
+        authorName: authorVal,
+        rating: ratingVal,
+        comment: commentVal
+      });
+
+      await loadLiveReviews();
+
+      if (reviewFeedback) {
+        reviewFeedback.innerHTML =
+          '<div class="emi-status">Thank you! Your review is now live for everyone.</div>';
+      }
+      if (rCommentInput) rCommentInput.value = "";
+    } catch (err) {
+      if (reviewFeedback) {
+        reviewFeedback.innerHTML =
+          '<div class="emi-status">Could not publish review right now. Please try again.</div>';
+      }
+    }
+  });
+}
             }
           }
 
