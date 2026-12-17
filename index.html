@@ -2167,20 +2167,120 @@
       }
 
       if (chatForm) {
-        chatForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var q = cleanText(chatInput ? chatInput.value : "");
-          if (!q) return;
+        var GEMINI_API_KEY = ""; // Optional: paste your Gemini API key here, or leave blank to use local ministry guide + WhatsApp fallback
+var GEMINI_MODEL = "gemini-2.5-flash";
 
-          chatMessages.push({ sender: "user", text: q, canForward: false });
-          var reply = getBotReply(q);
-          chatMessages.push({ sender: "bot", text: reply.text, canForward: reply.canForward });
+var MINISTRY_SYSTEM_PROMPT = [
+  "You are the helpful assistant for Ecclessiah Ministries International (John 10:10), based in Nairobi, Kenya.",
+  "Answer clearly, warmly, and accurately using these official details:",
+  "- Partnership: KES 1,000 contribution.",
+  "- Giving & Payment Methods: Lipa Na Unaitas Paybill 544600, Account 965815; M-Pesa Till 3183707; M-Pesa / Sendwave / Remitly +254 705 048 844.",
+  "- Girls' Dignity & Outreach Initiative: Sanitary pads (disposable & reusable), hygiene education, and mentorship in slums, street communities, and schools (including reusable pad demonstrations led by Christine Rachael).",
+  "- Children's Homes Support: 20+ children's homes in Nairobi supported with food, clothing, hygiene supplies, school items, mentorship, and prayer (coordinated with Mr. Derrick Ngao / MC Stero).",
+  "- Books by Pastor Joshua M. Kivoya: Digital Wealth Blueprint, Online Funding Platforms, From Poverty to Prosperity & Investing, and Mystery of Vegetables (Be Your Own Doctor).",
+  "- Theology School & Digital Learning: Certificates, Diplomas, Degrees, Master's & PhD pathways; digital skills, AI tools, remote work; counselling & family support.",
+  "- Leadership: Founder & Director Pastor Joshua Musyoka (M. Kivoya); Pioneer & CEO Christine Rachael; Administrator Alfred Okumu; Business Analyst & Enterprise Advisor Daniel Kamau; Director of Programmes Bishop Steve; Executive Committee (Pamela Josphine, Nancy Mutindi, Stacy Mukisa, Pastor Geoffrey Onditi).",
+  "If you are unsure about something specific or the user wants personal help, invite them to forward the chat to WhatsApp (+254 705 048 844)."
+].join("\n");
 
-          saveJson(STORAGE_KEYS.chatHistory, chatMessages);
-          renderChat();
-          if (chatInput) chatInput.value = "";
-        });
-      }
+async function getAiBotReply(questionText, messages) {
+  if (!GEMINI_API_KEY) {
+    return getBotReply(questionText);
+  }
+
+  var recentTurns = (messages || []).slice(-6).map(function (m) {
+    return {
+      role: m.sender === "user" ? "user" : "model",
+      parts: [{ text: String(m.text || "") }]
+    };
+  });
+
+  recentTurns.push({
+    role: "user",
+    parts: [{ text: questionText }]
+  });
+
+  var endpoint =
+    "https://generativelanguage.googleapis.com/v1beta/models/" +
+    encodeURIComponent(GEMINI_MODEL) +
+    ":generateContent?key=" +
+    encodeURIComponent(GEMINI_API_KEY);
+
+  var res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: MINISTRY_SYSTEM_PROMPT }]
+      },
+      contents: recentTurns
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error("Gemini API error (" + res.status + ")");
+  }
+
+  var data = await res.json();
+  var parts =
+    data &&
+    data.candidates &&
+    data.candidates[0] &&
+    data.candidates[0].content &&
+    data.candidates[0].content.parts;
+
+  var aiText = Array.isArray(parts)
+    ? parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim()
+    : "";
+
+  if (!aiText) {
+    return getBotReply(questionText);
+  }
+
+  return {
+    text: aiText,
+    canForward: true
+  };
+}
+
+if (chatForm) {
+  chatForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var q = cleanText(chatInput ? chatInput.value : "");
+    if (!q) return;
+
+    chatMessages.push({ sender: "user", text: q, canForward: false });
+    var pendingIdx = chatMessages.push({
+      sender: "bot",
+      text: "Thinking...",
+      canForward: false
+    }) - 1;
+
+    saveJson(STORAGE_KEYS.chatHistory, chatMessages);
+    renderChat();
+    if (chatInput) chatInput.value = "";
+
+    try {
+      var reply = await getAiBotReply(q, chatMessages.slice(0, pendingIdx));
+      chatMessages[pendingIdx] = {
+        sender: "bot",
+        text: reply.text,
+        canForward: Boolean(reply.canForward)
+      };
+    } catch (err) {
+      console.error(err);
+      var fallback = getBotReply(q);
+      chatMessages[pendingIdx] = {
+        sender: "bot",
+        text: fallback.text,
+        canForward: true
+      };
+    }
+
+    saveJson(STORAGE_KEYS.chatHistory, chatMessages);
+    renderChat();
+  });
+}
 
       if (forwardNowBtn) {
         forwardNowBtn.addEventListener("click", function () {
