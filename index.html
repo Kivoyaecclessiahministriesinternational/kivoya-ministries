@@ -115,7 +115,6 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* Subtle Royal Watermark */
     body::before {
       content: "";
       position: fixed;
@@ -140,7 +139,6 @@
       transition: color 0.2s ease;
     }
 
-    /* Top Gold Accent Ribbon */
     .top-ribbon {
       background: linear-gradient(90deg, #07132c 0%, #102a5c 50%, #07132c 100%);
       color: #f8e5b7;
@@ -154,7 +152,6 @@
       z-index: 20;
     }
 
-    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
@@ -271,7 +268,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Royal Welcome Crest Spotlight */
     .brand-spotlight {
       background: radial-gradient(circle at top center, #183778 0%, #09152e 65%, #050b18 100%);
       border: 2px solid var(--ac2);
@@ -325,7 +321,6 @@
       font-size: 1rem;
     }
 
-    /* Hero Banner */
     .hero {
       position: relative;
       overflow: hidden;
@@ -367,7 +362,6 @@
       margin: 0 0 1.4rem;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -424,7 +418,6 @@
       color: var(--tx);
     }
 
-    /* Responsive Cards & Grids */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
@@ -537,7 +530,6 @@
       background: var(--bd);
     }
 
-    /* Giving & Payment Card */
     .giving-card {
       margin-top: 1.75rem;
       padding: 1.6rem;
@@ -584,7 +576,6 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Forms */
     form {
       display: grid;
       gap: 0.85rem;
@@ -814,7 +805,6 @@
       box-shadow: none;
     }
 
-    /* Footer */
     footer {
       border-top: 2px solid var(--ac2);
       background: #07132c;
@@ -904,7 +894,7 @@
           <p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more →</a></p>
         </div>
         <div class="card">
-          <div class="stat">21</div>
+          <div class="stat">22</div>
           <h3>Active Departments</h3>
           <p>Worship, discipleship, outreach, education, media and governance. <a href="#departments">Explore →</a></p>
         </div>
@@ -995,7 +985,7 @@
 
     <!-- DEPARTMENTS VIEW -->
     <section class="view" id="v-departments">
-      <h2>Ministry Departments (21)</h2>
+      <h2>Ministry Departments (22)</h2>
       <p>Structured ministry units driving spiritual growth, outreach, education, governance, and community empowerment.</p>
       <div class="grid" id="g-dep"></div>
     </section>
@@ -1260,7 +1250,7 @@
       ]
     };
 
-    /* 21+ Departments Data */
+    /* 22 Departments Data */
     var DEPTS = [
       ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Leading the Pastoral & Discipleship department, he guides believers in sound teaching, prayer, mentorship, and personal follow-up so members grow in spiritual maturity, grounded leadership, and faithful service."],
       ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
@@ -1365,7 +1355,6 @@
       return d;
     }
 
-    /* Render Leadership Tiers */
     ["top", "admin", "mgmt", "com"].forEach(function (g) {
       var el = document.getElementById("g-" + g);
       if (el && LEADERS[g]) {
@@ -1375,7 +1364,6 @@
       }
     });
 
-    /* Render Departments */
     var gd = document.getElementById("g-dep");
     if (gd) {
       gd.innerHTML = "";
@@ -1390,7 +1378,6 @@
       });
     }
 
-    /* Render Open Upload Slots for Children's Homes */
     var gg = document.getElementById("g-gal");
     if (gg) {
       gg.innerHTML = "";
@@ -1399,7 +1386,6 @@
       }
     }
 
-    /* Unified Giving Card (Rendered cleanly in Give & Girls' Dignity views) */
     var givingCardHTML =
       '<div class="giving-card">' +
         '<div>' +
@@ -1421,7 +1407,6 @@
     if (mainGivingSlot) mainGivingSlot.innerHTML = givingCardHTML;
     if (girlsGivingSlot) girlsGivingSlot.innerHTML = givingCardHTML;
 
-    /* Videos Section */
     var VIDEO_SLOTS = [
       {
         id: "vid1",
@@ -1519,7 +1504,6 @@
       });
     }
 
-    /* Single-Page View Routing */
     var views = ["home", "about", "leadership", "departments", "girls", "homes", "videos", "books", "learn", "give", "contact"];
     function route() {
       var h = location.hash.replace("#", "");
@@ -1537,11 +1521,9 @@
     window.addEventListener("hashchange", route);
     route();
 
-    /* Current Year */
     var yr = document.getElementById("yr");
     if (yr) yr.textContent = new Date().getFullYear();
 
-    /* WhatsApp Contact Form */
     var cf = document.getElementById("cf");
     if (cf) {
       cf.onsubmit = function (e) {
@@ -1596,6 +1578,7 @@
 
     var CONFIG = {
       ministryName: "Ecclessiah Ministries International",
+      siteUrl: "https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries",
       whatsappNumber: "254705048844",
       whatsappDisplay: "+254 705 048 844",
       paybill: "544600",
@@ -1605,145 +1588,167 @@
     };
 
     var STORAGE_KEYS = {
-      member: "emi_signed_in_member_v1",
-      reviews: "emi_public_reviews_v1",
-      chatHistory: "emi_bot_chat_v1"
+      member: "emi_github_member_v2",
+      publishedReviews: "emi_github_published_reviews_v2",
+      pendingReviews: "emi_github_pending_reviews_v2",
+      chatHistory: "emi_github_chat_v2"
     };
 
-    var DEFAULT_REVIEWS = [
+    var DEFAULT_PUBLISHED_REVIEWS = [
       {
-        id: "rev_1",
+        id: "rev_seed_1",
         author: "Grace Wanjiku",
         role: "Community Member · Nairobi",
         rating: 5,
         comment: "The teachings and outreach work in children's homes and girls' dignity have genuinely encouraged our family.",
-        date: "Dec 2026"
+        date: "Dec 2026",
+        status: "approved"
       },
       {
-        id: "rev_2",
+        id: "rev_seed_2",
         author: "David Mutua",
-        role: "Ministry Partner",
+        role: "Ministry Partner (KES 1,000)",
         rating: 5,
         comment: "Clear biblical guidance paired with practical support on financial stewardship and community care.",
-        date: "Dec 2026"
+        date: "Dec 2026",
+        status: "approved"
       }
     ];
 
-    function loadMember() {
-      try {
-        var raw = readStorage(STORAGE_KEYS.member);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveMember(memberObj) {
-      writeStorage(STORAGE_KEYS.member, JSON.stringify(memberObj));
-    }
-
-    function clearMember() {
-      writeStorage(STORAGE_KEYS.member, "");
-    }
-
-    function loadReviews() {
-      try {
-        var raw = readStorage(STORAGE_KEYS.reviews);
-        if (!raw) {
-          writeStorage(STORAGE_KEYS.reviews, JSON.stringify(DEFAULT_REVIEWS));
-          return DEFAULT_REVIEWS.slice();
-        }
-        var parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : DEFAULT_REVIEWS.slice();
-      } catch (e) {
-        return DEFAULT_REVIEWS.slice();
-      }
-    }
-
-    function saveReviews(list) {
-      writeStorage(STORAGE_KEYS.reviews, JSON.stringify(list));
-    }
-
-    function loadChat() {
-      try {
-        var raw = readStorage(STORAGE_KEYS.chatHistory);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [
-        {
-          sender: "bot",
-          text: "Welcome to Ecclessiah Ministries International! Ask me about our mission, KES 1,000 partnership, Paybill 544600, Girls' Dignity, children's homes, theology school, or books. If I can't answer your question, I'll help you forward it directly to WhatsApp (+254 705 048 844).",
-          canForward: false,
-          userQuestion: ""
-        }
-      ];
-    }
-
-    function saveChat(messages) {
-      writeStorage(STORAGE_KEYS.chatHistory, JSON.stringify(messages.slice(-40)));
-    }
-
-    var BOT_FAQS = [
+    var BOT_KNOWLEDGE = [
       {
-        keywords: ["partner", "partnership", "1000", "kes 1000", "ksh", "become a partner", "join partner"],
-        answer: "To become a Ministry Partner with Ecclessiah Ministries International, contribute KES 1,000 via Lipa Na Unaitas Paybill 544600, Account 965815 (or M-Pesa Till 3183707). You can also use the Partnership section below to generate your WhatsApp confirmation message."
+        keywords: ["partner", "partnership", "1000", "kes 1000", "ksh 1000", "become a partner", "join partner"],
+        answer:
+          "To become a Partner with Ecclessiah Ministries International:\n" +
+          "• Partnership Contribution: KES 1,000\n" +
+          "• Lipa Na Unaitas Paybill: 544600\n" +
+          "• Account Number: 965815\n" +
+          "• Alternative M-Pesa Till: 3183707\n" +
+          "Use the 'Become a Partner — KES 1,000' section to send your confirmation directly on WhatsApp (+254 705 048 844)."
       },
       {
-        keywords: ["paybill", "mpesa", "m-pesa", "till", "give", "donate", "donation", "sendwave", "remitly", "account"],
-        answer: "Official Giving Details for Ecclessiah Ministries International:\n• Lipa Na Unaitas Paybill: 544600\n• Account Number: 965815\n• M-Pesa Till Number: 3183707\n• M-Pesa / Sendwave / Remitly: +254 705 048 844"
+        keywords: ["paybill", "mpesa", "m-pesa", "till", "give", "donate", "donation", "sendwave", "remitly", "account", "support"],
+        answer:
+          "Official Giving & Support Details for Ecclessiah Ministries International:\n" +
+          "• Lipa Na Unaitas Paybill: 544600 | Account: 965815\n" +
+          "• M-Pesa Till Number: 3183707\n" +
+          "• M-Pesa / Sendwave / Remitly: +254 705 048 844\n" +
+          "Your giving supports vulnerable schoolgirls, 20+ children's homes in Nairobi, and Gospel teaching."
       },
       {
-        keywords: ["girls", "dignity", "pad", "pads", "sanitary", "schoolgirls"],
-        answer: "Our Girls' Dignity & Outreach Initiative provides sanitary pads, reusable hygiene kits, and mentorship so vulnerable girls in slums, street communities, and schools can stay in school with confidence."
+        keywords: ["girls", "dignity", "pad", "pads", "sanitary", "schoolgirls", "reusable", "mtwapa", "mombasa", "slum", "street"],
+        answer:
+          "Girls' Dignity & Outreach Initiative:\n" +
+          "• Provides disposable and reusable sanitary pads and hygiene kits so girls in slums, street communities, and schools don't miss school.\n" +
+          "• Includes girls' mentorship on menstrual hygiene, self-worth, health, and purpose.\n" +
+          "• Featured outreach includes reusable sanitary pad demonstrations (such as at Mtwapa Secondary School in Mombasa) led by Christine Rachael."
       },
       {
-        keywords: ["children", "homes", "orphanage", "nairobi"],
-        answer: "We support 20+ children's homes across Nairobi with food supplies, clothing, school requirements, hygiene essentials, mentorship, and prayer."
+        keywords: ["children", "homes", "orphanage", "orphanages", "20+", "nairobi", "food", "clothing", "mentorship"],
+        answer:
+          "Children's Homes Support (20+ Homes in Nairobi):\n" +
+          "• Supports over 20 children's homes across Nairobi with food baskets, clothing, bedding, hygiene essentials, school requirements, mentorship, and prayer.\n" +
+          "• Led in outreach coordination by Mr. Derrick Ngao (MC Stero)."
       },
       {
-        keywords: ["book", "books", "publish", "author", "wealth", "vegetables", "funding"],
-        answer: "Pastor Joshua M. Kivoya has authored practical guides on faith, wealth creation, online funding platforms, investing, and natural health (such as Digital Wealth Blueprint, Online Funding Platforms, From Poverty to Prosperity, and Mystery of Vegetables)."
+        keywords: ["book", "books", "publish", "publication", "author", "wealth", "vegetables", "funding", "invest", "amazon", "mcjackmaster"],
+        answer:
+          "Books & Publications by Pastor Joshua M. Kivoya:\n" +
+          "• Digital Wealth Blueprint — starter guide to digital income streams and Amazon publishing.\n" +
+          "• Online Funding Platforms — 10 proven places to find grants, crowdfunding, donations, and investors.\n" +
+          "• From Poverty to Prosperity & Investing — practical and biblical wealth-building from zero finance.\n" +
+          "• Mystery of Vegetables (Be Your Own Doctor) — natural herbs, fruits, and vegetables for healthy living.\n" +
+          "Browse books on Amazon or visit mcjackmaster.com."
       },
       {
-        keywords: ["theology", "school", "learn", "course", "training", "study", "digital skills"],
-        answer: "Through our Theology School and Online Study & Technology programs, learners can explore structured biblical studies alongside digital skills, AI productivity, and personal/family mentorship."
+        keywords: ["theology", "school", "learn", "learning", "course", "training", "study", "digital skills", "ai", "remote work", "certificate", "diploma", "degree", "phd"],
+        answer:
+          "Theology School & Digital Learning:\n" +
+          "• Theology School: Structured biblical and theological pathways (Certificate, Diploma, Degree, Master's, and PhD tracks).\n" +
+          "• Online Study & Technology: Training in digital skills, AI productivity tools, free learning platforms, and remote work.\n" +
+          "• Counselling & Mentorship: Faith-grounded guidance for personal growth, marriage, and emotional wellbeing."
       },
       {
-        keywords: ["founder", "leader", "leadership", "department", "departments", "contact", "location", "where"],
-        answer: "Ecclessiah Ministries International is based in Nairobi, Kenya (John 10:10), founded by Pastor Joshua M. Kivoya and led across 21+ departments and executive teams. For direct assistance, reach us on WhatsApp at +254 705 048 844."
+        keywords: ["founder", "pioneer", "ceo", "director", "leader", "leadership", "joshua", "christine", "rachael", "alfred", "daniel", "steve", "pamela", "nancy", "stacy", "geoffrey"],
+        answer:
+          "Leadership & Management Highlights:\n" +
+          "• Founder & Director: Pastor Joshua Musyoka (M. Kivoya)\n" +
+          "• Pioneer & CEO: Christine Rachael (also leads Girls' Dignity Outreach)\n" +
+          "• Administrator: Alfred Okumu | Business Analyst & Enterprise Advisor: Daniel Kamau | Director, Programmes: Bishop Steve\n" +
+          "• Executive Committee: Pamela Josphine (Chair), Nancy Mutindi (Secretary), Stacy Mukisa (Treasurer), Pastor Geoffrey Onditi (Member)."
+      },
+      {
+        keywords: ["department", "departments", "21", "22", "pastoral", "media", "finance", "hr", "human resource", "production", "projects", "worship", "youth", "ushering"],
+        answer:
+          "Ecclessiah Ministries International operates across 22 departments including Pastoral & Discipleship, Directorial, Theology School, Girls' Dignity Outreach, Children's Homes Support, Business Analyst & Enterprise Advisor, Financial Supervisor, Publications, Media, Online Study & Technology, Counselling & Family, Worship & Music, Youth & Children, Ushering & Hospitality, Finance & Administration, Communication & Customer Care, Auditor General, Events Organizer, Sales & Marketing, Human Resource, Production, and Projects Manager."
+      },
+      {
+        keywords: ["mission", "vision", "values", "pillars", "john 10:10", "about", "who are you", "location", "where", "contact", "whatsapp", "phone"],
+        answer:
+          "About Ecclessiah Ministries International (John 10:10):\n" +
+          "• Vision: Transforming lives spiritually, financially, and socially through the Word of God.\n" +
+          "• Five Pillars: Christian Spiritual Development, Education & Youth Empowerment, Girls' Dignity & Outreach, Humanitarian & Community Support, and Financial & Family Balance.\n" +
+          "• Location: Nairobi, Kenya · WhatsApp: +254 705 048 844."
       }
     ];
+
+    var NEGATIVE_WORDS = [
+      "bad", "poor", "terrible", "awful", "worst", "horrible", "scam", "fake",
+      "fraud", "disappointed", "disappointing", "angry", "waste", "useless",
+      "complaint", "complain", "unhappy", "lied", "lie", "stolen", "steal"
+    ];
+
+    function isPositiveReview(rating, commentText) {
+      var numRating = parseInt(rating, 10) || 5;
+      var lower = cleanText(commentText).toLowerCase();
+      if (numRating < 4) return false;
+      for (var i = 0; i < NEGATIVE_WORDS.length; i++) {
+        var word = NEGATIVE_WORDS[i];
+        var regex = new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+        if (regex.test(lower)) return false;
+      }
+      return true;
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        var raw = readStorage(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, val) {
+      writeStorage(key, JSON.stringify(val));
+    }
 
     function getBotReply(questionText) {
       var q = cleanText(questionText).toLowerCase();
       if (!q) {
         return {
-          text: "Please type a question so I can help you.",
-          canForward: false,
-          userQuestion: ""
+          text: "Please enter a question so I can help you.",
+          canForward: false
         };
       }
 
-      for (var i = 0; i < BOT_FAQS.length; i++) {
-        var item = BOT_FAQS[i];
-        for (var k = 0; k < item.keywords.length; k++) {
-          if (q.indexOf(item.keywords[k]) !== -1) {
+      for (var i = 0; i < BOT_KNOWLEDGE.length; i++) {
+        var entry = BOT_KNOWLEDGE[i];
+        for (var k = 0; k < entry.keywords.length; k++) {
+          if (q.indexOf(entry.keywords[k]) !== -1) {
             return {
-              text: item.answer,
-              canForward: false,
-              userQuestion: questionText
+              text: entry.answer,
+              canForward: false
             };
           }
         }
       }
 
       return {
-        text: "I don't have a specific automated answer for that question yet. You can forward this conversation directly to our team on WhatsApp (+254 705 048 844) so someone can assist you personally.",
-        canForward: true,
-        userQuestion: questionText
+        text:
+          "I don't have a specific answer for that question in my ministry guide yet. You can forward this conversation directly to our team on WhatsApp (+254 705 048 844) so they can assist you personally.",
+        canForward: true
       };
     }
 
@@ -1752,19 +1757,30 @@
     }
 
     function formatConversationForWhatsApp(messages, member) {
-      var who = member && member.name ? (member.name + (member.contact ? " (" + member.contact + ")" : "")) : "Website Visitor";
+      var who = member && member.name
+        ? member.name + (member.contact ? " (" + member.contact + ")" : "")
+        : "Website Visitor";
       var lines = [
         "Hello " + CONFIG.ministryName + " (" + CONFIG.whatsappDisplay + "),",
-        "Forwarded from website chat by: " + who,
-        "--- Recent Conversation ---"
+        "Forwarded from " + CONFIG.siteUrl,
+        "From: " + who,
+        "--- Conversation ---"
       ];
-      var recent = messages.slice(-8);
-      for (var i = 0; i < recent.length; i++) {
-        var m = recent[i];
-        var prefix = m.sender === "user" ? "Visitor" : "Assistant";
-        lines.push(prefix + ": " + m.text);
+      var slice = messages.slice(-8);
+      for (var i = 0; i < slice.length; i++) {
+        var m = slice[i];
+        lines.push((m.sender === "user" ? "Client" : "Bot") + ": " + m.text);
       }
       return lines.join("\n");
+    }
+
+    function renderStars(num) {
+      var n = Math.max(1, Math.min(5, parseInt(num, 10) || 5));
+      var out = "";
+      for (var i = 0; i < 5; i++) {
+        out += i < n ? "★" : "☆";
+      }
+      return out;
     }
 
     function mountSuite() {
@@ -1776,16 +1792,34 @@
         mainEl.appendChild(host);
       }
 
-      var currentMember = loadMember();
-      var reviewsList = loadReviews();
-      var chatMessages = loadChat();
+      var currentMember = loadJson(STORAGE_KEYS.member, null);
+      var publishedReviews = loadJson(STORAGE_KEYS.publishedReviews, null);
+      if (!Array.isArray(publishedReviews) || publishedReviews.length === 0) {
+        publishedReviews = DEFAULT_PUBLISHED_REVIEWS.slice();
+        saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+      }
+
+      var pendingReviews = loadJson(STORAGE_KEYS.pendingReviews, []);
+      if (!Array.isArray(pendingReviews)) pendingReviews = [];
+
+      var chatMessages = loadJson(STORAGE_KEYS.chatHistory, null);
+      if (!Array.isArray(chatMessages) || chatMessages.length === 0) {
+        chatMessages = [
+          {
+            sender: "bot",
+            text:
+              "Welcome to Ecclessiah Ministries International! Ask me about our KES 1,000 partnership, Paybill 544600 (Account 965815), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership. If I can't answer your question, you can forward the chat to WhatsApp (+254 705 048 844).",
+            canForward: false
+          }
+        ];
+      }
 
       host.innerHTML = [
         '<div class="emi-wrap">',
         '  <div class="emi-grid-2">',
         '    <section class="emi-box" id="emi-member-section" aria-label="Member Sign In">',
         '      <h3>Member Sign In</h3>',
-        '      <p class="emi-sub">Sign in as a member to personalize your partnership confirmation, reviews, and WhatsApp inquiries.</p>',
+        '      <p class="emi-sub">Sign in as a member to personalize your partnership confirmation, reviews, and WhatsApp chats.</p>',
         '      <div id="emi-member-status-slot"></div>',
         '      <form id="emi-signin-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;">',
         '        <div class="emi-field">',
@@ -1793,8 +1827,8 @@
         '          <input id="emi-m-name" type="text" placeholder="e.g. Jane Mwangi" required>',
         '        </div>',
         '        <div class="emi-field">',
-        '          <label for="emi-m-contact">Phone or Email</label>',
-        '          <input id="emi-m-contact" type="text" placeholder="+254 7XX XXX XXX or email" required>',
+        '          <label for="emi-m-contact">Email or Phone</label>',
+        '          <input id="emi-m-contact" type="text" placeholder="jane@example.com or +254 7XX XXX XXX" required>',
         '        </div>',
         '        <div class="emi-field">',
         '          <label for="emi-m-role">Membership Type</label>',
@@ -1811,7 +1845,7 @@
 
         '    <section class="emi-box" id="emi-partner-section" aria-label="Become a Partner">',
         '      <h3>Become a Partner — KES 1,000</h3>',
-        '      <p class="emi-sub">Partner with Ecclessiah Ministries International by contributing <strong>KES 1,000</strong> through our official Paybill.</p>',
+        '      <p class="emi-sub">Partner with Ecclessiah Ministries International by contributing <strong>KES 1,000</strong> via our official Paybill.</p>',
         '      <div class="emi-pay-highlight">',
         '        <div><strong>Partnership Contribution:</strong> KES 1,000</div>',
         '        <div><strong>Lipa Na Unaitas Paybill:</strong> 544600</div>',
@@ -1823,13 +1857,13 @@
         '        <input id="emi-p-ref" type="text" placeholder="e.g. KES 1,000 Partner — Transaction code">',
         '      </div>',
         '      <button type="button" class="emi-btn wa" id="emi-partner-wa-btn">Confirm KES 1,000 Partnership on WhatsApp</button>',
-        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> to Paybill <strong>544600</strong>, Account <strong>965815</strong>, then click above to send confirmation to +254 705 048 844.</div>',
+        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> to Paybill <strong>544600</strong>, Account <strong>965815</strong>, then click above to confirm on WhatsApp (+254 705 048 844).</div>',
         '    </section>',
         '  </div>',
 
         '  <section class="emi-box" id="emi-reviews-section" aria-label="Public Reviews">',
-        '    <h3>Community &amp; Member Reviews</h3>',
-        '    <p class="emi-sub">Share your review directly below—all submitted reviews are displayed publicly in the reviews feed.</p>',
+        '    <h3>Public Reviews</h3>',
+        '    <p class="emi-sub">Positive reviews publish directly to the page; any negative or low-rating review is held for your verification first.</p>',
         '    <form id="emi-review-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;">',
         '      <div class="emi-grid-2">',
         '        <div class="emi-field">',
@@ -1839,29 +1873,35 @@
         '        <div class="emi-field">',
         '          <label for="emi-r-rating">Rating</label>',
         '          <select id="emi-r-rating">',
-        '            <option value="5">★★★★★ (5/5)</option>',
-        '            <option value="4">★★★★☆ (4/5)</option>',
-        '            <option value="3">★★★☆☆ (3/5)</option>',
-        '            <option value="2">★★☆☆☆ (2/5)</option>',
-        '            <option value="1">★☆☆☆☆ (1/5)</option>',
+        '            <option value="5">★★★★★ (5/5 — Positive)</option>',
+        '            <option value="4">★★★★☆ (4/5 — Positive)</option>',
+        '            <option value="3">★★★☆☆ (3/5 — Needs Verification)</option>',
+        '            <option value="2">★★☆☆☆ (2/5 — Needs Verification)</option>',
+        '            <option value="1">★☆☆☆☆ (1/5 — Needs Verification)</option>',
         '          </select>',
         '        </div>',
         '      </div>',
         '      <div class="emi-field">',
         '        <label for="emi-r-comment">Your Review</label>',
-        '        <textarea id="emi-r-comment" rows="3" placeholder="Write your experience with the ministry, outreach, books, or teachings..." required></textarea>',
+        '        <textarea id="emi-r-comment" rows="3" placeholder="Write your review..." required></textarea>',
         '      </div>',
         '      <button type="submit" class="emi-btn">Post Public Review</button>',
         '    </form>',
+        '    <div id="emi-review-feedback"></div>',
+        '    <h4 style="margin:1.25rem 0 0.4rem;">Published Reviews</h4>',
         '    <div class="emi-reviews-list" id="emi-reviews-list"></div>',
+        '    <div id="emi-pending-wrap" style="margin-top:1.5rem;">',
+        '      <h4 style="margin:0 0 0.4rem;">Pending Your Verification (Negative / Low-Rating Reviews)</h4>',
+        '      <div class="emi-reviews-list" id="emi-pending-list"></div>',
+        '    </div>',
         '  </section>',
 
         '  <section class="emi-box" id="emi-bot-section" aria-label="Ministry Assistant Bot">',
         '    <h3>Ministry Q&amp;A Assistant</h3>',
-        '    <p class="emi-sub">Ask a question below. If the assistant cannot answer it, you can forward the conversation directly to WhatsApp (<strong>+254 705 048 844</strong>).</p>',
+        '    <p class="emi-sub">Ask questions about the ministry. If I cannot answer a question, you can forward the chat directly to WhatsApp (<strong>+254 705 048 844</strong>).</p>',
         '    <div class="emi-chat-log" id="emi-chat-log" role="log" aria-live="polite"></div>',
         '    <form class="emi-chat-row" id="emi-chat-form">',
-        '      <input id="emi-chat-input" type="text" placeholder="Ask about KES 1,000 partnership, Paybill 544600, Girls\' Dignity, books..." required>',
+        '      <input id="emi-chat-input" type="text" placeholder="Ask about KES 1,000 partnership, Paybill 544600, Girls\' Dignity, children\'s homes, books, theology..." required>',
         '      <button type="submit" class="emi-btn navy">Ask</button>',
         '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn" title="Forward conversation to WhatsApp">WhatsApp</button>',
         '    </form>',
@@ -1898,12 +1938,12 @@
           if (signOutBtn) {
             signOutBtn.addEventListener("click", function () {
               currentMember = null;
-              clearMember();
+              writeStorage(STORAGE_KEYS.member, "");
               renderMemberState();
             });
           }
         } else {
-          memberStatusSlot.innerHTML = '<div class="emi-status">Currently browsing as a <strong>Guest</strong>. Sign in below to save your member profile.</div>';
+          memberStatusSlot.innerHTML = '<div class="emi-status">Currently browsing as a <strong>Guest</strong>. Anyone can post a public review below or sign in first.</div>';
         }
       }
 
@@ -1921,7 +1961,7 @@
             role: roleVal,
             signedInAt: new Date().toISOString()
           };
-          saveMember(currentMember);
+          saveJson(STORAGE_KEYS.member, currentMember);
           if (rNameInput) rNameInput.value = nameVal;
           renderMemberState();
         });
@@ -1955,25 +1995,18 @@
       var reviewForm = document.getElementById("emi-review-form");
       var rRatingSelect = document.getElementById("emi-r-rating");
       var rCommentInput = document.getElementById("emi-r-comment");
+      var reviewFeedback = document.getElementById("emi-review-feedback");
       var reviewsListEl = document.getElementById("emi-reviews-list");
+      var pendingListEl = document.getElementById("emi-pending-list");
 
-      function renderStars(num) {
-        var n = Math.max(1, Math.min(5, parseInt(num, 10) || 5));
-        var out = "";
-        for (var i = 0; i < 5; i++) {
-          out += i < n ? "★" : "☆";
-        }
-        return out;
-      }
-
-      function renderReviews() {
+      function renderPublishedReviews() {
         if (!reviewsListEl) return;
-        if (!reviewsList.length) {
-          reviewsListEl.innerHTML = '<div class="emi-status">No reviews posted yet. Be the first to share one!</div>';
+        if (!publishedReviews.length) {
+          reviewsListEl.innerHTML = '<div class="emi-status">No published reviews yet.</div>';
           return;
         }
 
-        reviewsListEl.innerHTML = reviewsList.map(function (rev) {
+        reviewsListEl.innerHTML = publishedReviews.map(function (rev) {
           var roleText = rev.role ? " · " + escapeHTML(rev.role) : "";
           return [
             '<article class="emi-review-card">',
@@ -1988,6 +2021,71 @@
         }).join("");
       }
 
+      function renderPendingReviews() {
+        if (!pendingListEl) return;
+        if (!pendingReviews.length) {
+          pendingListEl.innerHTML = '<div class="emi-status">No negative or low-rating reviews awaiting verification.</div>';
+          return;
+        }
+
+        pendingListEl.innerHTML = pendingReviews.map(function (rev) {
+          return [
+            '<article class="emi-review-card" style="border-style:dashed;">',
+            '  <div class="emi-review-head">',
+            '    <div><strong>' + escapeHTML(rev.author) + '</strong> <span style="font-size:0.8rem;opacity:0.8;">(Held for Verification)</span></div>',
+            '    <div class="emi-stars">' + renderStars(rev.rating) + '</div>',
+            '  </div>',
+            '  <p style="margin:0.35rem 0;">' + escapeHTML(rev.comment) + '</p>',
+            '  <div style="font-size:0.76rem;opacity:0.7;margin-bottom:0.5rem;">' + escapeHTML(rev.date || "") + '</div>',
+            '  <div class="emi-msg-actions">',
+            '    <button type="button" class="emi-btn emi-approve-rev" data-id="' + escapeHTML(rev.id) + '">Verify &amp; Publish</button>',
+            '    <button type="button" class="emi-btn wa emi-wa-rev" data-id="' + escapeHTML(rev.id) + '">Send to WhatsApp</button>',
+            '    <button type="button" class="emi-btn ghost emi-remove-rev" data-id="' + escapeHTML(rev.id) + '">Dismiss</button>',
+            '  </div>',
+            '</article>'
+          ].join("");
+        }).join("");
+
+        pendingListEl.querySelectorAll(".emi-approve-rev").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-id");
+            var idx = pendingReviews.findIndex(function (item) { return String(item.id) === String(id); });
+            if (idx > -1) {
+              var approved = pendingReviews.splice(idx, 1)[0];
+              approved.status = "approved";
+              publishedReviews.unshift(approved);
+              saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+              saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+              renderPublishedReviews();
+              renderPendingReviews();
+            }
+          });
+        });
+
+        pendingListEl.querySelectorAll(".emi-wa-rev").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-id");
+            var item = pendingReviews.find(function (r) { return String(r.id) === String(id); });
+            if (item) {
+              var msg =
+                "Review for Verification (" + CONFIG.ministryName + "):\n" +
+                "From: " + item.author + " (" + item.rating + "/5 stars)\n" +
+                "Comment: " + item.comment;
+              window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+            }
+          });
+        });
+
+        pendingListEl.querySelectorAll(".emi-remove-rev").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-id");
+            pendingReviews = pendingReviews.filter(function (item) { return String(item.id) !== String(id); });
+            saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+            renderPendingReviews();
+          });
+        });
+      }
+
       if (reviewForm) {
         reviewForm.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -1997,18 +2095,33 @@
 
           if (!authorVal || !commentVal) return;
 
-          var newReview = {
+          var positive = isPositiveReview(ratingVal, commentVal);
+
+          var entry = {
             id: "rev_" + Date.now(),
             author: authorVal,
             role: currentMember && currentMember.role ? currentMember.role : "Community Visitor",
             rating: ratingVal,
             comment: commentVal,
-            date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" })
+            date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" }),
+            status: positive ? "approved" : "pending"
           };
 
-          reviewsList.unshift(newReview);
-          saveReviews(reviewsList);
-          renderReviews();
+          if (positive) {
+            publishedReviews.unshift(entry);
+            saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+            renderPublishedReviews();
+            if (reviewFeedback) {
+              reviewFeedback.innerHTML = '<div class="emi-status">Thank you! Your positive review has been published directly to the page.</div>';
+            }
+          } else {
+            pendingReviews.unshift(entry);
+            saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+            renderPendingReviews();
+            if (reviewFeedback) {
+              reviewFeedback.innerHTML = '<div class="emi-status">Your review has been placed in <strong>Pending Your Verification</strong> so you can review and verify it before it appears publicly.</div>';
+            }
+          }
 
           if (rCommentInput) rCommentInput.value = "";
         });
@@ -2044,13 +2157,12 @@
 
         chatLogEl.scrollTop = chatLogEl.scrollHeight;
 
-        var itemButtons = chatLogEl.querySelectorAll(".emi-forward-item-btn");
-        for (var i = 0; i < itemButtons.length; i++) {
-          itemButtons[i].addEventListener("click", function () {
+        chatLogEl.querySelectorAll(".emi-forward-item-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
             var payload = formatConversationForWhatsApp(chatMessages, currentMember);
             window.open(buildWhatsAppUrl(payload), "_blank", "noopener,noreferrer");
           });
-        }
+        });
       }
 
       if (chatForm) {
@@ -2059,16 +2171,11 @@
           var q = cleanText(chatInput ? chatInput.value : "");
           if (!q) return;
 
-          chatMessages.push({ sender: "user", text: q, canForward: false, userQuestion: q });
+          chatMessages.push({ sender: "user", text: q, canForward: false });
           var reply = getBotReply(q);
-          chatMessages.push({
-            sender: "bot",
-            text: reply.text,
-            canForward: reply.canForward,
-            userQuestion: q
-          });
+          chatMessages.push({ sender: "bot", text: reply.text, canForward: reply.canForward });
 
-          saveChat(chatMessages);
+          saveJson(STORAGE_KEYS.chatHistory, chatMessages);
           renderChat();
           if (chatInput) chatInput.value = "";
         });
@@ -2082,7 +2189,8 @@
       }
 
       renderMemberState();
-      renderReviews();
+      renderPublishedReviews();
+      renderPendingReviews();
       renderChat();
     }
 
