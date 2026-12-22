@@ -405,7 +405,7 @@
     .emi-price { font-size: 1.65rem; font-weight: 800; color: var(--ac); margin: 0.35rem 0 0.6rem; }
     .emi-copy-btn { background: var(--bg-alt); color: var(--tx); border: 1px solid var(--bd); border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin-left: 6px; }
 
-    /* Timeline History Styles with Embedded Photos */
+    /* Timeline History Styles with Full-Fit Photo Frames (No Cropping) */
     .emi-timeline { display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
     .emi-story-card {
       background: var(--sf);
@@ -420,28 +420,45 @@
     .emi-story-card h3 { margin: 0 0 0.45rem; color: var(--ac); font-family: 'Playfair Display', Georgia, serif; }
     .emi-story-photos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.85rem;
-      margin-top: 0.9rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
     }
     .emi-story-figure {
       margin: 0;
       background: var(--bg-alt);
-      border: 1px solid var(--bd);
-      border-radius: 10px;
+      border: 1.5px solid var(--bd);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .emi-story-img-frame {
+      width: 100%;
+      height: 260px;
+      background: #0b1e450d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
       overflow: hidden;
     }
     .emi-story-figure img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
       display: block;
     }
     .emi-story-figure figcaption {
-      padding: 0.55rem 0.7rem;
-      font-size: 0.82rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.83rem;
       color: var(--mu);
-      line-height: 1.45;
+      line-height: 1.48;
+      border-top: 1px solid var(--bd);
+      background: var(--sf);
     }
 
     /* Sewing Machine Projects */
@@ -1062,7 +1079,7 @@
       }).join("");
     }
 
-    /* History of Girls' Dignity & Outreach Initiative (with Photo Catalogue images & descriptions) */
+    /* History of Girls' Dignity & Outreach Initiative (Full-Fit Photo Frames) */
     var GIRLS_HISTORY = [
       {
         title: "1. How It Came to Existence (January 2008)",
@@ -1122,7 +1139,9 @@
           ? '<div class="emi-story-photos">' + item.photos.map(function (p) {
               return (
                 '<figure class="emi-story-figure">' +
-                  '<img src="' + p.src + '" alt="' + p.caption.replace(/"/g, "&quot;") + '" loading="lazy">' +
+                  '<div class="emi-story-img-frame">' +
+                    '<img src="' + p.src + '" alt="' + p.caption.replace(/"/g, "&quot;") + '" loading="lazy">' +
+                  '</div>' +
                   '<figcaption>' + p.caption + '</figcaption>' +
                 '</figure>'
               );
