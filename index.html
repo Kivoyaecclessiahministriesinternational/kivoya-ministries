@@ -404,6 +404,12 @@
       box-shadow: 0 4px 14px rgba(11, 30, 69, 0.2);
     }
 
+    .btn.wa {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
+    }
+
     h2 {
       color: var(--ac);
       margin: 2rem 0 0.9rem;
@@ -574,6 +580,138 @@
       display: block;
       margin: auto;
       box-shadow: var(--shadow-sm);
+    }
+
+    /* New Action Cards (Pad 500, Partner 1000, Feeding 100) */
+    .emi-action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .emi-action-card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-top: 4px solid var(--ac2);
+      border-radius: 14px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .emi-price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ac);
+      margin: 0.35rem 0 0.6rem;
+    }
+
+    .emi-copy-btn {
+      background: var(--bg-alt);
+      color: var(--tx);
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    /* Timeline History Styles */
+    .emi-timeline {
+      display: grid;
+      gap: 1rem;
+      margin: 1.25rem 0 2rem;
+    }
+
+    .emi-story-card {
+      background: var(--sf);
+      border: 1px solid var(--bd);
+      border-left: 5px solid var(--emerald);
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .emi-story-card.setback { border-left-color: #b45309; }
+    .emi-story-card.future { border-left-color: #1d4ed8; }
+
+    .emi-story-card h3 {
+      margin: 0 0 0.45rem;
+      color: var(--ac);
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Sewing Machine Projects */
+    .emi-machine-img-wrap {
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid var(--bd);
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+
+    .emi-machine-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Popup Modal */
+    .emi-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 15, 36, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 9999;
+    }
+
+    .emi-popup-overlay.open {
+      display: flex;
+    }
+
+    .emi-popup-box {
+      background: var(--sf);
+      color: var(--tx);
+      border: 2px solid var(--ac2);
+      border-radius: 18px;
+      padding: 1.75rem;
+      max-width: 470px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .emi-popup-paydetails {
+      background: var(--bg-alt);
+      border: 1px dashed var(--ac2);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin: 0.9rem 0;
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .emi-popup-steps {
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--mu);
+      margin: 0 0 1.1rem;
+      padding-left: 1.2rem;
+      line-height: 1.6;
     }
 
     form {
@@ -861,6 +999,7 @@
         <a href="#departments">Departments</a>
         <a href="#girls">Girls’ Dignity</a>
         <a href="#homes">Children’s Homes</a>
+        <a href="#projects">🧵 Projects</a>
         <a href="#videos">Videos</a>
         <a href="#books">Books</a>
         <a href="#learn">School &amp; Learning</a>
@@ -885,6 +1024,7 @@
         <h1>A platform for spiritual, social and financial growth and support</h1>
         <p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
         <a class="btn" href="#give">Support the ministry</a>
+        <a class="btn o" href="#projects">🧵 Sewing Machine Project</a>
         <a class="btn o" href="#about">Who we are</a>
       </div>
 
@@ -900,14 +1040,14 @@
           <p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more →</a></p>
         </div>
         <div class="card">
+          <div class="stat">🧵</div>
+          <h3>Sewing Machine Project</h3>
+          <p>Equip our workshop (15,000–45,000 KSh) to produce reusable pads. <a href="#projects">Support →</a></p>
+        </div>
+        <div class="card">
           <div class="stat">22</div>
           <h3>Active Departments</h3>
           <p>Worship, discipleship, outreach, education, media and governance. <a href="#departments">Explore →</a></p>
-        </div>
-        <div class="card">
-          <div class="stat">✎</div>
-          <h3>Books &amp; Publications</h3>
-          <p>Practical guides &amp; devotionals by Pastor Joshua M. Kivoya. <a href="#books">Browse →</a></p>
         </div>
       </div>
 
@@ -1002,8 +1142,8 @@
         <div class="hero-badge">Keeping Girls in School</div>
         <h1>Girls’ Dignity &amp; Outreach Initiative</h1>
         <p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
-        <a class="btn" href="#give">Sponsor a Pad Pack</a>
-        <a class="btn o" href="#contact">Volunteer With Us</a>
+        <a class="btn" href="#give">Sponsor a Pad Pack (KES 500)</a>
+        <a class="btn o" href="#projects">🧵 Support a Sewing Machine</a>
       </div>
 
       <p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, reusable hygiene kits, and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
@@ -1023,6 +1163,36 @@
           <div class="role">03 · Collaboration</div>
           <h3>Partnerships</h3>
           <p>Working hand-in-hand with schools, children’s homes, businesses and churches.</p>
+        </div>
+      </div>
+
+      <!-- COMPLETE HISTORY FROM PDF -->
+      <h2>History of Girls’ Dignity &amp; Outreach Initiative</h2>
+      <p>From a 2008 vision in Kwale County to a transformative Nairobi-based ministry under <strong>Ecclessiah Ministries International</strong>.</p>
+      <div class="emi-timeline">
+        <div class="emi-story-card">
+          <h3>1. How It Came to Existence (January 2008)</h3>
+          <p>The vision began in January 2008 with two clear aims: keeping needy girls in school by helping them access locally produced sanitary pads, and extending food, clothing, and care to orphans and the less fortunate. Pioneer <strong>Christine Rachael</strong> saw girls missing school every month because they could not afford pads—and instead of only handing out supplies, she began teaching them how to sew their own washable, reusable pads.</p>
+        </div>
+        <div class="emi-story-card">
+          <h3>2. Partners &amp; Initial Sponsors</h3>
+          <p>Through an introduction by <strong>Camp Kenya</strong> (NGO), Rachael reached out by email to Australian teacher <strong>Sussanna Matters</strong>, who became the project’s first sponsor. Her belief opened the door to <strong>eight sponsors from Australia</strong>, giving the initiative its name: <em>Goods for Girls</em>. Camp Kenya also provided UK co-worker <strong>Victoria Gilbert</strong>, who worked alongside Rachael on proposals, donor reports, brochures, baseline and mid-line surveys, and classroom demonstrations.</p>
+        </div>
+        <div class="emi-story-card">
+          <h3>3. The Rise &amp; Achievements (2015–2019)</h3>
+          <p>Official activities launched in <strong>2015 at Muhaka Secondary School</strong> (Kinondo, Msambweni, Kwale County) after Rachael obtained a sewing machine, made the first tested pad, and surveyed schools. Between 2015 and 2019, the initiative expanded to reach <strong>17 schools in Kwale County</strong>—including Muhaka Secondary, Muhaka Islamic Primary, Makongeni Primary, Kilole Primary, Galu Primary, and Fioni Primary—equipping girls, teachers, and communities with reusable pads, hygiene education, and sewing skills.</p>
+        </div>
+        <div class="emi-story-card setback">
+          <h3>4. Setbacks, the Fall &amp; Resilience</h3>
+          <p>The first phase became unsustainable when funds set aside by sponsors were mismanaged by the partner NGO (Camp Kenya), cutting off resources to the work on the ground. The <strong>COVID-19 pandemic</strong> prolonged the pause as schools closed. Determined to keep the mission alive, Rachael wrote a fresh proposal to <strong>Voices of Africa</strong>, restarting the project in <strong>2022</strong>. However, rising <strong>high taxation in Kenya</strong> made the coastal model too costly to sustain—prompting a strategic change of model rather than abandoning the mission.</p>
+        </div>
+        <div class="emi-story-card">
+          <h3>5. Joining Ecclessiah Ministries International (Dec 2025 – 2026)</h3>
+          <p>In <strong>December 2025</strong>, the project relocated to Nairobi, and in <strong>February 2026</strong> it began operating as part of <strong>Ecclessiah Ministries International</strong> under Founder &amp; Director <strong>Pastor Joshua Musyoka Kivoya</strong>, with Christine Rachael serving as Pioneer and CEO. Crystal of Voices of Africa connected the team with <strong>Aruna Varsani of Together for Better</strong> to source washable pad materials and training. To prevent past failures, the ministry built in strict financial accountability (Treasurer, Finance &amp; Administration, and Auditor General) and shifted to a resilient member-led model: on <strong>29 November 2026</strong> at GRC Church, Dandora Phase 1, members agreed to contribute <strong>KES 1,000 each</strong> for the Girls’ Dignity &amp; Outreach Initiative.</p>
+        </div>
+        <div class="emi-story-card future">
+          <h3>6. Research Findings &amp; Future Plan (2027 &amp; Beyond)</h3>
+          <p>2026 research beginning in <strong>Dandora Phase 1</strong> confirmed five barriers keeping girls from managing periods safely: lack of affordable materials, inadequate water supply, unclean toilets, lack of hand-washing facilities, and lack of private changing rooms. Looking ahead to <strong>2027</strong>, Ecclessiah Ministries International is targeting <strong>four schools in Dandora and Kariobangi</strong> with a three-part plan: providing pad packs and hygiene kits, teaching pad-making and income-generating skills (including planned sanitary pad production), and leading <strong>WASH advocacy campaigns</strong> with school management and teachers.</p>
         </div>
       </div>
 
@@ -1090,7 +1260,14 @@
       <p style="color:var(--mu)">Click any slot below to add new children’s home visit photos (saved locally in this browser).</p>
       <div class="grid" id="g-gal"></div>
 
-      <p style="margin-top:1.25rem;"><a class="btn" href="#give">Support a Children’s Home</a></p>
+      <p style="margin-top:1.25rem;"><a class="btn" href="#give">Sponsor a Plate (From KES 100)</a></p>
+    </section>
+
+    <!-- PROJECTS VIEW (SEWING MACHINES) -->
+    <section class="view" id="v-projects">
+      <h2>🧵 Projects — Buy a Sewing Machine for E.M.I.</h2>
+      <p>Help us equip our reusable sanitary pad production workshop so we can train more girls and supply vulnerable schoolgirls with dignity. Click any machine below to view our Unaitas Paybill and support.</p>
+      <div class="grid" id="emi-machine-grid"></div>
     </section>
 
     <!-- VIDEOS VIEW -->
@@ -1159,22 +1336,8 @@
 
     <!-- GIVE VIEW -->
     <section class="view" id="v-give">
-      <h2>Support the Ministry</h2>
+      <h2>Support the Ministry &amp; Join Our WhatsApp Groups</h2>
       <p>Your generosity helps us share the Gospel, supply sanitary pads to schoolgirls, support 20+ children’s homes and produce free teaching resources.</p>
-      <div class="grid">
-        <div class="card">
-          <div class="role">Direct Impact</div>
-          <h3>Sponsor Sanitary Pads</h3>
-          <p>Provide disposable or reusable pad kits for the Girls’ Dignity Initiative.</p>
-          <a class="btn" href="#contact">Arrange a Donation</a>
-        </div>
-        <div class="card">
-          <div class="role">Serve With Us</div>
-          <h3>Volunteer</h3>
-          <p>Join our outreach, media, teaching, or distribution teams in Nairobi.</p>
-          <a class="btn navy" href="#contact">Join as Volunteer</a>
-        </div>
-      </div>
 
       <div id="main-giving-slot"></div>
     </section>
@@ -1204,6 +1367,32 @@
     <div id="emi-interactive-suite"></div>
   </main>
 
+  <!-- POPUP MODAL FOR PAYBILL & WHATSAPP REDIRECT -->
+  <div class="emi-popup-overlay" id="emi-action-modal" role="dialog" aria-modal="true">
+    <div class="emi-popup-box">
+      <div id="emi-modal-icon" style="font-size:2rem;margin-bottom:0.25rem;">💚</div>
+      <h3 id="emi-modal-title">Confirm Payment &amp; Proceed</h3>
+      <p id="emi-modal-subtitle" style="color:var(--emerald);font-weight:700;margin:0 0 0.5rem;"></p>
+
+      <div class="emi-popup-paydetails">
+        <div>
+          <strong>Lipa Na Unaitas Paybill:</strong> 544600
+          <button type="button" class="emi-copy-btn" onclick="window.emiCopy('544600', this)">Copy</button>
+        </div>
+        <div>
+          <strong>Account Number:</strong> 965815
+          <button type="button" class="emi-copy-btn" onclick="window.emiCopy('965815', this)">Copy</button>
+        </div>
+        <div id="emi-modal-amount-row"><strong>Amount:</strong> <span id="emi-modal-amount"></span></div>
+      </div>
+
+      <ol class="emi-popup-steps" id="emi-modal-steps"></ol>
+
+      <a id="emi-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn wa" style="width:100%;margin:0;">Proceed to WhatsApp</a>
+      <button type="button" class="btn o" style="width:100%;margin:0.65rem 0 0;color:var(--tx);" onclick="window.closeEmiModal()">Close</button>
+    </div>
+  </div>
+
   <footer>
     <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Emblem">
     <p>© <span id="yr"></span> Ecclessiah Ministries International · Nairobi, Kenya · John 10:10</p>
@@ -1232,6 +1421,147 @@
         };
       }
     })();
+
+    /* Shared Copy Helper */
+    window.emiCopy = function (text, btn) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = orig; }, 1500);
+      });
+    };
+
+    /* Shared Modal Helpers */
+    window.closeEmiModal = function () {
+      var m = document.getElementById("emi-action-modal");
+      if (m) m.classList.remove("open");
+    };
+
+    document.getElementById("emi-action-modal").addEventListener("click", function (e) {
+      if (e.target.id === "emi-action-modal") window.closeEmiModal();
+    });
+
+    window.openSupportModal = function (type) {
+      var modal = document.getElementById("emi-action-modal");
+      var icon = document.getElementById("emi-modal-icon");
+      var title = document.getElementById("emi-modal-title");
+      var sub = document.getElementById("emi-modal-subtitle");
+      var amt = document.getElementById("emi-modal-amount");
+      var steps = document.getElementById("emi-modal-steps");
+      var link = document.getElementById("emi-modal-link");
+
+      if (type === "pad") {
+        icon.textContent = "🩸";
+        title.textContent = "Join Girl's Dignity & Outreach Initiative";
+        sub.textContent = "Buy a Reusable Pad — KES 500";
+        amt.textContent = "KES 500";
+        steps.innerHTML =
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
+          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
+          "<li>Enter Amount: <strong>500</strong> and complete payment.</li>" +
+          "<li>Click the button below to automatically join the WhatsApp group.</li>";
+        link.href = "https://chat.whatsapp.com/GBnUeG6q4oZ7C3w2nWdLrr";
+        link.textContent = "Join Girl's Dignity & Outreach Group";
+      } else if (type === "partner") {
+        icon.textContent = "🤝";
+        title.textContent = "Partners & Sponsors Group";
+        sub.textContent = "Partnership Contribution — KES 1,000";
+        amt.textContent = "KES 1,000";
+        steps.innerHTML =
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
+          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
+          "<li>Enter Amount: <strong>1000</strong> and complete payment.</li>" +
+          "<li>Click below to chat Founder Pastor Joshua (+254 705 048 844) to join the group.</li>";
+        var msg = encodeURIComponent("Hello Founder Pastor Joshua, I have paid KES 1,000 via Unaitas Paybill 544600 (Account 965815) as a Partner & Sponsor. Please add me to the Partners & Sponsors WhatsApp group.");
+        link.href = "https://wa.me/254705048844?text=" + msg;
+        link.textContent = "Chat Founder on WhatsApp (+254 705 048 844)";
+      } else if (type === "meal") {
+        var sel = document.getElementById("emi-meal-select");
+        var mealText = sel ? sel.value : "Breakfast / Lunch / Supper";
+        icon.textContent = "🍽️";
+        title.textContent = "Join Feeding Programme Group";
+        sub.textContent = "Sponsor a Plate — " + mealText;
+        amt.textContent = "From KES 100";
+        steps.innerHTML =
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
+          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
+          "<li>Enter <strong>100</strong> or more for " + mealText + ".</li>" +
+          "<li>Click below to join the Ecclessiah Ministries International Feeding Programme group.</li>";
+        link.href = "https://chat.whatsapp.com/FfTA9OQaFbTAfumOWeNqRj";
+        link.textContent = "Join Feeding Programme WhatsApp Group";
+      }
+
+      modal.classList.add("open");
+    };
+
+    /* Sewing Machine Projects Data */
+    var SEWING_MACHINES = [
+      {
+        name: "VEVOR Industrial Electric Sewing Machine",
+        price: "KSh 45,000",
+        image: "faster%20sewing%20elecctric%2045k.jpg",
+        desc: "High-speed heavy-duty electric industrial machine for bulk sanitary pad production."
+      },
+      {
+        name: "Singer M1605 Electric Sewing Machine",
+        price: "KSh 35,000",
+        image: "singer%20electric%20sewing%20machine%2035k.jpg",
+        desc: "Modern electric multi-stitch machine ideal for training girls and precision finishing."
+      },
+      {
+        name: "Singer Traditional Treadle Sewing Machine",
+        price: "KSh 25,000",
+        image: "traditional%20sewing%20machine.jpg",
+        desc: "Classic foot-pedal Singer machine—works reliably anywhere without electricity."
+      },
+      {
+        name: "Merritt Manual Treadle Sewing Machine",
+        price: "KSh 15,000",
+        image: "merrit%20sewing%20machine%20at%2015000%20ksh.jpg",
+        desc: "Durable manual treadle machine for everyday workshop sewing and community training."
+      }
+    ];
+
+    window.openMachineModal = function (index) {
+      var m = SEWING_MACHINES[index];
+      if (!m) return;
+      document.getElementById("emi-modal-icon").textContent = "🧵";
+      document.getElementById("emi-modal-title").textContent = "SUPPORT BY BUYING THIS MACHINE FOR E.M.I.";
+      document.getElementById("emi-modal-subtitle").textContent = m.name + " — " + m.price;
+      document.getElementById("emi-modal-amount").textContent = m.price;
+      document.getElementById("emi-modal-steps").innerHTML =
+        "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
+        "<li>Enter Business Number: <strong>544600</strong>.</li>" +
+        "<li>Enter Account Number: <strong>965815</strong>.</li>" +
+        "<li>Enter Amount: <strong>" + m.price + "</strong> and complete payment.</li>" +
+        "<li>Click below to confirm your support with Pastor Joshua on WhatsApp.</li>";
+      var msg = encodeURIComponent(
+        "Hello Pastor Joshua, I would like to support E.M.I. by buying the " + m.name + " (" + m.price + ") via Unaitas Paybill 544600 (Account 965815)."
+      );
+      var link = document.getElementById("emi-modal-link");
+      link.href = "https://wa.me/254705048844?text=" + msg;
+      link.textContent = "Confirm Support on WhatsApp (+254 705 048 844)";
+      document.getElementById("emi-action-modal").classList.add("open");
+    };
+
+    var machineGrid = document.getElementById("emi-machine-grid");
+    if (machineGrid) {
+      machineGrid.innerHTML = SEWING_MACHINES.map(function (m, idx) {
+        return (
+          '<div class="card">' +
+            '<div class="emi-machine-img-wrap">' +
+              '<img src="' + m.image + '" alt="' + m.name + '" loading="lazy">' +
+            '</div>' +
+            '<div class="role">🧵 Sewing Machine Project</div>' +
+            '<h3>' + m.name + '</h3>' +
+            '<div class="emi-price">' + m.price + '</div>' +
+            '<p style="margin-bottom:0.85rem;">' + m.desc + '</p>' +
+            '<button type="button" class="btn navy" style="margin-top:auto;width:100%;" onclick="window.openMachineModal(' + idx + ')">Support &amp; Buy This Machine</button>' +
+          '</div>'
+        );
+      }).join("");
+    }
 
     /* Leadership Data */
     var LEADERS = {
@@ -1392,11 +1722,47 @@
       }
     }
 
+    /* Giving Card + 3 WhatsApp Community Action Cards */
     var givingCardHTML =
+      '<div class="emi-action-grid">' +
+        '<div class="emi-action-card">' +
+          '<div>' +
+            '<div class="role">Girl\'s Dignity &amp; Outreach</div>' +
+            '<h3>Buy a Reusable Pad</h3>' +
+            '<div class="emi-price">KES 500</div>' +
+            '<p style="color:var(--mu);font-size:0.9rem;">After paying via Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>), automatically join the <strong>Girl\'s Dignity &amp; Outreach Initiative</strong> WhatsApp group.</p>' +
+          '</div>' +
+          '<button type="button" class="btn wa" style="width:100%;margin-top:0.8rem;" onclick="window.openSupportModal(\'pad\')">Buy Pad (KES 500) &amp; Join Group</button>' +
+        '</div>' +
+        '<div class="emi-action-card">' +
+          '<div>' +
+            '<div class="role">Partners &amp; Sponsors</div>' +
+            '<h3>Become a Partner</h3>' +
+            '<div class="emi-price">KES 1,000</div>' +
+            '<p style="color:var(--mu);font-size:0.9rem;">Pay via Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>), then chat Founder <strong>Pastor Joshua (+254 705 048 844)</strong> to join the Partners &amp; Sponsors WhatsApp group.</p>' +
+          '</div>' +
+          '<button type="button" class="btn navy" style="width:100%;margin-top:0.8rem;" onclick="window.openSupportModal(\'partner\')">Pay KES 1,000 &amp; Chat Founder</button>' +
+        '</div>' +
+        '<div class="emi-action-card">' +
+          '<div>' +
+            '<div class="role">Feeding Programme</div>' +
+            '<h3>Sponsor a Plate for an Orphan</h3>' +
+            '<div class="emi-price">From KES 100</div>' +
+            '<select id="emi-meal-select" style="margin:0.4rem 0 0.6rem;">' +
+              '<option value="Breakfast (KES 100+)">Breakfast — From KES 100</option>' +
+              '<option value="Lunch (KES 100+)">Lunch — From KES 100</option>' +
+              '<option value="Supper (KES 100+)">Supper — From KES 100</option>' +
+              '<option value="Full Day - All 3 Meals (KES 300+)">Full Day (All 3 Meals) — From KES 300</option>' +
+            '</select>' +
+            '<p style="color:var(--mu);font-size:0.88rem;">After paying, join the <strong>Ecclessiah Ministries International Feeding Programme</strong> WhatsApp group.</p>' +
+          '</div>' +
+          '<button type="button" class="btn wa" style="width:100%;margin-top:0.5rem;" onclick="window.openSupportModal(\'meal\')">Sponsor Plate &amp; Join Group</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="giving-card">' +
         '<div>' +
           '<span class="giving-badge">Verified Official Ministry Accounts</span>' +
-          '<h3 style="margin-top:0.25rem;font-size:1.3rem;">Support &amp; Sponsor Sanitary Pads</h3>' +
+          '<h3 style="margin-top:0.25rem;font-size:1.3rem;">Official Giving &amp; Support Details</h3>' +
           '<p style="color:var(--mu);margin-bottom:0.8rem;">Every contribution directly supports vulnerable schoolgirls, children’s homes, and Gospel outreach.</p>' +
           '<div class="pay-row"><strong>Lipa Na Unaitas Paybill:</strong> 544600 &nbsp;|&nbsp; <strong>Account:</strong> 965815</div>' +
           '<div class="pay-row"><strong>M-Pesa Till Number:</strong> 3183707</div>' +
@@ -1510,7 +1876,7 @@
       });
     }
 
-    var views = ["home", "about", "leadership", "departments", "girls", "homes", "videos", "books", "learn", "give", "contact"];
+    var views = ["home", "about", "leadership", "departments", "girls", "homes", "projects", "videos", "books", "learn", "give", "contact"];
     function route() {
       var h = location.hash.replace("#", "");
       if (views.indexOf(h) < 0) h = "home";
@@ -1548,7 +1914,6 @@
   (function () {
     "use strict";
 
-    // Optional: paste your Gemini API key from Google AI Studio below, or leave blank to use local ministry guide + WhatsApp fallback
     var GEMINI_API_KEY = "";
     var GEMINI_MODEL = "gemini-2.5-flash";
 
@@ -1556,9 +1921,7 @@
 
     function readStorage(key) {
       try {
-        if (window.localStorage) {
-          return window.localStorage.getItem(key);
-        }
+        if (window.localStorage) return window.localStorage.getItem(key);
       } catch (err) {}
       return Object.prototype.hasOwnProperty.call(MEMORY_STORE, key) ? MEMORY_STORE[key] : null;
     }
@@ -1627,15 +1990,12 @@
 
     var MINISTRY_SYSTEM_PROMPT = [
       "You are the helpful customer-care and ministry assistant for Ecclessiah Ministries International (John 10:10), based in Nairobi, Kenya.",
-      "Answer clearly, warmly, and accurately using these official details:",
+      "Official details:",
       "- Partnership: KES 1,000 contribution.",
       "- Giving & Payment Methods: Lipa Na Unaitas Paybill 544600, Account 965815; M-Pesa Till 3183707; M-Pesa / Sendwave / Remitly +254 705 048 844.",
-      "- Girls' Dignity & Outreach Initiative: Sanitary pads (disposable & reusable), hygiene education, and mentorship in slums, street communities, and schools (including reusable pad demonstrations led by Christine Rachael).",
-      "- Children's Homes Support: 20+ children's homes in Nairobi supported with food, clothing, hygiene supplies, school items, mentorship, and prayer (coordinated with Mr. Derrick Ngao / MC Stero).",
-      "- Books by Pastor Joshua M. Kivoya: Digital Wealth Blueprint, Online Funding Platforms, From Poverty to Prosperity & Investing, and Mystery of Vegetables (Be Your Own Doctor).",
-      "- Theology School & Digital Learning: Certificates, Diplomas, Degrees, Master's & PhD pathways; digital skills, AI tools, remote work; counselling & family support.",
-      "- Leadership: Founder & Director Pastor Joshua Musyoka (M. Kivoya); Pioneer & CEO Christine Rachael; Administrator Alfred Okumu; Business Analyst & Enterprise Advisor Daniel Kamau; Director of Programmes Bishop Steve; Executive Committee (Pamela Josphine, Nancy Mutindi, Stacy Mukisa, Pastor Geoffrey Onditi).",
-      "Keep answers concise and helpful, and invite the user to chat with our customer care agent on WhatsApp (+254 705 048 844) if they need personal assistance."
+      "- Girls' Dignity Pad (KES 500): Paybill 544600, Account 965815, then join Girl's Dignity & Outreach Initiative WhatsApp group.",
+      "- Feeding Programme (from KES 100 per plate): Paybill 544600, Account 965815, then join Feeding Programme WhatsApp group.",
+      "- Sewing Machine Project: KSh 45,000 (VEVOR Electric), KSh 35,000 (Singer Electric), KSh 25,000 (Singer Traditional), KSh 15,000 (Merritt Treadle)."
     ].join("\n");
 
     var BOT_KNOWLEDGE = [
@@ -1644,75 +2004,41 @@
         answer:
           "To become a Partner with Ecclessiah Ministries International:\n" +
           "• Partnership Contribution: KES 1,000\n" +
-          "• Lipa Na Unaitas Paybill: 544600\n" +
-          "• Account Number: 965815\n" +
-          "• Alternative M-Pesa Till: 3183707\n" +
-          "• M-Pesa / Sendwave / Remitly: +254 705 048 844\n" +
-          "Use the 'Become a Partner — KES 1,000' section to send your confirmation directly on WhatsApp (+254 705 048 844)."
+          "• Lipa Na Unaitas Paybill: 544600 | Account: 965815\n" +
+          "• Alternative M-Pesa Till: 3183707 | M-Pesa / Sendwave / Remitly: +254 705 048 844\n" +
+          "After paying, chat Founder Pastor Joshua (+254 705 048 844) on WhatsApp to join the Partners & Sponsors group."
+      },
+      {
+        keywords: ["sewing", "machine", "45000", "35000", "25000", "15000", "project", "projects"],
+        answer:
+          "Sewing Machine Project (under the Projects tab):\n" +
+          "• VEVOR Industrial Electric: KSh 45,000\n" +
+          "• Singer M1605 Electric: KSh 35,000\n" +
+          "• Singer Traditional Treadle: KSh 25,000\n" +
+          "• Merritt Manual Treadle: KSh 15,000\n" +
+          "Pay via Lipa Na Unaitas Paybill 544600, Account 965815, and confirm on WhatsApp (+254 705 048 844)."
       },
       {
         keywords: ["paybill", "mpesa", "m-pesa", "till", "give", "donate", "donation", "sendwave", "remitly", "account", "support"],
         answer:
-          "Official Giving & Support Details for Ecclessiah Ministries International:\n" +
+          "Official Giving & Support Details:\n" +
           "• Lipa Na Unaitas Paybill: 544600 | Account: 965815\n" +
           "• M-Pesa Till Number: 3183707\n" +
-          "• M-Pesa / Sendwave / Remitly: +254 705 048 844\n" +
-          "Your giving supports vulnerable schoolgirls, 20+ children's homes in Nairobi, and Gospel teaching."
+          "• M-Pesa / Sendwave / Remitly: +254 705 048 844"
       },
       {
-        keywords: ["girls", "dignity", "pad", "pads", "sanitary", "schoolgirls", "reusable", "mtwapa", "mombasa", "slum", "street"],
+        keywords: ["girls", "dignity", "pad", "pads", "sanitary", "500", "reusable", "mtwapa", "mombasa"],
         answer:
           "Girls' Dignity & Outreach Initiative:\n" +
-          "• Provides disposable and reusable sanitary pads and hygiene kits so girls in slums, street communities, and schools don't miss school.\n" +
-          "• Includes girls' mentorship on menstrual hygiene, self-worth, health, and purpose.\n" +
-          "• Featured outreach includes reusable sanitary pad demonstrations (such as at Mtwapa Secondary School in Mombasa) led by Christine Rachael."
+          "• Buy a reusable pad for KES 500 via Paybill 544600 (Account 965815) and join our WhatsApp group.\n" +
+          "• Started as a 2008 vision by Christine Rachael; reached 17 schools in Kwale County and relocated to Nairobi in Dec 2025."
       },
       {
-        keywords: ["children", "homes", "orphanage", "orphanages", "20+", "nairobi", "food", "clothing", "mentorship"],
+        keywords: ["children", "homes", "orphanage", "feeding", "plate", "100", "breakfast", "lunch", "supper"],
         answer:
-          "Children's Homes Support (20+ Homes in Nairobi):\n" +
-          "• Supports over 20 children's homes across Nairobi with food baskets, clothing, bedding, hygiene essentials, school requirements, mentorship, and prayer.\n" +
-          "• Led in outreach coordination by Mr. Derrick Ngao (MC Stero)."
-      },
-      {
-        keywords: ["book", "books", "publish", "publication", "author", "wealth", "vegetables", "funding", "invest", "amazon", "mcjackmaster"],
-        answer:
-          "Books & Publications by Pastor Joshua M. Kivoya:\n" +
-          "• Digital Wealth Blueprint — starter guide to digital income streams and Amazon publishing.\n" +
-          "• Online Funding Platforms — 10 proven places to find grants, crowdfunding, donations, and investors.\n" +
-          "• From Poverty to Prosperity & Investing — practical and biblical wealth-building from zero finance.\n" +
-          "• Mystery of Vegetables (Be Your Own Doctor) — natural herbs, fruits, and vegetables for healthy living.\n" +
-          "Browse books on Amazon or visit mcjackmaster.com."
-      },
-      {
-        keywords: ["theology", "school", "learn", "learning", "course", "training", "study", "digital skills", "ai", "remote work", "certificate", "diploma", "degree", "phd"],
-        answer:
-          "Theology School & Digital Learning:\n" +
-          "• Theology School: Structured biblical and theological pathways (Certificate, Diploma, Degree, Master's, and PhD tracks).\n" +
-          "• Online Study & Technology: Training in digital skills, AI productivity tools, free learning platforms, and remote work.\n" +
-          "• Counselling & Mentorship: Faith-grounded guidance for personal growth, marriage, and emotional wellbeing."
-      },
-      {
-        keywords: ["founder", "pioneer", "ceo", "director", "leader", "leadership", "joshua", "christine", "rachael", "alfred", "daniel", "steve", "pamela", "nancy", "stacy", "geoffrey"],
-        answer:
-          "Leadership & Management Highlights:\n" +
-          "• Founder & Director: Pastor Joshua Musyoka (M. Kivoya)\n" +
-          "• Pioneer & CEO: Christine Rachael (also leads Girls' Dignity Outreach)\n" +
-          "• Administrator: Alfred Okumu | Business Analyst & Enterprise Advisor: Daniel Kamau | Director, Programmes: Bishop Steve\n" +
-          "• Executive Committee: Pamela Josphine (Chair), Nancy Mutindi (Secretary), Stacy Mukisa (Treasurer), Pastor Geoffrey Onditi (Member)."
-      },
-      {
-        keywords: ["department", "departments", "21", "22", "pastoral", "media", "finance", "hr", "human resource", "production", "projects", "worship", "youth", "ushering"],
-        answer:
-          "Ecclessiah Ministries International operates across 22 departments including Pastoral & Discipleship, Directorial, Theology School, Girls' Dignity Outreach, Children's Homes Support, Business Analyst & Enterprise Advisor, Financial Supervisor, Publications, Media, Online Study & Technology, Counselling & Family, Worship & Music, Youth & Children, Ushering & Hospitality, Finance & Administration, Communication & Customer Care, Auditor General, Events Organizer, Sales & Marketing, Human Resource, Production, and Projects Manager."
-      },
-      {
-        keywords: ["mission", "vision", "values", "pillars", "john 10:10", "about", "who are you", "location", "where", "contact", "whatsapp", "phone", "customer care", "agent"],
-        answer:
-          "About Ecclessiah Ministries International (John 10:10):\n" +
-          "• Vision: Transforming lives spiritually, financially, and socially through the Word of God.\n" +
-          "• Five Pillars: Christian Spiritual Development, Education & Youth Empowerment, Girls' Dignity & Outreach, Humanitarian & Community Support, and Financial & Family Balance.\n" +
-          "• Location: Nairobi, Kenya · Customer Care WhatsApp: +254 705 048 844."
+          "Children's Homes & Feeding Programme:\n" +
+          "• Supports 20+ children's homes across Nairobi.\n" +
+          "• Sponsor a plate (breakfast, lunch, or supper) from KES 100 via Paybill 544600 (Account 965815) and join the Feeding Programme WhatsApp group."
       }
     ];
 
@@ -1727,8 +2053,7 @@
       var lower = cleanText(commentText).toLowerCase();
       if (numRating < 4) return false;
       for (var i = 0; i < NEGATIVE_WORDS.length; i++) {
-        var word = NEGATIVE_WORDS[i];
-        var regex = new RegExp("\\b" + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+        var regex = new RegExp("\\b" + NEGATIVE_WORDS[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
         if (regex.test(lower)) return false;
       }
       return true;
@@ -1750,93 +2075,47 @@
 
     function getLocalBotReply(questionText) {
       var q = cleanText(questionText).toLowerCase();
-      if (!q) {
-        return {
-          text: "Please enter a question so I can help you.",
-          canForward: false
-        };
-      }
-
+      if (!q) return { text: "Please enter a question so I can help you.", canForward: false };
       for (var i = 0; i < BOT_KNOWLEDGE.length; i++) {
-        var entry = BOT_KNOWLEDGE[i];
-        for (var k = 0; k < entry.keywords.length; k++) {
-          if (q.indexOf(entry.keywords[k]) !== -1) {
-            return {
-              text: entry.answer,
-              canForward: true
-            };
+        for (var k = 0; k < BOT_KNOWLEDGE[i].keywords.length; k++) {
+          if (q.indexOf(BOT_KNOWLEDGE[i].keywords[k]) !== -1) {
+            return { text: BOT_KNOWLEDGE[i].answer, canForward: true };
           }
         }
       }
-
       return {
-        text:
-          "I don't have a specific answer for that question in my local guide yet. You can chat directly with our customer care agent on WhatsApp (+254 705 048 844) using the button below.",
+        text: "I don't have a specific answer for that question in my local guide yet. Click below to chat directly with our customer care agent on WhatsApp (+254 705 048 844).",
         canForward: true
       };
     }
 
     async function getGeminiBotReply(questionText, messages) {
-      if (!GEMINI_API_KEY) {
-        return getLocalBotReply(questionText);
-      }
-
+      if (!GEMINI_API_KEY) return getLocalBotReply(questionText);
       var recentTurns = (messages || [])
         .filter(function (m) { return m && m.text && m.text !== "Thinking..."; })
         .slice(-6)
         .map(function (m) {
-          return {
-            role: m.sender === "user" ? "user" : "model",
-            parts: [{ text: String(m.text || "") }]
-          };
+          return { role: m.sender === "user" ? "user" : "model", parts: [{ text: String(m.text || "") }] };
         });
-
-      recentTurns.push({
-        role: "user",
-        parts: [{ text: questionText }]
-      });
-
+      recentTurns.push({ role: "user", parts: [{ text: questionText }] });
       var endpoint =
         "https://generativelanguage.googleapis.com/v1beta/models/" +
         encodeURIComponent(GEMINI_MODEL) +
         ":generateContent?key=" +
         encodeURIComponent(GEMINI_API_KEY);
-
       var res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: {
-            parts: [{ text: MINISTRY_SYSTEM_PROMPT }]
-          },
+          systemInstruction: { parts: [{ text: MINISTRY_SYSTEM_PROMPT }] },
           contents: recentTurns
         })
       });
-
-      if (!res.ok) {
-        throw new Error("Gemini API error (" + res.status + ")");
-      }
-
+      if (!res.ok) throw new Error("Gemini API error (" + res.status + ")");
       var data = await res.json();
-      var parts =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts;
-
-      var aiText = Array.isArray(parts)
-        ? parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim()
-        : "";
-
-      if (!aiText) {
-        return getLocalBotReply(questionText);
-      }
-
-      return {
-        text: aiText,
-        canForward: true
-      };
+      var parts = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts;
+      var aiText = Array.isArray(parts) ? parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim() : "";
+      return aiText ? { text: aiText, canForward: true } : getLocalBotReply(questionText);
     }
 
     function buildWhatsAppUrl(message) {
@@ -1844,40 +2123,29 @@
     }
 
     function formatConversationForWhatsApp(messages, member) {
-      var who = member && member.name
-        ? member.name + (member.contact ? " (" + member.contact + ")" : "")
-        : "Website Visitor";
+      var who = member && member.name ? member.name + (member.contact ? " (" + member.contact + ")" : "") : "Website Visitor";
       var lines = [
         "Hello " + CONFIG.ministryName + " Customer Care (" + CONFIG.whatsappDisplay + "),",
         "Forwarded from " + CONFIG.siteUrl,
         "From: " + who,
         "--- Conversation ---"
       ];
-      var slice = messages.filter(function (m) { return m && m.text !== "Thinking..."; }).slice(-8);
-      for (var i = 0; i < slice.length; i++) {
-        var m = slice[i];
+      messages.filter(function (m) { return m && m.text !== "Thinking..."; }).slice(-8).forEach(function (m) {
         lines.push((m.sender === "user" ? "Client" : "Assistant") + ": " + m.text);
-      }
+      });
       return lines.join("\n");
     }
 
     function renderStars(num) {
       var n = Math.max(1, Math.min(5, parseInt(num, 10) || 5));
       var out = "";
-      for (var i = 0; i < 5; i++) {
-        out += i < n ? "★" : "☆";
-      }
+      for (var i = 0; i < 5; i++) out += i < n ? "★" : "☆";
       return out;
     }
 
     function mountSuite() {
       var host = document.getElementById("emi-interactive-suite");
-      if (!host) {
-        var mainEl = document.querySelector("main") || document.body;
-        host = document.createElement("div");
-        host.id = "emi-interactive-suite";
-        mainEl.appendChild(host);
-      }
+      if (!host) return;
 
       var currentMember = loadJson(STORAGE_KEYS.member, null);
       var publishedReviews = loadJson(STORAGE_KEYS.publishedReviews, null);
@@ -1885,7 +2153,6 @@
         publishedReviews = DEFAULT_PUBLISHED_REVIEWS.slice();
         saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
       }
-
       var pendingReviews = loadJson(STORAGE_KEYS.pendingReviews, []);
       if (!Array.isArray(pendingReviews)) pendingReviews = [];
 
@@ -1894,8 +2161,7 @@
         chatMessages = [
           {
             sender: "bot",
-            text:
-              "Welcome to Ecclessiah Ministries International! Ask any question about our KES 1,000 partnership, Paybill 544600 (Account 965815), M-Pesa / Sendwave / Remitly (+254 705 048 844), Girls' Dignity outreach, 20+ children's homes in Nairobi, books, theology/digital learning, or leadership—or click Customer Care WhatsApp anytime to speak with our team.",
+            text: "Welcome to Ecclessiah Ministries International! Ask about our KES 1,000 partnership, KES 500 Girls' Dignity pads, KES 100+ feeding programme, Sewing Machine Project (15k–45k), Paybill 544600 (Account 965815), or click Customer Care WhatsApp anytime.",
             canForward: true
           }
         ];
@@ -1909,89 +2175,45 @@
         '      <p class="emi-sub">Sign in as a member to personalize your partnership confirmation, reviews, and WhatsApp chats.</p>',
         '      <div id="emi-member-status-slot"></div>',
         '      <form id="emi-signin-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;">',
-        '        <div class="emi-field">',
-        '          <label for="emi-m-name">Full Name</label>',
-        '          <input id="emi-m-name" type="text" placeholder="e.g. Jane Mwangi" required>',
-        '        </div>',
-        '        <div class="emi-field">',
-        '          <label for="emi-m-contact">Email or Phone</label>',
-        '          <input id="emi-m-contact" type="text" placeholder="jane@example.com or +254 7XX XXX XXX" required>',
-        '        </div>',
-        '        <div class="emi-field">',
-        '          <label for="emi-m-role">Membership Type</label>',
-        '          <select id="emi-m-role">',
-        '            <option value="Member">Member</option>',
-        '            <option value="Ministry Partner (KES 1,000)">Ministry Partner (KES 1,000)</option>',
-        '            <option value="Volunteer">Volunteer</option>',
-        '            <option value="Student / Learner">Student / Learner</option>',
-        '          </select>',
-        '        </div>',
+        '        <div class="emi-field"><label for="emi-m-name">Full Name</label><input id="emi-m-name" type="text" placeholder="e.g. Jane Mwangi" required></div>',
+        '        <div class="emi-field"><label for="emi-m-contact">Email or Phone</label><input id="emi-m-contact" type="text" placeholder="jane@example.com or +254 7XX XXX XXX" required></div>',
+        '        <div class="emi-field"><label for="emi-m-role">Membership Type</label><select id="emi-m-role"><option value="Member">Member</option><option value="Ministry Partner (KES 1,000)">Ministry Partner (KES 1,000)</option><option value="Volunteer">Volunteer</option><option value="Student / Learner">Student / Learner</option></select></div>',
         '        <button type="submit" class="emi-btn navy">Sign In as Member</button>',
         '      </form>',
         '    </section>',
-
         '    <section class="emi-box" id="emi-partner-section" aria-label="Become a Partner">',
         '      <h3>Become a Partner — KES 1,000</h3>',
         '      <p class="emi-sub">Partner with Ecclessiah Ministries International by contributing <strong>KES 1,000</strong> via our official Paybill or M-Pesa / Sendwave / Remitly.</p>',
-        '      <div class="emi-pay-highlight">',
-        '        <div><strong>Partnership Contribution:</strong> KES 1,000</div>',
-        '        <div><strong>Lipa Na Unaitas Paybill:</strong> 544600</div>',
-        '        <div><strong>Account Number:</strong> 965815</div>',
-        '        <div><strong>Alternative Till:</strong> 3183707</div>',
-        '        <div><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div>',
-        '      </div>',
-        '      <div class="emi-field">',
-        '        <label for="emi-p-ref">M-Pesa / Sendwave / Remitly Reference or Note (Optional)</label>',
-        '        <input id="emi-p-ref" type="text" placeholder="e.g. KES 1,000 Partner — Transaction code">',
-        '      </div>',
+        '      <div class="emi-pay-highlight"><div><strong>Partnership Contribution:</strong> KES 1,000</div><div><strong>Lipa Na Unaitas Paybill:</strong> 544600</div><div><strong>Account Number:</strong> 965815</div><div><strong>Alternative Till:</strong> 3183707</div><div><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div></div>',
+        '      <div class="emi-field"><label for="emi-p-ref">M-Pesa / Sendwave / Remitly Reference or Note (Optional)</label><input id="emi-p-ref" type="text" placeholder="e.g. KES 1,000 Partner — Transaction code"></div>',
         '      <button type="button" class="emi-btn wa" id="emi-partner-wa-btn">Confirm KES 1,000 Partnership on WhatsApp</button>',
-        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> via Paybill <strong>544600</strong> (Account <strong>965815</strong>) or M-Pesa / Sendwave / Remitly (<strong>+254 705 048 844</strong>), then click above to confirm on WhatsApp.</div>',
+        '      <div class="emi-status" id="emi-partner-status">Pay <strong>KES 1,000</strong> via Paybill <strong>544600</strong> (Account <strong>965815</strong>), then click above to chat Founder Pastor Joshua (+254 705 048 844).</div>',
         '    </section>',
         '  </div>',
-
         '  <section class="emi-box" id="emi-reviews-section" aria-label="Public Reviews">',
         '    <h3>Public Reviews</h3>',
         '    <p class="emi-sub">Positive reviews publish directly to the page; any negative or low-rating review is held for your verification first.</p>',
         '    <form id="emi-review-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;">',
         '      <div class="emi-grid-2">',
-        '        <div class="emi-field">',
-        '          <label for="emi-r-name">Your Name</label>',
-        '          <input id="emi-r-name" type="text" placeholder="Your name" required>',
-        '        </div>',
-        '        <div class="emi-field">',
-        '          <label for="emi-r-rating">Rating</label>',
-        '          <select id="emi-r-rating">',
-        '            <option value="5">★★★★★ (5/5 — Positive)</option>',
-        '            <option value="4">★★★★☆ (4/5 — Positive)</option>',
-        '            <option value="3">★★★☆☆ (3/5 — Needs Verification)</option>',
-        '            <option value="2">★★☆☆☆ (2/5 — Needs Verification)</option>',
-        '            <option value="1">★☆☆☆☆ (1/5 — Needs Verification)</option>',
-        '          </select>',
-        '        </div>',
+        '        <div class="emi-field"><label for="emi-r-name">Your Name</label><input id="emi-r-name" type="text" placeholder="Your name" required></div>',
+        '        <div class="emi-field"><label for="emi-r-rating">Rating</label><select id="emi-r-rating"><option value="5">★★★★★ (5/5 — Positive)</option><option value="4">★★★★☆ (4/5 — Positive)</option><option value="3">★★★☆☆ (3/5 — Needs Verification)</option><option value="2">★★☆☆☆ (2/5 — Needs Verification)</option><option value="1">★☆☆☆☆ (1/5 — Needs Verification)</option></select></div>',
         '      </div>',
-        '      <div class="emi-field">',
-        '        <label for="emi-r-comment">Your Review</label>',
-        '        <textarea id="emi-r-comment" rows="3" placeholder="Write your review..." required></textarea>',
-        '      </div>',
+        '      <div class="emi-field"><label for="emi-r-comment">Your Review</label><textarea id="emi-r-comment" rows="3" placeholder="Write your review..." required></textarea></div>',
         '      <button type="submit" class="emi-btn">Post Public Review</button>',
         '    </form>',
         '    <div id="emi-review-feedback"></div>',
         '    <h4 style="margin:1.25rem 0 0.4rem;">Published Reviews</h4>',
         '    <div class="emi-reviews-list" id="emi-reviews-list"></div>',
-        '    <div id="emi-pending-wrap" style="margin-top:1.5rem;">',
-        '      <h4 style="margin:0 0 0.4rem;">Pending Your Verification (Negative / Low-Rating Reviews)</h4>',
-        '      <div class="emi-reviews-list" id="emi-pending-list"></div>',
-        '    </div>',
+        '    <div id="emi-pending-wrap" style="margin-top:1.5rem;"><h4 style="margin:0 0 0.4rem;">Pending Your Verification (Negative / Low-Rating Reviews)</h4><div class="emi-reviews-list" id="emi-pending-list"></div></div>',
         '  </section>',
-
         '  <section class="emi-box" id="emi-bot-section" aria-label="Ministry Assistant Bot">',
         '    <h3>Ministry AI Assistant &amp; Customer Care</h3>',
         '    <p class="emi-sub">Ask any question below, or click <strong>Customer Care WhatsApp</strong> to chat directly with our team on <strong>+254 705 048 844</strong>.</p>',
         '    <div class="emi-chat-log" id="emi-chat-log" role="log" aria-live="polite"></div>',
         '    <form class="emi-chat-row" id="emi-chat-form">',
-        '      <input id="emi-chat-input" type="text" placeholder="Type your question here (partnership, Paybill 544600, Sendwave/Remitly, Girls\' Dignity, children\'s homes, books, theology)..." required>',
+        '      <input id="emi-chat-input" type="text" placeholder="Ask about pads, partners, feeding, sewing machines, Paybill 544600..." required>',
         '      <button type="submit" class="emi-btn navy">Ask AI</button>',
-        '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn" title="Chat with Customer Care on WhatsApp">Customer Care WhatsApp</button>',
+        '      <button type="button" class="emi-btn wa" id="emi-forward-now-btn">Customer Care WhatsApp</button>',
         '    </form>',
         '  </section>',
         '</div>'
@@ -2007,48 +2229,26 @@
       function renderMemberState() {
         if (!memberStatusSlot) return;
         if (currentMember && currentMember.name) {
-          memberStatusSlot.innerHTML = [
-            '<div class="emi-member-banner">',
-            '  <div>',
-            '    <strong>Signed in:</strong> ' + escapeHTML(currentMember.name) + ' &middot; <span>' + escapeHTML(currentMember.role || "Member") + '</span>',
-            (currentMember.contact ? '<div style="font-size:0.84rem;opacity:0.85;">' + escapeHTML(currentMember.contact) + '</div>' : ''),
-            '  </div>',
-            '  <button type="button" class="emi-btn ghost" id="emi-signout-btn">Sign Out</button>',
-            '</div>'
-          ].join("");
-
+          memberStatusSlot.innerHTML =
+            '<div class="emi-member-banner"><div><strong>Signed in:</strong> ' + escapeHTML(currentMember.name) + ' &middot; <span>' + escapeHTML(currentMember.role || "Member") + '</span></div>' +
+            '<button type="button" class="emi-btn ghost" id="emi-signout-btn">Sign Out</button></div>';
           if (mNameInput && !mNameInput.value) mNameInput.value = currentMember.name;
           if (mContactInput && !mContactInput.value) mContactInput.value = currentMember.contact || "";
           if (mRoleSelect && currentMember.role) mRoleSelect.value = currentMember.role;
           if (rNameInput && !rNameInput.value) rNameInput.value = currentMember.name;
-
           var signOutBtn = document.getElementById("emi-signout-btn");
-          if (signOutBtn) {
-            signOutBtn.addEventListener("click", function () {
-              currentMember = null;
-              writeStorage(STORAGE_KEYS.member, "");
-              renderMemberState();
-            });
-          }
+          if (signOutBtn) signOutBtn.addEventListener("click", function () { currentMember = null; writeStorage(STORAGE_KEYS.member, ""); renderMemberState(); });
         } else {
-          memberStatusSlot.innerHTML = '<div class="emi-status">Currently browsing as a <strong>Guest</strong>. Anyone can post a public review below or sign in first.</div>';
+          memberStatusSlot.innerHTML = '<div class="emi-status">Currently browsing as a <strong>Guest</strong>.</div>';
         }
       }
 
       if (signInForm) {
         signInForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var nameVal = cleanText(mNameInput ? mNameInput.value : "");
-          var contactVal = cleanText(mContactInput ? mContactInput.value : "");
-          var roleVal = mRoleSelect ? mRoleSelect.value : "Member";
+          var nameVal = cleanText(mNameInput.value);
           if (!nameVal) return;
-
-          currentMember = {
-            name: nameVal,
-            contact: contactVal,
-            role: roleVal,
-            signedInAt: new Date().toISOString()
-          };
+          currentMember = { name: nameVal, contact: cleanText(mContactInput.value), role: mRoleSelect.value, signedInAt: new Date().toISOString() };
           saveJson(STORAGE_KEYS.member, currentMember);
           if (rNameInput) rNameInput.value = nameVal;
           renderMemberState();
@@ -2056,161 +2256,56 @@
       }
 
       var partnerWaBtn = document.getElementById("emi-partner-wa-btn");
-      var partnerRefInput = document.getElementById("emi-p-ref");
-      var partnerStatus = document.getElementById("emi-partner-status");
-
       if (partnerWaBtn) {
         partnerWaBtn.addEventListener("click", function () {
-          var refVal = cleanText(partnerRefInput ? partnerRefInput.value : "");
-          var memberLabel = currentMember && currentMember.name
-            ? currentMember.name + (currentMember.contact ? " (" + currentMember.contact + ")" : "")
-            : "A supporter";
-
-          var text = [
-            "Hello " + CONFIG.ministryName + ",",
-            memberLabel + " would like to confirm a KES 1,000 partnership contribution.",
-            "Paybill: " + CONFIG.paybill + " | Account: " + CONFIG.account + " | M-Pesa/Sendwave/Remitly: " + CONFIG.whatsappDisplay + " (Amount: KES 1,000)",
-            refVal ? "Reference / Note: " + refVal : ""
-          ].filter(Boolean).join("\n");
-
-          if (partnerStatus) {
-            partnerStatus.innerHTML = 'Opening WhatsApp to <strong>+254 705 048 844</strong> with your KES 1,000 partnership details...';
-          }
+          var refVal = cleanText(document.getElementById("emi-p-ref").value);
+          var who = currentMember && currentMember.name ? currentMember.name : "A supporter";
+          var text = "Hello " + CONFIG.ministryName + ",\n" + who + " would like to confirm a KES 1,000 partnership contribution.\nPaybill: 544600 | Account: 965815" + (refVal ? "\nRef: " + refVal : "");
           window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
         });
       }
 
       var reviewForm = document.getElementById("emi-review-form");
-      var rRatingSelect = document.getElementById("emi-r-rating");
-      var rCommentInput = document.getElementById("emi-r-comment");
-      var reviewFeedback = document.getElementById("emi-review-feedback");
       var reviewsListEl = document.getElementById("emi-reviews-list");
       var pendingListEl = document.getElementById("emi-pending-list");
 
       function renderPublishedReviews() {
-        if (!reviewsListEl) return;
-        if (!publishedReviews.length) {
-          reviewsListEl.innerHTML = '<div class="emi-status">No published reviews yet.</div>';
-          return;
-        }
-
-        reviewsListEl.innerHTML = publishedReviews.map(function (rev) {
-          var roleText = rev.role ? " · " + escapeHTML(rev.role) : "";
-          return [
-            '<article class="emi-review-card">',
-            '  <div class="emi-review-head">',
-            '    <div><strong>' + escapeHTML(rev.author) + '</strong><span style="font-size:0.82rem;opacity:0.78;">' + roleText + '</span></div>',
-            '    <div class="emi-stars" aria-label="' + rev.rating + ' out of 5 stars">' + renderStars(rev.rating) + '</div>',
-            '  </div>',
-            '  <p style="margin:0.35rem 0;">' + escapeHTML(rev.comment) + '</p>',
-            '  <div style="font-size:0.76rem;opacity:0.7;">' + escapeHTML(rev.date || "") + '</div>',
-            '</article>'
-          ].join("");
-        }).join("");
+        reviewsListEl.innerHTML = publishedReviews.length
+          ? publishedReviews.map(function (rev) {
+              return '<article class="emi-review-card"><div class="emi-review-head"><div><strong>' + escapeHTML(rev.author) + '</strong></div><div class="emi-stars">' + renderStars(rev.rating) + '</div></div><p style="margin:0.35rem 0;">' + escapeHTML(rev.comment) + '</p><div style="font-size:0.76rem;opacity:0.7;">' + escapeHTML(rev.date || "") + '</div></article>';
+            }).join("")
+          : '<div class="emi-status">No published reviews yet.</div>';
       }
 
       function renderPendingReviews() {
-        if (!pendingListEl) return;
-        if (!pendingReviews.length) {
-          pendingListEl.innerHTML = '<div class="emi-status">No negative or low-rating reviews awaiting verification.</div>';
-          return;
-        }
-
-        pendingListEl.innerHTML = pendingReviews.map(function (rev) {
-          return [
-            '<article class="emi-review-card" style="border-style:dashed;">',
-            '  <div class="emi-review-head">',
-            '    <div><strong>' + escapeHTML(rev.author) + '</strong> <span style="font-size:0.8rem;opacity:0.8;">(Held for Verification)</span></div>',
-            '    <div class="emi-stars">' + renderStars(rev.rating) + '</div>',
-            '  </div>',
-            '  <p style="margin:0.35rem 0;">' + escapeHTML(rev.comment) + '</p>',
-            '  <div style="font-size:0.76rem;opacity:0.7;margin-bottom:0.5rem;">' + escapeHTML(rev.date || "") + '</div>',
-            '  <div class="emi-msg-actions">',
-            '    <button type="button" class="emi-btn emi-approve-rev" data-id="' + escapeHTML(rev.id) + '">Verify &amp; Publish</button>',
-            '    <button type="button" class="emi-btn wa emi-wa-rev" data-id="' + escapeHTML(rev.id) + '">Send to WhatsApp</button>',
-            '    <button type="button" class="emi-btn ghost emi-remove-rev" data-id="' + escapeHTML(rev.id) + '">Dismiss</button>',
-            '  </div>',
-            '</article>'
-          ].join("");
-        }).join("");
-
-        pendingListEl.querySelectorAll(".emi-approve-rev").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-id");
-            var idx = pendingReviews.findIndex(function (item) { return String(item.id) === String(id); });
-            if (idx > -1) {
-              var approved = pendingReviews.splice(idx, 1)[0];
-              approved.status = "approved";
-              publishedReviews.unshift(approved);
-              saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
-              saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
-              renderPublishedReviews();
-              renderPendingReviews();
-            }
-          });
-        });
-
-        pendingListEl.querySelectorAll(".emi-wa-rev").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-id");
-            var item = pendingReviews.find(function (r) { return String(r.id) === String(id); });
-            if (item) {
-              var msg =
-                "Review for Verification (" + CONFIG.ministryName + "):\n" +
-                "From: " + item.author + " (" + item.rating + "/5 stars)\n" +
-                "Comment: " + item.comment;
-              window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
-            }
-          });
-        });
-
-        pendingListEl.querySelectorAll(".emi-remove-rev").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = btn.getAttribute("data-id");
-            pendingReviews = pendingReviews.filter(function (item) { return String(item.id) !== String(id); });
-            saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
-            renderPendingReviews();
-          });
-        });
+        pendingListEl.innerHTML = pendingReviews.length
+          ? pendingReviews.map(function (rev) {
+              return '<article class="emi-review-card" style="border-style:dashed;"><div class="emi-review-head"><div><strong>' + escapeHTML(rev.author) + '</strong></div><div class="emi-stars">' + renderStars(rev.rating) + '</div></div><p style="margin:0.35rem 0;">' + escapeHTML(rev.comment) + '</p></article>';
+            }).join("")
+          : '<div class="emi-status">No negative or low-rating reviews awaiting verification.</div>';
       }
 
       if (reviewForm) {
         reviewForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var authorVal = cleanText(rNameInput ? rNameInput.value : "");
-          var commentVal = cleanText(rCommentInput ? rCommentInput.value : "");
-          var ratingVal = parseInt(rRatingSelect ? rRatingSelect.value : "5", 10) || 5;
-
+          var authorVal = cleanText(rNameInput.value);
+          var commentVal = cleanText(document.getElementById("emi-r-comment").value);
+          var ratingVal = parseInt(document.getElementById("emi-r-rating").value, 10) || 5;
           if (!authorVal || !commentVal) return;
-
           var positive = isPositiveReview(ratingVal, commentVal);
-          var entry = {
-            id: "rev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-            author: authorVal,
-            role: currentMember && currentMember.role ? currentMember.role : "Community Visitor",
-            rating: ratingVal,
-            comment: commentVal,
-            date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" }),
-            status: positive ? "approved" : "pending"
-          };
-
+          var entry = { id: "rev_" + Date.now(), author: authorVal, rating: ratingVal, comment: commentVal, date: new Date().toLocaleDateString("en-KE", { year: "numeric", month: "short", day: "numeric" }) };
           if (positive) {
             publishedReviews.unshift(entry);
             saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
             renderPublishedReviews();
-            if (reviewFeedback) {
-              reviewFeedback.innerHTML = '<div class="emi-status">Thank you! Your positive review has been published.</div>';
-            }
+            document.getElementById("emi-review-feedback").innerHTML = '<div class="emi-status">Thank you! Your positive review has been published.</div>';
           } else {
             pendingReviews.unshift(entry);
             saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
             renderPendingReviews();
-            if (reviewFeedback) {
-              reviewFeedback.innerHTML = '<div class="emi-status">Your review has been placed under <strong>Pending Your Verification</strong> before public display.</div>';
-            }
+            document.getElementById("emi-review-feedback").innerHTML = '<div class="emi-status">Your review has been placed under verification.</div>';
           }
-
-          if (rCommentInput) rCommentInput.value = "";
+          document.getElementById("emi-r-comment").value = "";
         });
       }
 
@@ -2220,73 +2315,30 @@
       var forwardNowBtn = document.getElementById("emi-forward-now-btn");
 
       function renderChat() {
-        if (!chatLogEl) return;
-        chatLogEl.innerHTML = chatMessages.map(function (msg, idx) {
-          var isUser = msg.sender === "user";
-          var formattedText = escapeHTML(msg.text).replace(/\n/g, "<br>");
-          var forwardHtml = "";
-
-          if (!isUser && msg.canForward) {
-            forwardHtml = [
-              '<div class="emi-msg-actions">',
-              '  <button type="button" class="emi-btn wa emi-forward-item-btn" data-msg-index="' + idx + '">Chat with Customer Care on WhatsApp (+254 705 048 844)</button>',
-              '</div>'
-            ].join("");
-          }
-
-          return [
-            '<div class="emi-msg ' + (isUser ? "user" : "bot") + '">',
-            '  <div>' + formattedText + '</div>',
-            forwardHtml,
-            '</div>'
-          ].join("");
+        chatLogEl.innerHTML = chatMessages.map(function (msg) {
+          var cls = msg.sender === "user" ? "user" : "bot";
+          var txt = escapeHTML(msg.text).replace(/\n/g, "<br>");
+          return '<div class="emi-msg ' + cls + '"><div>' + txt + '</div></div>';
         }).join("");
-
         chatLogEl.scrollTop = chatLogEl.scrollHeight;
-
-        chatLogEl.querySelectorAll(".emi-forward-item-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var payload = formatConversationForWhatsApp(chatMessages, currentMember);
-            window.open(buildWhatsAppUrl(payload), "_blank", "noopener,noreferrer");
-          });
-        });
       }
 
       if (chatForm) {
         chatForm.addEventListener("submit", async function (e) {
           e.preventDefault();
-          var q = cleanText(chatInput ? chatInput.value : "");
+          var q = cleanText(chatInput.value);
           if (!q) return;
-
-          var historySnapshot = chatMessages.slice();
           chatMessages.push({ sender: "user", text: q, canForward: false });
-          var pendingIdx = chatMessages.push({
-            sender: "bot",
-            text: "Thinking...",
-            canForward: false
-          }) - 1;
-
+          var idx = chatMessages.push({ sender: "bot", text: "Thinking...", canForward: false }) - 1;
           saveJson(STORAGE_KEYS.chatHistory, chatMessages);
           renderChat();
-          if (chatInput) chatInput.value = "";
-
+          chatInput.value = "";
           try {
-            var reply = await getGeminiBotReply(q, historySnapshot);
-            chatMessages[pendingIdx] = {
-              sender: "bot",
-              text: reply.text,
-              canForward: reply.canForward !== false
-            };
+            var reply = await getGeminiBotReply(q, chatMessages);
+            chatMessages[idx] = { sender: "bot", text: reply.text, canForward: true };
           } catch (err) {
-            console.error(err);
-            var fallback = getLocalBotReply(q);
-            chatMessages[pendingIdx] = {
-              sender: "bot",
-              text: fallback.text,
-              canForward: true
-            };
+            chatMessages[idx] = getLocalBotReply(q);
           }
-
           saveJson(STORAGE_KEYS.chatHistory, chatMessages);
           renderChat();
         });
@@ -2294,8 +2346,7 @@
 
       if (forwardNowBtn) {
         forwardNowBtn.addEventListener("click", function () {
-          var payload = formatConversationForWhatsApp(chatMessages, currentMember);
-          window.open(buildWhatsAppUrl(payload), "_blank", "noopener,noreferrer");
+          window.open(buildWhatsAppUrl(formatConversationForWhatsApp(chatMessages, currentMember)), "_blank", "noopener,noreferrer");
         });
       }
 
