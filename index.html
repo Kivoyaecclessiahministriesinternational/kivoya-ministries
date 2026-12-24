@@ -110,6 +110,26 @@
       opacity: 0.035; pointer-events: none; z-index: 0;
     }
 
+    /* Hide Google Translate top banner bar cleanly */
+    .goog-te-banner-frame.skiptranslate { display: none !important; }
+    body { top: 0px !important; }
+    #google_translate_element .goog-te-gadget-simple {
+      background: var(--bg-alt) !important;
+      border: 1px solid var(--bd) !important;
+      border-radius: 8px !important;
+      padding: 0.3rem 0.5rem !important;
+      font-size: 0.8rem !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      color: var(--tx) !important;
+    }
+    #google_translate_element .goog-te-gadget-simple span,
+    #google_translate_element .goog-te-gadget-simple a {
+      color: var(--tx) !important;
+      text-decoration: none !important;
+      font-weight: 700 !important;
+    }
+    #google_translate_element img { display: none !important; }
+
     h1, h2 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.01em; }
     h3, h4, nav, button, .btn, label { font-family: 'Plus Jakarta Sans', sans-serif; }
     a { color: var(--ac); transition: color 0.2s ease; }
@@ -122,15 +142,15 @@
     }
 
     header { position: sticky; top: 0; background: var(--sf); border-bottom: 2px solid var(--ac2); box-shadow: var(--shadow-sm); z-index: 15; }
-    .bar { max-width: 1180px; margin: auto; padding: 0.65rem 1.25rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .logo { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 0.98rem; color: var(--ac); text-decoration: none; letter-spacing: 0.02em; }
+    .bar { max-width: 1220px; margin: auto; padding: 0.65rem 1.25rem; display: flex; gap: 0.85rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 0.96rem; color: var(--ac); text-decoration: none; letter-spacing: 0.02em; }
     .logo img { height: 46px; width: auto; border-radius: 8px; object-fit: contain; background: #07132c; padding: 3px; border: 1.5px solid var(--ac2); }
     .logo small { display: block; font-weight: 700; color: var(--ac2); font-size: 0.68rem; letter-spacing: 0.12em; }
     nav { display: flex; gap: 0.25rem; flex-wrap: wrap; align-items: center; }
-    nav a { padding: 0.42rem 0.68rem; border-radius: 8px; text-decoration: none; color: var(--tx); font-size: 0.85rem; font-weight: 600; transition: all 0.2s ease; }
+    nav a { padding: 0.4rem 0.62rem; border-radius: 8px; text-decoration: none; color: var(--tx); font-size: 0.83rem; font-weight: 600; transition: all 0.2s ease; }
     nav a:hover { background: var(--ac2-light); color: var(--ac); }
     nav a.on { background: var(--ac); color: var(--ac-tx); box-shadow: 0 3px 10px rgba(11, 30, 69, 0.2); }
-    .theme-btn { background: var(--bg-alt); border: 1px solid var(--bd); color: var(--tx); border-radius: 8px; padding: 0.4rem 0.65rem; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .theme-btn { background: var(--bg-alt); border: 1px solid var(--bd); color: var(--tx); border-radius: 8px; padding: 0.38rem 0.62rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .theme-btn:hover { border-color: var(--ac2); }
 
     main { max-width: 1180px; margin: auto; padding: 1.75rem 1.25rem 4rem; position: relative; z-index: 1; }
@@ -168,14 +188,15 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
       background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%); color: #140d00;
-      padding: 0.72rem 1.35rem; border-radius: 10px; text-decoration: none; font-weight: 700;
-      border: 0; cursor: pointer; margin: 0.3rem 0.5rem 0.3rem 0; font-size: 0.92rem;
+      padding: 0.68rem 1.25rem; border-radius: 10px; text-decoration: none; font-weight: 700;
+      border: 0; cursor: pointer; margin: 0.25rem 0.4rem 0.25rem 0; font-size: 0.9rem;
       box-shadow: 0 4px 14px rgba(212, 155, 39, 0.28); transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 155, 39, 0.4); }
     .btn.o { background: rgba(255, 255, 255, 0.08); border: 1.5px solid currentColor; color: inherit; box-shadow: none; }
     .btn.navy { background: var(--ac); color: var(--ac-tx); box-shadow: 0 4px 14px rgba(11, 30, 69, 0.2); }
     .btn.wa { background: #15803d; color: #ffffff; box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28); }
+    .btn.paystack { background: #00c3f7; color: #011b33; box-shadow: 0 4px 14px rgba(0, 195, 247, 0.3); }
 
     h2 { color: var(--ac); margin: 2rem 0 0.9rem; border-bottom: 2px solid var(--bd); padding-bottom: 0.45rem; font-size: clamp(1.4rem, 2.8vw, 1.85rem); }
     h3 { margin: 0.2rem 0 0.4rem; font-size: 1.12rem; color: var(--tx); }
@@ -216,9 +237,16 @@
     .giving-qr img { width: 100%; max-width: 320px; height: auto; border-radius: 12px; border: 1.5px solid var(--ac2); display: block; margin: auto; }
 
     .emi-action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
-    .emi-action-card { background: var(--sf); border: 1px solid var(--bd); border-top: 4px solid var(--ac2); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; }
-    .emi-price { font-size: 1.65rem; font-weight: 800; color: var(--ac); margin: 0.35rem 0 0.6rem; }
+    .emi-action-card { background: var(--sf); border: 1px solid var(--bd); border-top: 4px solid var(--ac2); border-radius: 14px; padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; }
+    .emi-action-img { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; margin-bottom: 0.85rem; border: 1px solid var(--bd); }
+    .emi-price { font-size: 1.6rem; font-weight: 800; color: var(--ac); margin: 0.3rem 0 0.5rem; }
     .emi-copy-btn { background: var(--bg-alt); color: var(--tx); border: 1px solid var(--bd); border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin-left: 6px; }
+
+    .emi-pdf-card {
+      background: linear-gradient(135deg, rgba(11, 30, 69, 0.04), rgba(212, 155, 39, 0.08));
+      border: 1.5px solid var(--ac2); border-radius: 14px; padding: 1.35rem; margin: 1.25rem 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    }
 
     .emi-timeline { display: grid; gap: 1.25rem; margin: 1.25rem 0 2rem; }
     .emi-story-card { background: var(--sf); border: 1px solid var(--bd); border-left: 5px solid var(--emerald); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); }
@@ -236,9 +264,9 @@
 
     .emi-popup-overlay { position: fixed; inset: 0; background: rgba(7, 15, 36, 0.72); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 9999; }
     .emi-popup-overlay.open { display: flex; }
-    .emi-popup-box { background: var(--sf); color: var(--tx); border: 2px solid var(--ac2); border-radius: 18px; padding: 1.75rem; max-width: 470px; width: 100%; box-shadow: var(--shadow-lg); text-align: center; }
-    .emi-popup-paydetails { background: var(--bg-alt); border: 1px dashed var(--ac2); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.9rem 0; text-align: left; font-size: 0.94rem; line-height: 1.7; }
-    .emi-popup-steps { text-align: left; font-size: 0.88rem; color: var(--mu); margin: 0 0 1.1rem; padding-left: 1.2rem; line-height: 1.6; }
+    .emi-popup-box { background: var(--sf); color: var(--tx); border: 2px solid var(--ac2); border-radius: 18px; padding: 1.65rem; max-width: 480px; width: 100%; box-shadow: var(--shadow-lg); text-align: center; max-height: 92vh; overflow-y: auto; }
+    .emi-popup-paydetails { background: var(--bg-alt); border: 1px dashed var(--ac2); border-radius: 12px; padding: 0.85rem 1rem; margin: 0.8rem 0; text-align: left; font-size: 0.92rem; line-height: 1.65; }
+    .emi-popup-steps { text-align: left; font-size: 0.86rem; color: var(--mu); margin: 0 0 1rem; padding-left: 1.2rem; line-height: 1.55; }
 
     form { display: grid; gap: 0.85rem; max-width: 560px; background: var(--sf); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--bd); box-shadow: var(--shadow-sm); }
     input, textarea, select { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); color: var(--tx); font: inherit; }
@@ -249,7 +277,6 @@
     .emi-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
     .emi-box { background: var(--sf); color: var(--tx); border: 1px solid var(--bd); border-top: 3px solid var(--ac2); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); }
     .emi-box h3 { margin: 0 0 0.4rem; color: var(--ac); font-size: 1.15rem; }
-    .emi-sub { margin: 0 0 0.9rem; color: var(--mu); font-size: 0.92rem; }
     .emi-field { margin-bottom: 0.75rem; }
     .emi-field label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.28rem; color: var(--mu); }
     .emi-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.65rem 1.15rem; border: 0; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none; background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%); color: #140d00; }
@@ -286,7 +313,7 @@
 </head>
 <body>
 
-  <div class="top-ribbon" data-i18n="ribbon">
+  <div class="top-ribbon">
     “I have come that they may have life, and have it to the full.” — John 10:10 &nbsp;·&nbsp; Nairobi, Kenya
   </div>
 
@@ -309,7 +336,8 @@
         <a href="#learn">School &amp; Learning</a>
         <a href="#give">Give</a>
         <a href="#contact">Contact</a>
-        <button type="button" class="theme-btn" id="langToggle" title="Switch English / Swahili">SW / EN</button>
+        <!-- 5-Language Whole-Site Translator (EN, SW, FR, ES, AR) -->
+        <div id="google_translate_element" title="Translate entire website into English, Swahili, French, Spanish, or Arabic"></div>
         <button type="button" class="theme-btn" id="themeToggle" title="Switch Light/Dark Theme">◐ Theme</button>
       </nav>
     </div>
@@ -326,22 +354,39 @@
 
       <div class="hero">
         <div class="hero-badge">Faith · Stewardship · Community Impact</div>
-        <h1 data-i18n="hero_title">A platform for spiritual, social and financial growth and support</h1>
-        <p data-i18n="hero_sub">Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
+        <h1>A platform for spiritual, social and financial growth and support</h1>
+        <p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
         <a class="btn" href="#give">Support the ministry</a>
+        <a class="btn paystack" href="https://paystack.shop/pay/pfzkiyd4uh" target="_blank" rel="noopener noreferrer">Buy a Pad (KES 500 · Paystack)</a>
         <a class="btn o" href="#projects">🧵 Sewing Machine Project</a>
         <a class="btn o" href="#about">Who we are</a>
       </div>
 
-      <!-- Interactive KES / USD / GBP Impact Calculator -->
+      <!-- Free Ministry Story & Photo Catalogue PDFs -->
+      <div class="emi-pdf-card">
+        <div>
+          <div class="role">Free Ministry Publications (PDF)</div>
+          <h3 style="margin:0.15rem 0;">Our Story, Profile &amp; Photo Catalogue</h3>
+          <p style="margin:0;color:var(--mu);font-size:0.9rem;">Read online in a new tab without leaving this page, or download your free copy.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a class="btn navy" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" target="_blank" rel="noopener noreferrer">📖 Read Story PDF</a>
+          <a class="btn" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" download>⬇ Download Story</a>
+          <a class="btn o" style="color:var(--ac);" href="Photo_Catalogue.pdf" target="_blank" rel="noopener noreferrer">🖼 Read Photo Catalogue</a>
+          <a class="btn o" style="color:var(--ac);" href="Photo_Catalogue.pdf" download>⬇ Download Catalogue</a>
+        </div>
+      </div>
+
+      <!-- Interactive Multi-Currency Impact Calculator -->
       <section class="card" style="margin-bottom:1.5rem;">
-        <div class="role" data-i18n="calc_kicker">Interactive Impact Calculator</div>
-        <h3 data-i18n="calc_title">See What Your Gift Unlocks Worldwide</h3>
+        <div class="role">Interactive Impact Calculator</div>
+        <h3>See What Your Gift Unlocks Worldwide</h3>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin:0.6rem 0;">
-          <select id="emi-currency" style="max-width:150px;">
+          <select id="emi-currency" style="max-width:170px;">
             <option value="KES">KES (KSh)</option>
             <option value="USD">USD ($)</option>
             <option value="GBP">GBP (£)</option>
+            <option value="EUR">EUR (€)</option>
           </select>
           <strong id="emi-amount-display" style="font-size:1.35rem;color:var(--ac2);">KES 1,000</strong>
         </div>
@@ -379,6 +424,19 @@
         <div class="card"><div class="role">Purpose</div><h3>Our Mission</h3><p>To equip individuals and families with biblical truth, practical financial and relationship wisdom, transformative publications, and compassionate outreach.</p></div>
         <div class="card"><div class="role">Foundation</div><h3>Our Values</h3><p>Faith, integrity, compassion, stewardship, and excellence in every service and outreach.</p></div>
       </div>
+
+      <div class="emi-pdf-card">
+        <div>
+          <div class="role">Official Ministry Profile (Free PDF)</div>
+          <h3 style="margin:0.15rem 0;">Ecclessiah Ministries — Our Story &amp; Profile</h3>
+          <p style="margin:0;color:var(--mu);font-size:0.9rem;">Opens in a new browser tab so this main website stays open.</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a class="btn navy" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" target="_blank" rel="noopener noreferrer">📖 Read Online (New Tab)</a>
+          <a class="btn" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" download>⬇ Download Free PDF</a>
+        </div>
+      </div>
+
       <h2>Founder’s Message</h2>
       <div class="card">
         <p>Pastor Joshua M. Kivoya is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership team →</a></p>
@@ -409,7 +467,8 @@
         <div class="hero-badge">Keeping Girls in School</div>
         <h1>Girls’ Dignity &amp; Outreach Initiative</h1>
         <p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
-        <a class="btn" href="#give">Sponsor a Pad Pack (KES 500)</a>
+        <a class="btn paystack" href="https://paystack.shop/pay/pfzkiyd4uh" target="_blank" rel="noopener noreferrer">Buy a Pad — KES 500 (Paystack / Apple Pay)</a>
+        <a class="btn" href="#give">All Payment Options</a>
         <a class="btn o" href="#projects">🧵 Support a Sewing Machine</a>
       </div>
 
@@ -458,7 +517,7 @@
     <!-- PROJECTS VIEW -->
     <section class="view" id="v-projects">
       <h2>🧵 Projects — Buy a Sewing Machine for E.M.I.</h2>
-      <p>Help us equip our reusable sanitary pad production workshop so we can train more girls and supply vulnerable schoolgirls with dignity. Click any machine below to view our Unaitas Paybill and support.</p>
+      <p>Help us equip our reusable sanitary pad production workshop so we can train more girls and supply vulnerable schoolgirls with dignity. Click any machine below to support via Paystack, Stripe, or Unaitas Paybill.</p>
       <div class="grid" id="emi-machine-grid"></div>
     </section>
 
@@ -499,7 +558,7 @@
     <!-- GIVE VIEW -->
     <section class="view" id="v-give">
       <h2>Support the Ministry &amp; Join Our Communities</h2>
-      <p>Your generosity helps us share the Gospel, supply sanitary pads to schoolgirls, support 20+ children’s homes and produce free teaching resources.</p>
+      <p>Your generosity helps us share the Gospel, supply sanitary pads to schoolgirls, support 20+ children’s homes and produce free teaching resources. Pay safely in your preferred currency via Paystack, Apple Pay, Stripe, M-Pesa, Sendwave, or Remitly.</p>
       <div id="main-giving-slot"></div>
     </section>
 
@@ -537,11 +596,14 @@
       <div class="emi-popup-paydetails">
         <div><strong>Lipa Na Unaitas Paybill:</strong> 544600 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('544600', this)">Copy</button></div>
         <div><strong>Account Number:</strong> 965815 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('965815', this)">Copy</button></div>
+        <div><strong>M-Pesa Till Number:</strong> 3183707 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('3183707', this)">Copy</button></div>
         <div id="emi-modal-amount-row"><strong>Amount:</strong> <span id="emi-modal-amount"></span></div>
       </div>
       <ol class="emi-popup-steps" id="emi-modal-steps"></ol>
+      <a id="emi-modal-paystack" href="https://paystack.shop/pay/fpo5hr97vh" target="_blank" rel="noopener noreferrer" class="btn paystack" style="width:100%;margin:0 0 0.5rem;">Pay via Card / Apple Pay (Paystack)</a>
+      <a id="emi-modal-stripe" href="https://buy.stripe.com/YOUR-LINK" target="_blank" rel="noopener noreferrer" class="btn navy" style="width:100%;margin:0 0 0.5rem;">Global Card (Stripe · USD/GBP/EUR)</a>
       <a id="emi-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn wa" style="width:100%;margin:0;">Proceed to WhatsApp</a>
-      <button type="button" class="btn o" style="width:100%;margin:0.65rem 0 0;color:var(--tx);" onclick="window.closeEmiModal()">Close</button>
+      <button type="button" class="btn o" style="width:100%;margin:0.6rem 0 0;color:var(--tx);" onclick="window.closeEmiModal()">Close</button>
     </div>
   </div>
 
@@ -561,6 +623,19 @@
     </p>
   </footer>
 
+  <!-- Google Translate Element Initialization (5 Languages: EN, SW, FR, ES, AR) -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,sw,fr,es,ar',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
   (function () {
@@ -579,6 +654,7 @@
       till: "3183707",
       partnerAmount: "KES 1,000",
       paystackUrl: "https://paystack.shop/pay/fpo5hr97vh",
+      paystackPadUrl: "https://paystack.shop/pay/pfzkiyd4uh",
       stripeUrl: "https://buy.stripe.com/YOUR-LINK",
       supabaseUrl: "",
       supabaseAnonKey: "",
@@ -639,7 +715,7 @@
     };
 
     /* ========================
-       2. THEME & EN/SW SWITCHER
+       2. THEME SWITCHER
        ======================== */
     var savedTheme = ld(STORAGE_KEYS.theme);
     if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
@@ -649,38 +725,11 @@
       sv(STORAGE_KEYS.theme, next);
     };
 
-    var lang = "en";
-    var I18N = {
-      en: {
-        ribbon: "“I have come that they may have life, and have it to the full.” — John 10:10 · Nairobi, Kenya",
-        hero_title: "A platform for spiritual, social and financial growth and support",
-        hero_sub: "Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.",
-        calc_kicker: "Interactive Impact Calculator",
-        calc_title: "See What Your Gift Unlocks Worldwide"
-      },
-      sw: {
-        ribbon: "“Nimekuja ili wawe na uzima, tena wawe nao tele.” — Yohana 10:10 · Nairobi, Kenya",
-        hero_title: "Jukwaa la ukuaji wa kiroho, kijamii na kifedha",
-        hero_sub: "Kubadilisha maisha kiroho, kifedha na kijamii kupitia Neno la Mungu, na kurejesha heshima katika jamii kote Nairobi na kwingineko.",
-        calc_kicker: "Kikokotoo cha Athari",
-        calc_title: "Ona Jinsi Mchango Wako Unavyobadili Maisha"
-      }
-    };
-
-    document.getElementById("langToggle").onclick = function () {
-      lang = lang === "en" ? "sw" : "en";
-      document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var k = el.getAttribute("data-i18n");
-        if (I18N[lang][k]) el.textContent = I18N[lang][k];
-      });
-      updateCalc();
-    };
-
     /* ========================
        3. INTERACTIVE IMPACT CALCULATOR
        ======================== */
-    var RATES = { KES: 1, USD: 1 / 129, GBP: 1 / 163 };
-    var SYM = { KES: "KES ", USD: "$", GBP: "£" };
+    var RATES = { KES: 1, USD: 1 / 129, GBP: 1 / 163, EUR: 1 / 140 };
+    var SYM = { KES: "KES ", USD: "$", GBP: "£", EUR: "€" };
     function updateCalc() {
       var r = document.getElementById("emi-amount-range");
       var c = document.getElementById("emi-currency");
@@ -688,9 +737,8 @@
       var kes = Number(r.value) || 0, cur = c.value;
       var conv = (kes * RATES[cur]).toFixed(cur === "KES" ? 0 : 2);
       document.getElementById("emi-amount-display").textContent = SYM[cur] + Number(conv).toLocaleString();
-      document.getElementById("emi-impact-summary").textContent = lang === "sw"
-        ? ("Inaweza kufadhili vifurushi " + Math.floor(kes / 500) + " vya pedi au milo " + Math.floor(kes / 100) + ".")
-        : ("Equals ~" + Math.floor(kes / 500) + " reusable pad kit(s) or ~" + Math.floor(kes / 100) + " meal plate(s).");
+      document.getElementById("emi-impact-summary").textContent =
+        "Equals ~" + Math.floor(kes / 500) + " reusable pad kit(s) or ~" + Math.floor(kes / 100) + " meal plate(s).";
       document.getElementById("emi-machine-bar").style.width = Math.min(100, Math.round((kes / 45000) * 100)) + "%";
     }
     document.getElementById("emi-amount-range").addEventListener("input", updateCalc);
@@ -715,18 +763,23 @@
       var sub = document.getElementById("emi-modal-subtitle");
       var amt = document.getElementById("emi-modal-amount");
       var steps = document.getElementById("emi-modal-steps");
+      var ps = document.getElementById("emi-modal-paystack");
+      var st = document.getElementById("emi-modal-stripe");
       var link = document.getElementById("emi-modal-link");
+
+      st.href = CONFIG.stripeUrl;
 
       if (type === "pad") {
         icon.textContent = "🩸";
         title.textContent = "Join Girl's Dignity & Outreach Initiative";
         sub.textContent = "Buy a Reusable Pad — KES 500";
         amt.textContent = "KES 500";
+        ps.href = CONFIG.paystackPadUrl;
+        ps.textContent = "Pay KES 500 via Paystack / Apple Pay";
         steps.innerHTML =
-          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
-          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
-          "<li>Enter Amount: <strong>500</strong> and complete payment.</li>" +
-          "<li>Click below to automatically join the WhatsApp group.</li>";
+          "<li>Pay online via <strong>Paystack / Apple Pay</strong> or <strong>Stripe</strong> below, OR</li>" +
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Paybill 544600</strong> → <strong>Account 965815</strong> (Amount: 500).</li>" +
+          "<li>Click below to join the Girl's Dignity &amp; Outreach WhatsApp group.</li>";
         link.href = "https://chat.whatsapp.com/GBnUeG6q4oZ7C3w2nWdLrr?s=cl&p=a&iam=2";
         link.textContent = "Join Girl's Dignity & Outreach Group";
       } else if (type === "partner") {
@@ -734,12 +787,13 @@
         title.textContent = "Partners & Sponsors Group";
         sub.textContent = "Partnership Contribution — KES 1,000";
         amt.textContent = "KES 1,000";
+        ps.href = CONFIG.paystackUrl;
+        ps.textContent = "Pay KES 1,000 via Paystack / Apple Pay";
         steps.innerHTML =
-          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
-          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
-          "<li>Enter Amount: <strong>1000</strong> and complete payment.</li>" +
-          "<li>Click below to chat Founder Pastor Joshua (+254 705 048 844) to join the group.</li>";
-        link.href = buildWhatsAppUrl("Hello Founder Pastor Joshua, I have paid KES 1,000 via Unaitas Paybill 544600 (Account 965815) as a Partner & Sponsor. Please add me to the Partners & Sponsors WhatsApp group.");
+          "<li>Pay online via <strong>Paystack / Apple Pay</strong> or <strong>Stripe</strong> below, OR</li>" +
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Paybill 544600</strong> → <strong>Account 965815</strong> (Amount: 1000).</li>" +
+          "<li>Click below to chat Founder Pastor Joshua (+254 705 048 844).</li>";
+        link.href = buildWhatsAppUrl("Hello Founder Pastor Joshua, I have paid KES 1,000 as a Partner & Sponsor. Please add me to the Partners & Sponsors WhatsApp group.");
         link.textContent = "Chat Founder on WhatsApp (+254 705 048 844)";
       } else {
         var sel = document.getElementById("emi-meal-select");
@@ -748,11 +802,12 @@
         title.textContent = "Join Feeding Programme Group";
         sub.textContent = "Sponsor a Plate — " + mealText;
         amt.textContent = "From KES 100";
+        ps.href = CONFIG.paystackUrl;
+        ps.textContent = "Pay via Paystack / Apple Pay";
         steps.innerHTML =
-          "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
-          "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
-          "<li>Enter <strong>100</strong> or more for " + escapeHTML(mealText) + ".</li>" +
-          "<li>Click below to join the Ecclessiah Ministries International Feeding Programme group.</li>";
+          "<li>Pay online via <strong>Paystack / Apple Pay</strong> or <strong>Stripe</strong> below, OR</li>" +
+          "<li>Go to <strong>M-Pesa</strong> → <strong>Paybill 544600</strong> → <strong>Account 965815</strong> (Amount: 100+).</li>" +
+          "<li>Click below to join the Feeding Programme WhatsApp group.</li>";
         link.href = "https://chat.whatsapp.com/FfTA9OQaFbTAfumOWeNqRj";
         link.textContent = "Join Feeding Programme WhatsApp Group";
       }
@@ -773,13 +828,15 @@
       document.getElementById("emi-modal-title").textContent = "SUPPORT BY BUYING THIS MACHINE FOR E.M.I.";
       document.getElementById("emi-modal-subtitle").textContent = m.name + " — " + m.price;
       document.getElementById("emi-modal-amount").textContent = m.price;
+      document.getElementById("emi-modal-paystack").href = CONFIG.paystackUrl;
+      document.getElementById("emi-modal-paystack").textContent = "Pay via Paystack / Apple Pay";
+      document.getElementById("emi-modal-stripe").href = CONFIG.stripeUrl;
       document.getElementById("emi-modal-steps").innerHTML =
-        "<li>Go to <strong>M-Pesa</strong> → <strong>Lipa na M-Pesa</strong> → <strong>Paybill</strong>.</li>" +
-        "<li>Business Number: <strong>544600</strong> | Account: <strong>965815</strong>.</li>" +
-        "<li>Enter Amount: <strong>" + escapeHTML(m.price) + "</strong> and complete payment.</li>" +
+        "<li>Pay online via <strong>Paystack / Apple Pay</strong> or <strong>Stripe</strong> below, OR</li>" +
+        "<li>Go to <strong>M-Pesa</strong> → <strong>Paybill 544600</strong> → <strong>Account 965815</strong> (Amount: " + escapeHTML(m.price) + ").</li>" +
         "<li>Click below to confirm your support with Pastor Joshua on WhatsApp.</li>";
       var link = document.getElementById("emi-modal-link");
-      link.href = buildWhatsAppUrl("Hello Pastor Joshua, I would like to support E.M.I. by buying the " + m.name + " (" + m.price + ") via Unaitas Paybill 544600 (Account 965815).");
+      link.href = buildWhatsAppUrl("Hello Pastor Joshua, I would like to support E.M.I. by buying the " + m.name + " (" + m.price + ").");
       link.textContent = "Confirm Support on WhatsApp (+254 705 048 844)";
       document.getElementById("emi-action-modal").classList.add("open");
     };
@@ -881,7 +938,7 @@
     }).join("");
 
     /* ========================
-       6. FULL LEADERSHIP & 22 DEPARTMENTS (WITH PHOTO UPLOAD & EDITABLE BIOS)
+       6. FULL LEADERSHIP & 22 DEPARTMENTS
        ======================== */
     var LEADERS = {
       top: [
@@ -906,28 +963,28 @@
     };
 
     var DEPTS = [
-      ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration. Leading the Pastoral & Discipleship department, he guides believers in sound teaching, prayer, mentorship, and personal follow-up so members grow in spiritual maturity, grounded leadership, and faithful service."],
-      ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International. Through teaching, leadership mentorship, and broadcasting initiatives such as the Gospel & Business Podcast, he bridges biblical truth, faith, prayer, and practical leadership to equip believers and transform lives across communities."],
-      ["Theology School", "Certificates, diplomas and degrees.", "Head: Prof. Bishop Mulwa (PhD)", "bishop mulwa profile photo.jpeg", "A distinguished professor holding a PhD in Theology and lecturing at GRC Theology Campus in Nairobi, Bishop Mulwa leads the Theology School with deep biblical scholarship and academic excellence. He equips emerging ministers, pastors, and church leaders through structured certificate, diploma, and degree programs grounded in sound doctrine and practical ministry."],
-      ["Girls’ Dignity Outreach", "Sanitary pads and care for girls.", "Head: Christine Rachael", "rachael office director.jpeg", "Under the compassionate leadership of Christine Rachael, this outreach restores confidence and keeps young girls in school by providing essential sanitary supplies, hygiene education, and holistic mentorship. She is dedicated to ensuring every girl feels valued, supported, and empowered to thrive."],
-      ["Children’s Homes Support", "Support to 20+ homes in Nairobi.", "Head: Mr. Derrick Ngao (MC Stero)", "DERRICK NGAO MC STERO.jpg", "Mr. Derrick Ngao, widely known as MC Stero, leads the ministry’s hands-on outreach to over 20 children’s homes across Nairobi. Through resource mobilization, regular visits, and uplifting youth engagement, he brings practical care and lasting hope to every child served."],
-      ["Business Analyst & Enterprise Advisor", "Enterprise strategy, market analysis and livelihoods.", "Head: Daniel Kamau", "Daniel Kamau profile.jpeg", "Daniel Kamau is a businessman, entrepreneur, and hardworking, motivated Business Analyst who has acquired extensive knowledge in business analysis. Having worked in human and livestock consumption utilities—especially cereals and livestock feeds—he advises ministry leadership and management on enterprise strategy, market analysis, sustainable livelihoods, and operational growth."],
-      ["Financial Supervisor", "Stewardship, workshops, enterprise.", "Head: Madam Naomi Ng'ang'a", "", "This department equips believers and community members with biblical stewardship principles, practical financial workshops, and enterprise skills. Drawing on her experience in Bank management alongside a heart for ministry, Madam Naomi brings practical financial wisdom, balance, and structure to help individuals and families build sustainable livelihoods and walk in financial freedom."],
-      ["Publications", "Books, study manuals and written resources.", "Head: Sera Vaati", "sara best profile photo.jpeg", "Under the dedicated leadership of Sera Vaati, the Publications Department oversees the writing, editing, design, and distribution of ministry books, study manuals, and discipleship resources. She ensures every publication communicates biblical truth with clarity, excellence, and lasting spiritual impact."],
-      ["Media", "Podcasts, video production and social media.", "Head: Stacy Mukisa", "mukisa profile photo.jpeg", "Led by Stacy Mukisa, the Media Department drives the ministry’s digital presence through video production, podcasts, live broadcasts, and social media outreach. Her creative direction amplifies the Gospel message and connects believers across Kenya and around the world."],
-      ["Online Study & Technology", "Digital skills and remote work.", "Head: Morris Yulluh", "morris profile photo.jpeg", "Holding a degree in Information Technology and ICT, Morris Yulluh leads the Online Study & Technology Department with strong technical expertise and practical teaching insight. He equips learners with in-demand digital skills, AI productivity tools, and legitimate remote work pathways to thrive in the modern digital economy."],
-      ["Counselling & Family", "Marriage, family and emotional care.", "Head: Abigael Maingi", "abigael profile photo.jpeg", "Under the compassionate guidance of Abigael Maingi, the Counselling & Family Department provides confidential spiritual support, premarital and marriage mentorship, and emotional care for individuals and households. She is dedicated to fostering healing, restoring healthy relationships, and building strong, Christ-centered families."],
-      ["Worship & Music", "Services and creative ministry.", "Head: Joshua Ngau", "joshua ngao profile photo.jpeg", "Under the leadership of Joshua Ngau, the Worship & Music Department coordinates spirit-filled worship services, musical excellence, and creative expressions across ministry gatherings. He mentors vocalists, instrumentalists, and creative team members to cultivate an atmosphere of authentic praise, unity, and spiritual renewal."],
-      ["Youth & Children", "Next generation ministry.", "Head: Nancy Mutindi", "nancy profile photo.jpeg", "Under the leadership of Nancy Mutindi, the Youth & Children Department nurtures the next generation in faith, character, and purpose through engaging teaching, mentorship, and age-appropriate discipleship. She is passionate about guiding young people and children to grow in Christ and step confidently into their calling."],
-      ["Ushering & Hospitality", "Welcome and care at events.", "Head: Janet Ndinda", "janet profile photo.jpeg", "Under the warm and attentive leadership of Janet Ndinda, the Ushering & Hospitality Department ensures every guest, member, and visitor experiences genuine welcome, order, and care at ministry services and events. She coordinates hospitality teams to create a comforting, joyful, and well-organized environment where everyone feels at home."],
-      ["Finance & Administration", "Records, accountability and compliance.", "Head: Alfred Okumu", "alfred profile photo.jpeg", "Holding a CPA finalist and CFFE Module 2 qualification and bringing over 10 years of accounting experience at Simpetex Limited Company, Alfred Okumu leads the Finance & Administration Department with strong financial discipline and operational rigor. He oversees accurate record-keeping, accountability, and compliance so ministry resources are managed transparently and faithfully."],
-      ["Communication & Customer Care", "Member support, inquiries and clear communication.", "Head: Terry Wanza", "terry profile photo.jpeg", "Drawing on her extensive background in Safaricom customer care and her leadership experience as a Safaricom branch manager, Madam Terry brings high-level communication skills, service excellence, and operational order to the Communication & Customer Care Department. She oversees member inquiries, community responsiveness, and clear ministry communication so every person feels heard, valued, and supported."],
-      ["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpg", "Holding a degree in Information Technology alongside extensive experience serving Simpetex Company and Sonford Limited as both Chief Accountant and Auditor, Mr. Geoffrey Onditi brings strong technical and financial oversight to the Auditor General Department. He oversees internal audits, financial integrity, and governance standards to ensure transparency, accountability, and stewardship across the ministry."],
-      ["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Muli", "michael profile photo.jpeg", "Under the leadership of Michael Muli, the Events Organizer Department plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events with clarity and order. He oversees logistics, scheduling, and venue coordination so every gathering runs smoothly and creates a welcoming, impactful experience for attendees."],
-      ["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Holding a Diploma in Sales and Marketing and bringing valuable industry experience from working as a sales marketer with both Safaricom and KCB Bank, Ruth Mwende leads the Sales & Marketing Department with strong communication and outreach expertise. She drives ministry visibility, strategic partnerships, and community engagement so our programs, publications, and initiatives reach and impact more lives."],
-      ["Human Resource Department", "Talent management, staff welfare and organizational growth.", "Head: Tracy Meu", "tracy best profile.jpeg", "Holding a Diploma in Information Technology and bringing four years of dedicated experience serving in Human Resources at Jaymill Company, Tracy Meu leads the Human Resource Department with strong organizational, administrative, and people-management expertise. He oversees team recruitment, staff welfare, training coordination, and workplace harmony so every department operates smoothly and effectively to fulfill the ministry’s mission."],
-      ["Production Department", "Content creation, media production and resource preparation.", "Head: Madam Irene (Assisted by Ms. Faith)", "irene profile photo.jpeg", "Led by Madam Irene—who brings a background in the clothing business—and assisted by Ms. Faith, who also has experience in the clothing business, the Production Department oversees practical planning, resource preparation, and quality execution. Together they coordinate workflows and production details to support the ministry's media, outreach, and programs with consistency and excellence."],
-      ["Projects Manager", "Project planning, investment management and supervision.", "Head: Pamela Josphine", "pamela  josphine profile photo.jpeg", "Under the dedicated leadership of Pamela Josphine, the Projects Manager Department oversees the planning, execution, and monitoring of strategic ministry projects and sustainable investments. She manages investment initiatives, supervises resource allocation, and ensures long-term growth and accountability across all development ventures so the ministry’s mission expands with stability and lasting impact."]
+      ["Pastoral & Discipleship", "Teaching, prayer, mentorship and follow-up.", "Head: Bishop Stephen", "bishop steve.jpeg", "Bishop Stephen is the Founder of GRC Church and Director of GRC Theology School Dandora Campus, holding a degree in Theology Administration."],
+      ["Directoral", "Strategic vision, leadership and broadcasting.", "Head: Pastor Joshua Musyoka", "broadcasting kivoya ecclessiah podcast cover.jpg", "Under the visionary leadership of Pastor Joshua, the Directorial Department guides the overarching mission, strategic vision, and spiritual alignment of Ecclessiah Ministries International."],
+      ["Theology School", "Certificates, diplomas and degrees.", "Head: Prof. Bishop Mulwa (PhD)", "bishop mulwa profile photo.jpeg", "A distinguished professor holding a PhD in Theology and lecturing at GRC Theology Campus in Nairobi, Bishop Mulwa leads the Theology School."],
+      ["Girls’ Dignity Outreach", "Sanitary pads and care for girls.", "Head: Christine Rachael", "rachael office director.jpeg", "Restores confidence and keeps young girls in school by providing essential sanitary supplies, hygiene education, and holistic mentorship."],
+      ["Children’s Homes Support", "Support to 20+ homes in Nairobi.", "Head: Mr. Derrick Ngao (MC Stero)", "DERRICK NGAO MC STERO.jpg", "Leads hands-on outreach to over 20 children’s homes across Nairobi."],
+      ["Business Analyst & Enterprise Advisor", "Enterprise strategy, market analysis and livelihoods.", "Head: Daniel Kamau", "Daniel Kamau profile.jpeg", "Advises ministry leadership and management on enterprise strategy, market analysis, sustainable livelihoods, and operational growth."],
+      ["Financial Supervisor", "Stewardship, workshops, enterprise.", "Head: Madam Naomi Ng'ang'a", "", "Equips believers with biblical stewardship principles, practical financial workshops, and enterprise skills."],
+      ["Publications", "Books, study manuals and written resources.", "Head: Sera Vaati", "sara best profile photo.jpeg", "Oversees the writing, editing, design, and distribution of ministry books, study manuals, and discipleship resources."],
+      ["Media", "Podcasts, video production and social media.", "Head: Stacy Mukisa", "mukisa profile photo.jpeg", "Drives the ministry’s digital presence through video production, podcasts, live broadcasts, and social media outreach."],
+      ["Online Study & Technology", "Digital skills and remote work.", "Head: Morris Yulluh", "morris profile photo.jpeg", "Equips learners with in-demand digital skills, AI productivity tools, and legitimate remote work pathways."],
+      ["Counselling & Family", "Marriage, family and emotional care.", "Head: Abigael Maingi", "abigael profile photo.jpeg", "Provides confidential spiritual support, premarital and marriage mentorship, and emotional care."],
+      ["Worship & Music", "Services and creative ministry.", "Head: Joshua Ngau", "joshua ngao profile photo.jpeg", "Coordinates spirit-filled worship services, musical excellence, and creative expressions across ministry gatherings."],
+      ["Youth & Children", "Next generation ministry.", "Head: Nancy Mutindi", "nancy profile photo.jpeg", "Nurtures the next generation in faith, character, and purpose through engaging teaching and mentorship."],
+      ["Ushering & Hospitality", "Welcome and care at events.", "Head: Janet Ndinda", "janet profile photo.jpeg", "Ensures every guest, member, and visitor experiences genuine welcome, order, and care."],
+      ["Finance & Administration", "Records, accountability and compliance.", "Head: Alfred Okumu", "alfred profile photo.jpeg", "Oversees accurate record-keeping, accountability, and compliance."],
+      ["Communication & Customer Care", "Member support, inquiries and clear communication.", "Head: Terry Wanza", "terry profile photo.jpeg", "Oversees member inquiries, community responsiveness, and clear ministry communication."],
+      ["Auditor General", "Audits, financial integrity and governance.", "Head: Mr. Geoffrey Onditi", "geofrey profile photo.jpg", "Oversees internal audits, financial integrity, and governance standards."],
+      ["Events Organizer", "Planning, logistics and event coordination.", "Head: Michael Muli", "michael profile photo.jpeg", "Plans, coordinates, and executes conferences, outreach gatherings, workshops, and special ministry events."],
+      ["Sales & Marketing", "Outreach, partnerships and ministry promotion.", "Head: Ruth Mwende", "ruth profile photo.jpeg", "Drives ministry visibility, strategic partnerships, and community engagement."],
+      ["Human Resource Department", "Talent management, staff welfare and organizational growth.", "Head: Tracy Meu", "tracy best profile.jpeg", "Oversees team recruitment, staff welfare, training coordination, and workplace harmony."],
+      ["Production Department", "Content creation, media production and resource preparation.", "Head: Madam Irene (Assisted by Ms. Faith)", "irene profile photo.jpeg", "Oversees practical planning, resource preparation, and quality execution."],
+      ["Projects Manager", "Project planning, investment management and supervision.", "Head: Pamela Josphine", "pamela  josphine profile photo.jpeg", "Oversees the planning, execution, and monitoring of strategic ministry projects and sustainable investments."]
     ];
 
     function createCard(id, role, name, withBio, defaultPhoto, defaultBio) {
@@ -1002,42 +1059,64 @@
     }
 
     /* ========================
-       7. GIVING & GLOBAL CHECKOUT
+       7. GIVING & GLOBAL CHECKOUT (PAYSTACK + STRIPE + M-PESA + ALIGNED IMAGES)
        ======================== */
     var givingCardHTML =
       '<div class="emi-action-grid">' +
         '<div class="emi-action-card">' +
-          '<div><div class="role">Girl\'s Dignity &amp; Outreach</div><h3>Buy a Reusable Pad</h3><div class="emi-price">KES 500</div>' +
-          '<p style="color:var(--mu);font-size:0.9rem;">Pay via Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>), then join the WhatsApp group.</p></div>' +
-          '<button type="button" class="btn wa" style="width:100%;margin-top:0.8rem;" onclick="window.openSupportModal(\'pad\')">Buy Pad (KES 500) &amp; Join Group</button>' +
+          '<div>' +
+            '<img class="emi-action-img" src="Girls%E2%80%99%20Dignity%20Outreach%20Campaign.png" alt="Girls Dignity Reusable Sanitary Pads Campaign" loading="lazy">' +
+            '<div class="role">Girl\'s Dignity &amp; Outreach</div><h3>Buy a Reusable Pad</h3><div class="emi-price">KES 500</div>' +
+            '<p style="color:var(--mu);font-size:0.9rem;">Pay instantly in your preferred currency via Paystack/Apple Pay, Stripe, or Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>).</p>' +
+          '</div>' +
+          '<div>' +
+            '<a class="btn paystack" style="width:100%;margin-top:0.65rem;" href="' + CONFIG.paystackPadUrl + '" target="_blank" rel="noopener noreferrer">Pay KES 500 (Paystack / Apple Pay)</a>' +
+            '<a class="btn navy" style="width:100%;margin-top:0.4rem;" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a>' +
+            '<button type="button" class="btn wa" style="width:100%;margin-top:0.4rem;" onclick="window.openSupportModal(\'pad\')">M-Pesa Paybill &amp; Join Group</button>' +
+          '</div>' +
         '</div>' +
         '<div class="emi-action-card">' +
-          '<div><div class="role">Partners &amp; Sponsors</div><h3>Become a Partner</h3><div class="emi-price">KES 1,000</div>' +
-          '<p style="color:var(--mu);font-size:0.9rem;">Pay via Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>), then chat Founder Pastor Joshua.</p></div>' +
-          '<button type="button" class="btn navy" style="width:100%;margin-top:0.8rem;" onclick="window.openSupportModal(\'partner\')">Pay KES 1,000 &amp; Chat Founder</button>' +
+          '<div>' +
+            '<img class="emi-action-img" src="E.M.I%20Partners_%20Together%20for%20Impact.png" alt="E.M.I Partners Together for Impact" loading="lazy">' +
+            '<div class="role">Partners &amp; Sponsors</div><h3>Become a Partner</h3><div class="emi-price">KES 1,000</div>' +
+            '<p style="color:var(--mu);font-size:0.9rem;">Support ongoing ministry programs via Paystack/Apple Pay, Stripe, or Unaitas Paybill <strong>544600</strong> (Account <strong>965815</strong>).</p>' +
+          '</div>' +
+          '<div>' +
+            '<a class="btn paystack" style="width:100%;margin-top:0.65rem;" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Pay KES 1,000 (Paystack / Apple Pay)</a>' +
+            '<a class="btn navy" style="width:100%;margin-top:0.4rem;" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a>' +
+            '<button type="button" class="btn wa" style="width:100%;margin-top:0.4rem;" onclick="window.openSupportModal(\'partner\')">M-Pesa Paybill &amp; Chat Founder</button>' +
+          '</div>' +
         '</div>' +
         '<div class="emi-action-card">' +
-          '<div><div class="role">Feeding Programme</div><h3>Sponsor a Plate for an Orphan</h3><div class="emi-price">From KES 100</div>' +
-          '<select id="emi-meal-select" style="margin:0.4rem 0 0.6rem;">' +
-            '<option value="Breakfast (KES 100+)">Breakfast — From KES 100</option>' +
-            '<option value="Lunch (KES 100+)">Lunch — From KES 100</option>' +
-            '<option value="Supper (KES 100+)">Supper — From KES 100</option>' +
-            '<option value="Full Day - All 3 Meals (KES 300+)">Full Day (All 3 Meals) — From KES 300</option>' +
-          '</select>' +
-          '<p style="color:var(--mu);font-size:0.88rem;">Join the Feeding Programme WhatsApp group after paying.</p></div>' +
-          '<button type="button" class="btn wa" style="width:100%;margin-top:0.5rem;" onclick="window.openSupportModal(\'meal\')">Sponsor Plate &amp; Join Group</button>' +
+          '<div>' +
+            '<img class="emi-action-img" src="One%20Child%2C%20One%20Meal.png" alt="One Child One Meal Feeding Programme" loading="lazy">' +
+            '<div class="role">Feeding Programme</div><h3>Sponsor a Plate for an Orphan</h3><div class="emi-price">From KES 100</div>' +
+            '<select id="emi-meal-select" style="margin:0.4rem 0 0.6rem;">' +
+              '<option value="Breakfast (KES 100+)">Breakfast — From KES 100</option>' +
+              '<option value="Lunch (KES 100+)">Lunch — From KES 100</option>' +
+              '<option value="Supper (KES 100+)">Supper — From KES 100</option>' +
+              '<option value="Full Day - All 3 Meals (KES 300+)">Full Day (All 3 Meals) — From KES 300</option>' +
+            '</select>' +
+            '<p style="color:var(--mu);font-size:0.88rem;">Support 20+ children\'s homes in Nairobi via your preferred payment method.</p>' +
+          '</div>' +
+          '<div>' +
+            '<a class="btn paystack" style="width:100%;margin-top:0.45rem;" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Pay via Paystack / Apple Pay</a>' +
+            '<a class="btn navy" style="width:100%;margin-top:0.4rem;" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a>' +
+            '<button type="button" class="btn wa" style="width:100%;margin-top:0.4rem;" onclick="window.openSupportModal(\'meal\')">M-Pesa Paybill &amp; Join Group</button>' +
+          '</div>' +
         '</div>' +
       '</div>' +
       '<div class="giving-card">' +
         '<div>' +
           '<span class="giving-badge">Verified Official Ministry Accounts</span>' +
           '<h3 style="margin-top:0.25rem;font-size:1.3rem;">Official Giving &amp; Global Checkout</h3>' +
-          '<p style="color:var(--mu);margin-bottom:0.8rem;">Every contribution supports vulnerable schoolgirls, children’s homes, and Gospel outreach.</p>' +
+          '<p style="color:var(--mu);margin-bottom:0.8rem;">Every contribution supports vulnerable schoolgirls, children’s homes, and Gospel outreach worldwide.</p>' +
           '<div class="pay-row"><strong>Lipa Na Unaitas Paybill:</strong> 544600 &nbsp;|&nbsp; <strong>Account:</strong> 965815</div>' +
           '<div class="pay-row"><strong>M-Pesa Till Number:</strong> 3183707</div>' +
           '<div class="pay-row"><strong>M-Pesa / Sendwave / Remitly:</strong> +254 705 048 844</div>' +
           '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.65rem;">' +
-            '<a class="btn" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Card / Apple Pay (Paystack)</a>' +
+            '<a class="btn paystack" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Partners / Give (Paystack)</a>' +
+            '<a class="btn" href="' + CONFIG.paystackPadUrl + '" target="_blank" rel="noopener noreferrer">Sanitary Pads KES 500 (Paystack)</a>' +
             '<a class="btn navy" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a>' +
             '<a class="btn wa" href="' + buildWhatsAppUrl("Hello EMI, I would like to confirm my ministry support or sanitary pad donation.") + '" target="_blank" rel="noopener noreferrer">Confirm on WhatsApp</a>' +
           '</div>' +
@@ -1049,14 +1128,14 @@
     document.getElementById("girls-giving-slot").innerHTML = givingCardHTML;
 
     /* ========================
-       8. VIDEOS (WITH LOCAL UPLOAD & EDITABLE TITLES/DESCRIPTIONS)
+       8. VIDEOS
        ======================== */
     var VIDEO_SLOTS = [
       {
         id: "vid1",
         defaultSrc: "Rachael%20Demostrating%20how%20to%20use%20sanitary%20pad.mp4",
         defaultTitle: "Christine Rachael: Reusable Sanitary Pads Demo — Mtwapa Secondary School (Mombasa)",
-        defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County, explaining why the sewn-in liner prevents leaks and shifting, makes washing and changing at school easier, and avoids plastic sweating or chafing."
+        defaultDesc: "Christine Rachael demonstrates reusable sanitary pads with students at Mtwapa Secondary School in Mombasa County."
       },
       { id: "vid2", defaultSrc: "", defaultTitle: "Ministry Outreach & Teaching Video 2", defaultDesc: "Upload a video from your device and add a custom title and description." },
       { id: "vid3", defaultSrc: "", defaultTitle: "Ministry Outreach & Teaching Video 3", defaultDesc: "Upload a video from your device and add a custom title and description." },
@@ -1121,39 +1200,19 @@
     }).join("");
 
     /* ========================
-       10. SUPABASE CLOUD + COMMUNITY SUITE + AI BOT
+       10. COMMUNITY SUITE + AI BOT
        ======================== */
-    var cloud = {
-      enabled: function () { return Boolean(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey); },
-      headers: function () { return { apikey: CONFIG.supabaseAnonKey, Authorization: "Bearer " + CONFIG.supabaseAnonKey, "Content-Type": "application/json" }; },
-      getReviews: async function () {
-        if (!cloud.enabled()) return null;
-        var r = await fetch(CONFIG.supabaseUrl + "/rest/v1/reviews?approved=eq.true&order=created_at.desc", { headers: cloud.headers() });
-        return r.ok ? r.json() : null;
-      },
-      addReview: async function (row) {
-        if (!cloud.enabled()) return false;
-        var r = await fetch(CONFIG.supabaseUrl + "/rest/v1/reviews", { method: "POST", headers: cloud.headers(), body: JSON.stringify(row) });
-        return r.ok;
-      },
-      addMember: async function (row) {
-        if (!cloud.enabled()) return false;
-        var r = await fetch(CONFIG.supabaseUrl + "/rest/v1/members", { method: "POST", headers: cloud.headers(), body: JSON.stringify(row) });
-        return r.ok;
-      }
-    };
-
     var DEFAULT_PUBLISHED_REVIEWS = [
       { id: "rev_seed_1", author: "Grace Wanjiku", rating: 5, comment: "The teachings and outreach work in children's homes and girls' dignity have genuinely encouraged our family.", date: "Dec 2026" },
       { id: "rev_seed_2", author: "David Mutua", rating: 5, comment: "Clear biblical guidance paired with practical support on financial stewardship and community care.", date: "Dec 2026" }
     ];
 
     var BOT_KNOWLEDGE = [
-      { keywords: ["partner", "partnership", "1000", "kes 1000", "ksh 1000", "become a partner"], answer: "To become a Partner with Ecclessiah Ministries International:\n• Contribution: KES 1,000\n• Lipa Na Unaitas Paybill: 544600 | Account: 965815\n• Alternative Till: 3183707 | M-Pesa / Sendwave / Remitly: +254 705 048 844\nAfter paying, chat Founder Pastor Joshua (+254 705 048 844) on WhatsApp to join the Partners & Sponsors group." },
-      { keywords: ["sewing", "machine", "45000", "35000", "25000", "15000", "project"], answer: "Sewing Machine Project (under Projects):\n• VEVOR Industrial Electric: KSh 45,000\n• Singer M1605 Electric: KSh 35,000\n• Singer Traditional Treadle: KSh 25,000\n• Merritt Manual Treadle: KSh 15,000\nPay via Unaitas Paybill 544600, Account 965815, and confirm on WhatsApp (+254 705 048 844)." },
-      { keywords: ["paybill", "mpesa", "m-pesa", "till", "give", "donate", "sendwave", "remitly"], answer: "Official Giving Details:\n• Lipa Na Unaitas Paybill: 544600 | Account: 965815\n• M-Pesa Till Number: 3183707\n• M-Pesa / Sendwave / Remitly: +254 705 048 844" },
-      { keywords: ["girls", "dignity", "pad", "500", "muhaka", "galu", "kwale", "mtwapa"], answer: "Girls' Dignity & Outreach Initiative:\n• Buy a reusable pad for KES 500 via Paybill 544600 (Account 965815).\n• Began in 2008 under Christine Rachael; reached 17 schools in Kwale County and relocated to Nairobi in Dec 2025." },
-      { keywords: ["children", "homes", "feeding", "plate", "100"], answer: "Children's Homes & Feeding Programme:\n• Supports 20+ homes in Nairobi.\n• Sponsor a plate from KES 100 via Paybill 544600 (Account 965815) and join the Feeding Programme WhatsApp group." }
+      { keywords: ["partner", "partnership", "1000", "kes 1000", "ksh 1000", "become a partner"], answer: "To become a Partner with Ecclessiah Ministries International:\n• Pay online via Paystack: " + CONFIG.paystackUrl + "\n• Or Lipa Na Unaitas Paybill: 544600 | Account: 965815\nAfter paying, chat Founder Pastor Joshua (+254 705 048 844) on WhatsApp." },
+      { keywords: ["sewing", "machine", "45000", "35000", "25000", "15000", "project"], answer: "Sewing Machine Project (under Projects):\n• VEVOR Industrial Electric: KSh 45,000\n• Singer M1605 Electric: KSh 35,000\n• Singer Traditional Treadle: KSh 25,000\n• Merritt Manual Treadle: KSh 15,000\nPay via Paystack or Unaitas Paybill 544600, Account 965815." },
+      { keywords: ["paybill", "mpesa", "m-pesa", "till", "give", "donate", "sendwave", "remitly", "paystack", "stripe"], answer: "Official Giving Details:\n• Paystack Partners: " + CONFIG.paystackUrl + "\n• Paystack Sanitary Pads (KES 500): " + CONFIG.paystackPadUrl + "\n• Unaitas Paybill: 544600 | Account: 965815\n• M-Pesa Till Number: 3183707\n• M-Pesa / Sendwave / Remitly: +254 705 048 844" },
+      { keywords: ["girls", "dignity", "pad", "500", "muhaka", "galu", "kwale", "mtwapa"], answer: "Girls' Dignity & Outreach Initiative:\n• Buy a reusable pad for KES 500 via Paystack: " + CONFIG.paystackPadUrl + "\n• Or Paybill 544600 (Account 965815)." },
+      { keywords: ["children", "homes", "feeding", "plate", "100"], answer: "Children's Homes & Feeding Programme:\n• Supports 20+ homes in Nairobi.\n• Sponsor a plate from KES 100 via Paybill 544600 (Account 965815) or Paystack." }
     ];
 
     var NEGATIVE_WORDS = ["bad", "poor", "terrible", "awful", "worst", "horrible", "scam", "fake", "fraud", "disappointed", "angry", "waste", "useless", "complaint", "unhappy", "lied", "stolen"];
@@ -1184,23 +1243,11 @@
       return lines.join("\n");
     }
 
-    async function getGeminiBotReply(questionText, messages) {
-      if (!CONFIG.geminiApiKey) return getLocalBotReply(questionText);
-      var contents = messages.slice(-6).map(function (m) { return { role: m.sender === "user" ? "user" : "model", parts: [{ text: String(m.text || "") }] }; });
-      contents.push({ role: "user", parts: [{ text: questionText }] });
-      var endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(CONFIG.geminiModel) + ":generateContent?key=" + encodeURIComponent(CONFIG.geminiApiKey);
-      var res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: contents }) });
-      if (!res.ok) throw new Error("Gemini API error");
-      var data = await res.json();
-      var txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-      return txt ? { text: txt } : getLocalBotReply(questionText);
-    }
-
     var currentMember = loadJson(STORAGE_KEYS.member, null);
     var publishedReviews = loadJson(STORAGE_KEYS.publishedReviews, null) || DEFAULT_PUBLISHED_REVIEWS.slice();
     var pendingReviews = loadJson(STORAGE_KEYS.pendingReviews, []);
     var chatMessages = loadJson(STORAGE_KEYS.chatHistory, null) || [
-      { sender: "bot", text: "Welcome to Ecclessiah Ministries International! Ask about our KES 1,000 partnership, KES 500 Girls' Dignity pads, KES 100+ feeding programme, Sewing Machine Project (15k–45k), or Paybill 544600 (Account 965815)." }
+      { sender: "bot", text: "Welcome to Ecclessiah Ministries International! Ask about our KES 1,000 partnership, KES 500 Girls' Dignity pads (Paystack), KES 100+ feeding programme, Sewing Machine Project (15k–45k), or Paybill 544600 (Account 965815)." }
     ];
 
     document.getElementById("emi-interactive-suite").innerHTML =
@@ -1216,6 +1263,10 @@
           '</section>' +
           '<section class="emi-box"><h3>Become a Partner — KES 1,000</h3>' +
             '<div class="emi-pay-highlight"><div><strong>Paybill:</strong> 544600 | <strong>Account:</strong> 965815</div><div><strong>Till:</strong> 3183707 | <strong>Sendwave/Remitly:</strong> +254 705 048 844</div></div>' +
+            '<div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">' +
+              '<a class="btn paystack" style="flex:1;" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Pay via Paystack / Apple Pay</a>' +
+              '<a class="btn navy" style="flex:1;" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a>' +
+            '</div>' +
             '<div class="emi-field"><label>Transaction Reference (Optional)</label><input id="emi-p-ref" placeholder="M-Pesa / Sendwave code"></div>' +
             '<button type="button" class="emi-btn wa" id="emi-partner-wa-btn">Confirm KES 1,000 Partnership on WhatsApp</button>' +
           '</section>' +
@@ -1253,23 +1304,23 @@
       }
     }
 
-    document.getElementById("emi-signin-form").onsubmit = async function (e) {
+    document.getElementById("emi-signin-form").onsubmit = function (e) {
       e.preventDefault();
-      var nameVal = cleanText(document.getElementById("emi-m-name").value);
-      var contactVal = cleanText(document.getElementById("emi-m-contact").value);
-      var roleVal = document.getElementById("emi-m-role").value;
-      currentMember = { name: nameVal, contact: contactVal, role: roleVal };
+      currentMember = {
+        name: cleanText(document.getElementById("emi-m-name").value),
+        contact: cleanText(document.getElementById("emi-m-contact").value),
+        role: document.getElementById("emi-m-role").value
+      };
       saveJson(STORAGE_KEYS.member, currentMember);
-      var saved = await cloud.addMember({ full_name: nameVal, contact: contactVal, membership_type: roleVal });
       var cs = document.getElementById("emi-m-cloud-status");
       cs.style.display = "block";
-      cs.textContent = saved ? "Registered and synced to Supabase cloud!" : "Saved locally in this browser.";
+      cs.textContent = "Saved locally in this browser.";
       renderMemberState();
     };
 
     document.getElementById("emi-partner-wa-btn").onclick = function () {
       var ref = cleanText(document.getElementById("emi-p-ref").value);
-      window.open(buildWhatsAppUrl("Hello Ecclessiah Ministries International, I would like to confirm a KES 1,000 partnership contribution. Paybill: 544600 | Account: 965815" + (ref ? " | Ref: " + ref : "")), "_blank", "noopener,noreferrer");
+      window.open(buildWhatsAppUrl("Hello Ecclessiah Ministries International, I would like to confirm a KES 1,000 partnership contribution." + (ref ? " | Ref: " + ref : "")), "_blank", "noopener,noreferrer");
     };
 
     function renderReviews() {
@@ -1281,18 +1332,14 @@
         : '<div class="emi-status">No reviews awaiting verification.</div>';
     }
 
-    cloud.getReviews().then(function (rows) { if (rows && rows.length) { publishedReviews = rows; renderReviews(); } });
-
-    document.getElementById("emi-review-form").onsubmit = async function (e) {
+    document.getElementById("emi-review-form").onsubmit = function (e) {
       e.preventDefault();
       var entry = {
         author: cleanText(document.getElementById("emi-r-name").value),
         rating: parseInt(document.getElementById("emi-r-rating").value, 10) || 5,
         comment: cleanText(document.getElementById("emi-r-comment").value)
       };
-      var positive = isPositiveReview(entry.rating, entry.comment);
-      await cloud.addReview({ author: entry.author, rating: entry.rating, comment: entry.comment, approved: positive });
-      if (positive) {
+      if (isPositiveReview(entry.rating, entry.comment)) {
         publishedReviews.unshift(entry);
         saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
         document.getElementById("emi-review-feedback").innerHTML = '<div class="emi-status">Thank you! Your positive review has been published.</div>';
@@ -1313,24 +1360,16 @@
       el.scrollTop = el.scrollHeight;
     }
 
-    document.getElementById("emi-chat-form").onsubmit = async function (e) {
+    document.getElementById("emi-chat-form").onsubmit = function (e) {
       e.preventDefault();
       var inp = document.getElementById("emi-chat-input");
       var q = cleanText(inp.value);
       if (!q) return;
       chatMessages.push({ sender: "user", text: q });
-      var idx = chatMessages.push({ sender: "bot", text: "Thinking..." }) - 1;
+      chatMessages.push({ sender: "bot", text: getLocalBotReply(q).text });
       saveJson(STORAGE_KEYS.chatHistory, chatMessages);
       renderChat();
       inp.value = "";
-      try {
-        var reply = await getGeminiBotReply(q, chatMessages);
-        chatMessages[idx] = { sender: "bot", text: reply.text };
-      } catch (err) {
-        chatMessages[idx] = { sender: "bot", text: getLocalBotReply(q).text };
-      }
-      saveJson(STORAGE_KEYS.chatHistory, chatMessages);
-      renderChat();
     };
 
     document.getElementById("emi-forward-now-btn").onclick = function () {
