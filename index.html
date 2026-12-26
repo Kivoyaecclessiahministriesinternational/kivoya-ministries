@@ -295,634 +295,15 @@
     .emi-status { margin-top: 0.7rem; padding: 0.68rem 0.9rem; border-radius: 8px; font-size: 0.92rem; background: var(--bg-alt); color: var(--tx); }
     .emi-member-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.9rem 1.1rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--bd); margin-bottom: 0.9rem; }
     .emi-pay-highlight { background: var(--bg-alt); border: 1.5px solid var(--ac2); border-radius: 12px; padding: 1rem 1.1rem; margin: 0.8rem 0; }
-    .emi-reviews-list { display: grid; gap: 0.9rem; margin-top: 1.05rem; }
+    .emi-rating-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; padding: 0.95rem 1.1rem; border-radius: 12px; background: var(--bg-alt); border: 1px solid var(--bd); margin: 0.8rem 0 1rem; }
+    .emi-rating-score { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; font-weight: 800; color: var(--ac2); line-height: 1; }
+    .emi-filter-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-bottom: 0.85rem; }
+    .emi-filter-chip { background: var(--bg-alt); color: var(--tx); border: 1px solid var(--bd); border-radius: 999px; padding: 0.34rem 0.78rem; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .emi-filter-chip.active { background: var(--ac); color: var(--ac-tx); border-color: var(--ac); }
+    .emi-reviews-list { display: grid; gap: 0.9rem; margin-top: 0.7rem; }
     .emi-review-card { padding: 1rem 1.1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--bd); }
     .emi-review-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
-    .emi-stars { color: #d49b27; font-weight: 800; letter-spacing: 0.05em; }
-    .emi-chat-log { height: 300px; overflow-y: auto; padding: 0.95rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--bd); display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 0.8rem; }
-    .emi-msg { max-width: 86%; padding: 0.72rem 0.95rem; border-radius: 12px; font-size: 0.96rem; line-height: 1.55; }
-    .emi-msg.user { align-self: flex-end; background: var(--ac); color: var(--ac-tx); }
-    .emi-msg.bot { align-self: flex-start; background: var(--bg-alt); color: var(--tx); border: 1px solid var(--bd); }
-    .emi-chat-row { display: flex; gap: 0.55rem; flex-wrap: wrap; max-width: none; padding: 0; background: transparent; border: 0; box-shadow: none; }
-    .emi-chat-row input { flex: 1 1 250px; width: auto; }
-
-    .wa-directory { background: #0d2149; border: 1.5px solid var(--ac2); border-radius: 18px; padding: 1.65rem; margin: 0 auto 1.85rem; max-width: 1180px; text-align: left; }
-    .wa-dir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.95rem; }
-    .wa-dir-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 155, 39, 0.4); border-radius: 12px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; }
-    .wa-dir-card strong { color: #ffffff; font-size: 1rem; }
-    .wa-dir-card span { color: #cbd5e1; font-size: 0.86rem; line-height: 1.45; }
-    .wa-dir-card a { margin: 0; background: #15803d; color: #ffffff; padding: 0.58rem 0.85rem; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.88rem; }
-    .wa-dir-card a.fb { background: #1d4ed8; }
-
-    footer { border-top: 2px solid var(--ac2); background: #07132c; color: #cbd5e1; padding: 3rem 1.35rem; text-align: center; font-size: 0.96rem; position: relative; z-index: 1; }
-    footer img { height: 78px; width: auto; border-radius: 10px; margin-bottom: 0.8rem; border: 1.5px solid var(--ac2); }
-    footer a { color: #ffd97d; margin: 0 0.65rem; font-weight: 600; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
-</head>
-<body>
-
-  <div class="top-ribbon">
-    “I have come that they may have life, and have it to the full.” — John 10:10 &nbsp;·&nbsp; Nairobi, Kenya
-  </div>
-
-  <header>
-    <div class="bar">
-      <a class="logo" href="#home">
-        <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Logo">
-        <span>ECCLESSIAH MINISTRIES<small>INTERNATIONAL · JOHN 10:10</small></span>
-      </a>
-      <nav id="nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#departments">Departments</a>
-        <a href="#girls">Girls’ Dignity</a>
-        <a href="#homes">Children’s Homes</a>
-        <a href="#projects">🧵 Projects</a>
-        <a href="#partners">Partners &amp; Subscriptions</a>
-        <a href="#videos">Videos</a>
-        <a href="#books">Books</a>
-        <a href="#learn">School &amp; Learning</a>
-        <a href="#give">Give</a>
-        <a href="#contact">Contact</a>
-        <a href="#partners" class="subscribe-nav-btn">★ SUBSCRIBE</a>
-        <div id="google_translate_element" title="Translate entire website into English, Swahili, French, Spanish, or Arabic"></div>
-        <button type="button" class="theme-btn" id="themeToggle" title="Switch Light/Dark Theme">◐ Theme</button>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- HOME VIEW -->
-    <section class="view" id="v-home">
-      <div class="brand-spotlight">
-        <div class="welcome-tag">Welcome to the Official Portal</div>
-        <img src="Ecclessiah Ministries International Logo.png" alt="Ecclessiah Ministries International Official Crest">
-        <p><strong>Ecclessiah Ministries International</strong> — Transforming Lives for God’s Kingdom (John 10:10)</p>
-      </div>
-
-      <div class="hero">
-        <div class="hero-badge">Faith · Stewardship · Community Impact</div>
-        <h1>A platform for spiritual, social and financial growth and support</h1>
-        <p>Transforming lives spiritually, financially and socially through the Word of God, and restoring dignity in communities across Nairobi and beyond.</p>
-        <a class="btn" href="#partners">★ Subscribe / Partners (3 Plans)</a>
-        <a class="btn paystack" href="https://paystack.shop/pay/pfzkiyd4uh" target="_blank" rel="noopener noreferrer">Buy a Pad (KES 500 · Paystack)</a>
-        <a class="btn o" href="#projects">🧵 Sewing Machine Project</a>
-        <a class="btn o" href="#about">Who we are</a>
-      </div>
-
-      <div class="emi-pdf-card">
-        <div>
-          <div class="role">Free Ministry Publications (PDF)</div>
-          <h3 style="margin:0.15rem 0;">Our Story, Profile &amp; Photo Catalogue</h3>
-          <p style="margin:0;color:var(--mu);font-size:0.95rem;">Read online in a new tab without leaving this page, or download your free copy.</p>
-        </div>
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-          <a class="btn navy" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" target="_blank" rel="noopener noreferrer">📖 Read Story PDF</a>
-          <a class="btn" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" download>⬇ Download Story</a>
-          <a class="btn o" style="color:var(--ac);" href="Photo_Catalogue.pdf" target="_blank" rel="noopener noreferrer">🖼 Read Photo Catalogue</a>
-          <a class="btn o" style="color:var(--ac);" href="Photo_Catalogue.pdf" download>⬇ Download Catalogue</a>
-        </div>
-      </div>
-
-      <section class="card" style="margin-bottom:1.65rem;">
-        <div class="role">Interactive Impact Calculator</div>
-        <h3>See What Your Gift Unlocks Worldwide</h3>
-        <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;margin:0.65rem 0;">
-          <select id="emi-currency" style="max-width:180px;">
-            <option value="KES">KES (KSh)</option>
-            <option value="USD">USD ($)</option>
-            <option value="GBP">GBP (£)</option>
-            <option value="EUR">EUR (€)</option>
-          </select>
-          <strong id="emi-amount-display" style="font-size:1.5rem;color:var(--ac2);">KES 1,000</strong>
-        </div>
-        <input id="emi-amount-range" type="range" min="100" max="45000" step="100" value="1000">
-        <p id="emi-impact-summary" style="font-weight:600;"></p>
-        <small style="color:var(--mu);">Workshop Goal: VEVOR Industrial Electric Sewing Machine (KES 45,000)</small>
-        <div style="height:13px;background:var(--bg-alt);border-radius:999px;overflow:hidden;border:1px solid var(--bd);margin-top:0.4rem;">
-          <div id="emi-machine-bar" style="height:100%;width:2%;background:var(--emerald);transition:width 0.25s ease;"></div>
-        </div>
-      </section>
-
-      <div class="grid">
-        <div class="card"><div class="stat">20+</div><h3>Children’s homes</h3><p>Supported across Nairobi with food, clothing and mentorship. <a href="#homes">See the work →</a></p></div>
-        <div class="card"><div class="stat">♥</div><h3>Girls’ Dignity Initiative</h3><p>Sanitary pads and care essentials for girls in slums and street communities. <a href="#girls">Learn more →</a></p></div>
-        <div class="card"><div class="stat">🧵</div><h3>Sewing Machine Project</h3><p>Equip our workshop (15,000–45,000 KSh) to produce reusable pads. <a href="#projects">Support →</a></p></div>
-        <div class="card"><div class="stat">22</div><h3>Active Departments</h3><p>Worship, discipleship, outreach, education, media and governance. <a href="#departments">Explore →</a></p></div>
-      </div>
-
-      <h2>What we do — Our Five Pillars</h2>
-      <div class="grid">
-        <div class="card"><div class="role">Pillar 01</div><h3>Christian Spiritual Development</h3><p>Sound biblical teaching, prayer, theology training and discipleship.</p></div>
-        <div class="card"><div class="role">Pillar 02</div><h3>Education &amp; Youth Empowerment</h3><p>Equipping the next generation with theological, digital and leadership skills.</p></div>
-        <div class="card"><div class="role">Pillar 03</div><h3>Girls’ Dignity &amp; Outreach</h3><p>Protecting dignity and keeping vulnerable girls in school with hygiene care.</p></div>
-        <div class="card"><div class="role">Pillar 04</div><h3>Humanitarian &amp; Community Support</h3><p>Practical relief, food, clothing and mentorship across 20+ children’s homes.</p></div>
-        <div class="card"><div class="role">Pillar 05</div><h3>Financial &amp; Family Balance</h3><p>Biblical stewardship workshops and Christ-centred guidance for marriages and families.</p></div>
-      </div>
-    </section>
-
-    <!-- ABOUT VIEW -->
-    <section class="view" id="v-about">
-      <h2>About us</h2>
-      <p>Ecclessiah Ministries International exists to bridge timeless biblical truth with practical life transformation. We minister to the whole person: spirit, mind and livelihood, reaching families and communities.</p>
-      <div class="grid">
-        <div class="card"><div class="role">Direction</div><h3>Our Vision</h3><p>Transforming lives spiritually, financially and socially through the Word of God, raising empowered believers and restoring dignity in communities.</p></div>
-        <div class="card"><div class="role">Purpose</div><h3>Our Mission</h3><p>To equip individuals and families with biblical truth, practical financial and relationship wisdom, transformative publications, and compassionate outreach.</p></div>
-        <div class="card"><div class="role">Foundation</div><h3>Our Values</h3><p>Faith, integrity, compassion, stewardship, and excellence in every service and outreach.</p></div>
-      </div>
-
-      <div class="emi-pdf-card">
-        <div>
-          <div class="role">Official Ministry Profile (Free PDF)</div>
-          <h3 style="margin:0.15rem 0;">Ecclessiah Ministries — Our Story &amp; Profile</h3>
-          <p style="margin:0;color:var(--mu);font-size:0.95rem;">Opens in a new browser tab so this main website stays open.</p>
-        </div>
-        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
-          <a class="btn navy" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" target="_blank" rel="noopener noreferrer">📖 Read Online (New Tab)</a>
-          <a class="btn" href="Ecclessiah_Ministries_Our_Story_and_Profile%20final%20copy.pdf" download>⬇ Download Free PDF</a>
-        </div>
-      </div>
-
-      <h2>Founder’s Message</h2>
-      <div class="card">
-        <p>Pastor Joshua M. Kivoya is a Kenyan minister, author and entrepreneur based in Nairobi, and the founder of the ministry. His work centres on raising purpose-driven people who grow spiritually, financially and relationally. <a href="#leadership">Meet the leadership team →</a></p>
-      </div>
-    </section>
-
-    <!-- LEADERSHIP VIEW -->
-    <section class="view" id="v-leadership">
-      <h2>Leadership &amp; Management</h2>
-      <p>Click a photo box to update a portrait, or click any bio text to edit it locally in your browser.</p>
-      <div class="tier">Founder &amp; Pioneer</div><div class="grid" id="g-top"></div>
-      <div class="tier">Administration</div><div class="grid" id="g-admin"></div>
-      <div class="tier">Management</div><div class="grid" id="g-mgmt"></div>
-      <div class="tier">Executive Committee</div><div class="grid" id="g-com"></div>
-      <div class="note">Tip: All leadership profiles and duties are pre-loaded above. You can click any bio directly to customize notes on this device.</div>
-    </section>
-
-    <!-- DEPARTMENTS VIEW -->
-    <section class="view" id="v-departments">
-      <h2>Ministry Departments (22)</h2>
-      <p>Structured ministry units driving spiritual growth, outreach, education, governance, and community empowerment.</p>
-      <div class="grid" id="g-dep"></div>
-    </section>
-
-    <!-- GIRLS DIGNITY VIEW -->
-    <section class="view" id="v-girls">
-      <div class="hero">
-        <div class="hero-badge">Keeping Girls in School</div>
-        <h1>Girls’ Dignity &amp; Outreach Initiative</h1>
-        <p>No girl should miss school, lose confidence, or face hardship simply because of her period.</p>
-        <a class="btn paystack" href="https://paystack.shop/pay/pfzkiyd4uh" target="_blank" rel="noopener noreferrer">Buy a Pad — KES 500 (Paystack / Apple Pay)</a>
-        <a class="btn" href="#partners">★ Partner Subscriptions</a>
-        <a class="btn o" href="#projects">🧵 Support a Sewing Machine</a>
-      </div>
-
-      <p>We reach vulnerable girls in underserved slums and street communities with sanitary pads, reusable hygiene kits, and compassionate encouragement. Our goal is to protect their dignity, keep them in school, and remind them they are seen, valued and supported.</p>
-
-      <div class="grid">
-        <div class="card"><div class="role">01 · Relief</div><h3>Distribution</h3><p>Disposable and reusable sanitary pad packs delivered directly in communities and schools.</p></div>
-        <div class="card"><div class="role">02 · Education</div><h3>Mentorship</h3><p>Interactive girls’ sessions on menstrual hygiene, self-worth, health and purpose.</p></div>
-        <div class="card"><div class="role">03 · Collaboration</div><h3>Partnerships</h3><p>Working hand-in-hand with schools, children’s homes, businesses and churches.</p></div>
-      </div>
-
-      <section class="card" style="margin:1.65rem 0;">
-        <div class="role">Interactive Field Map</div>
-        <h3>Outreach Sites (Kwale, Mombasa &amp; Nairobi)</h3>
-        <div id="emi-outreach-map" style="height:380px;border-radius:12px;border:1px solid var(--bd);margin-top:0.65rem;"></div>
-      </section>
-
-      <h2>History of Girls’ Dignity &amp; Outreach Initiative</h2>
-      <p>From a 2008 vision in Kwale County to a transformative Nairobi-based ministry under <strong>Ecclessiah Ministries International</strong>.</p>
-      <div class="emi-timeline" id="emi-girls-history-timeline"></div>
-
-      <h2>Sanitary Pad Outreach Moments &amp; Schools</h2>
-      <div class="grid" id="emi-outreach-moments-grid"></div>
-
-      <div id="girls-giving-slot"></div>
-    </section>
-
-    <!-- CHILDRENS HOMES VIEW -->
-    <section class="view" id="v-homes">
-      <h2>Children’s Homes Support (20+ Homes)</h2>
-      <p>The ministry supports over 20 children’s homes within Nairobi through food supplies, school requirements, hygiene essentials, mentorship and prayer.</p>
-      <div class="grid">
-        <div class="card"><div class="role">Daily Care</div><h3>Essentials</h3><p>Nutritious food baskets, clothing, bedding and personal hygiene supplies.</p></div>
-        <div class="card"><div class="role">Future Readiness</div><h3>Education</h3><p>School stationery, uniforms, revision materials and youth mentorship.</p></div>
-        <div class="card"><div class="role">Holistic Support</div><h3>Care &amp; Prayer</h3><p>Regular fellowship visits, emotional counselling and spiritual nourishment.</p></div>
-      </div>
-      <h2>Upload Additional Outreach Photos</h2>
-      <p style="color:var(--mu);">Click any slot below to add new children’s home visit photos (saved locally in this browser).</p>
-      <div class="grid" id="g-gal"></div>
-      <p style="margin-top:1.35rem;"><a class="btn" href="#give">Sponsor a Plate (From KES 100)</a></p>
-    </section>
-
-    <!-- PROJECTS VIEW -->
-    <section class="view" id="v-projects">
-      <h2>🧵 Projects — Buy a Sewing Machine for E.M.I.</h2>
-      <p>Help us equip our reusable sanitary pad production workshop so we can train more girls and supply vulnerable schoolgirls with dignity. Click any machine below to support via Paystack, Stripe, or Unaitas Paybill.</p>
-      <div class="grid" id="emi-machine-grid"></div>
-    </section>
-
-    <!-- COMBINED PARTNERS & SUBSCRIPTIONS VIEW (3 SUBSCRIPTION PLANS) -->
-    <section class="view" id="v-partners">
-      <h2>Partners &amp; Monthly Subscriptions (3 Plans)</h2>
-      <p>Partner with Ecclessiah Ministries International every month through one of our 3 official subscription plans to sustain Orphans &amp; Vulnerable Children, Girls’ Dignity &amp; Education, Youth Empowerment, Gospel Outreach, Counselling &amp; Guidance, and Community Development.</p>
-      <div id="partners-page-slot"></div>
-    </section>
-
-    <!-- VIDEOS VIEW -->
-    <section class="view" id="v-videos">
-      <h2>Ministry &amp; Outreach Videos</h2>
-      <p>Watch our field outreach demonstrations or upload additional ministry videos directly from your device.</p>
-      <div class="grid" id="g-videos"></div>
-    </section>
-
-    <!-- BOOKS VIEW -->
-    <section class="view" id="v-books">
-      <h2>Books &amp; Publications</h2>
-      <p>Transformative books, devotionals and practical guides by Pastor Joshua M. Kivoya on faith, wealth creation, online funding, investing and natural health.</p>
-      <div class="grid">
-        <div class="card"><div class="role">Wealth &amp; Stewardship</div><h3>Digital Wealth Blueprint</h3><p>A practical starter guide to building legitimate digital income streams and publishing on Amazon.</p></div>
-        <div class="card"><div class="role">Grants &amp; Capital</div><h3>Online Funding Platforms</h3><p>10 proven places to find grants, crowdfunding, donations, investors and financial support.</p></div>
-        <div class="card"><div class="role">Financial Wisdom</div><h3>From Poverty to Prosperity &amp; Investing</h3><p>Simple, applicable biblical and practical strategies to create and grow wealth from zero finance.</p></div>
-        <div class="card"><div class="role">Holistic Wellness</div><h3>Mystery of Vegetables</h3><p>Be Your Own Doctor — natural herbs, fruits and vegetables for healthy living.</p></div>
-      </div>
-      <div style="margin-top:1.55rem;">
-        <a class="btn" href="https://www.amazon.com/stores/author/B0GSVDBBBX/allbooks" target="_blank" rel="noopener noreferrer">View All Books on Amazon</a>
-        <a class="btn o" style="color:var(--ac)" href="https://mcjackmaster.com" target="_blank" rel="noopener noreferrer">Visit mcjackmaster.com</a>
-      </div>
-    </section>
-
-    <!-- SCHOOL & LEARNING VIEW -->
-    <section class="view" id="v-learn">
-      <h2>Theology School &amp; Digital Learning</h2>
-      <div class="grid">
-        <div class="card"><div class="role">Biblical Scholarship</div><h3>Theology School</h3><p>Structured theological studies offering Certificates, Diplomas, Degrees, Master’s and PhD pathways.</p></div>
-        <div class="card"><div class="role">21st-Century Skills</div><h3>Online Study &amp; Technology</h3><p>Practical training in digital skills, AI productivity tools, free learning platforms and remote work.</p></div>
-        <div class="card"><div class="role">Family &amp; Wellbeing</div><h3>Counselling &amp; Mentorship</h3><p>Faith-grounded guidance for personal growth, marriage, and emotional wellbeing.</p></div>
-      </div>
-      <p style="margin-top:1.35rem;"><a class="btn" href="#contact">Enquire to Enrol</a></p>
-    </section>
-
-    <!-- GIVE VIEW -->
-    <section class="view" id="v-give">
-      <h2>Support the Ministry, Subscriptions &amp; Join Our Communities</h2>
-      <p>Your generosity helps us share the Gospel, supply sanitary pads to schoolgirls, support 20+ children’s homes and produce free teaching resources. Choose a monthly partnership subscription below or give once via Paystack, Apple Pay, Stripe, M-Pesa, Sendwave, or Remitly.</p>
-      <div id="main-giving-slot"></div>
-    </section>
-
-    <!-- CONTACT VIEW -->
-    <section class="view" id="v-contact">
-      <h2>Contact Us</h2>
-      <p>Prayer requests, partnership, outreach support or school enrolment — send us a direct message via WhatsApp.</p>
-      <form id="cf">
-        <input id="cn" placeholder="Your full name" required>
-        <input id="ce" placeholder="Phone number or email" required>
-        <select id="ct">
-          <option>Prayer request</option>
-          <option>Ministry partnership &amp; subscription</option>
-          <option>Girls’ Dignity donation</option>
-          <option>Children’s home support</option>
-          <option>Theology school &amp; learning</option>
-          <option>Other inquiry</option>
-        </select>
-        <textarea id="cm" rows="4" placeholder="Write your message here..." required></textarea>
-        <button class="btn" type="submit">Send via WhatsApp</button>
-      </form>
-      <p style="margin-top:1.1rem;"><strong>Location:</strong> Nairobi, Kenya &nbsp;·&nbsp; <strong>Direct WhatsApp:</strong> <a href="https://wa.me/254705048844" target="_blank" rel="noopener noreferrer">+254 705 048 844</a></p>
-    </section>
-
-    <!-- INTERACTIVE COMMUNITY SUITE -->
-    <div id="emi-interactive-suite"></div>
-  </main>
-
-  <!-- POPUP MODAL -->
-  <div class="emi-popup-overlay" id="emi-action-modal" role="dialog" aria-modal="true">
-    <div class="emi-popup-box">
-      <div id="emi-modal-icon" style="font-size:2.1rem;margin-bottom:0.25rem;">💚</div>
-      <h3 id="emi-modal-title">Confirm Payment &amp; Proceed</h3>
-      <p id="emi-modal-subtitle" style="color:var(--emerald);font-weight:700;margin:0 0 0.5rem;"></p>
-      <div class="emi-popup-paydetails">
-        <div><strong>Lipa Na Unaitas Paybill:</strong> 544600 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('544600', this)">Copy</button></div>
-        <div><strong>Account Number:</strong> 965815 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('965815', this)">Copy</button></div>
-        <div><strong>M-Pesa Till Number:</strong> 3183707 <button type="button" class="emi-copy-btn" onclick="window.emiCopy('3183707', this)">Copy</button></div>
-        <div id="emi-modal-amount-row"><strong>Amount:</strong> <span id="emi-modal-amount"></span></div>
-      </div>
-      <ol class="emi-popup-steps" id="emi-modal-steps"></ol>
-      <a id="emi-modal-paystack" href="https://paystack.shop/pay/fpo5hr97vh" target="_blank" rel="noopener noreferrer" class="btn paystack" style="width:100%;margin:0 0 0.5rem;">Pay via Card / Apple Pay (Paystack)</a>
-      <a id="emi-modal-stripe" href="https://buy.stripe.com/YOUR-LINK" target="_blank" rel="noopener noreferrer" class="btn navy" style="width:100%;margin:0 0 0.5rem;">Global Card (Stripe · USD/GBP/EUR)</a>
-      <a id="emi-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn wa" style="width:100%;margin:0;">Proceed to WhatsApp</a>
-      <button type="button" class="btn o" style="width:100%;margin:0.65rem 0 0;color:var(--tx);" onclick="window.closeEmiModal()">Close</button>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="wa-directory">
-      <h3 style="color:#ffe08a;text-align:center;margin:0 0 0.9rem;font-family:'Playfair Display',Georgia```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-  <!-- Primary SEO -->
-  <title>Ecclessiah Ministries International | Empowering Communities &amp; Girls’ Dignity Outreach</title>
-  <meta name="description" content="Ecclessiah Ministries International is a Nairobi-based outreach organization transforming lives spiritually, financially and socially through the Word of God — John 10:10.">
-  <meta name="keywords" content="Ecclessiah Ministries International, Girls Dignity Outreach, reusable sanitary pads Kenya, Nairobi charity, children's homes Kenya, Kwale County outreach, Mtwapa Secondary School, donate Kenya">
-  <meta name="author" content="Ecclessiah Ministries International">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/">
-
-  <!-- Browser Tab Favicon & Link Previews (WhatsApp / Facebook / Twitter) -->
-  <link rel="icon" type="image/png" href="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png">
-  <link rel="apple-touch-icon" href="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Ecclessiah Ministries International">
-  <meta property="og:url" content="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/">
-  <meta property="og:title" content="Ecclessiah Ministries International | Faith, Dignity &amp; Empowerment">
-  <meta property="og:description" content="For Spiritual Growth, Financial Growth and Social and Relationship Balance — John 10:10. Supporting schoolgirls through the Girls’ Dignity Outreach and 20+ children's homes in Nairobi.">
-  <meta property="og:image" content="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png">
-  <meta property="og:image:secure_url" content="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Ecclessiah Ministries International Logo">
-  <meta property="og:locale" content="en_KE">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png">
-
-  <!-- Structured Data for Google Search (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Ecclessiah Ministries International",
-    "url": "https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/",
-    "logo": "https://kivoyaecclessiahministriesinternational.github.io/kivoya-ministries/Ecclessiah%20Ministries%20International%20Logo.png",
-    "description": "A Nairobi-based international ministry and community outreach organization leading the Girls’ Dignity Outreach, children's homes support, and digital skills training across Kenya.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Nairobi",
-      "addressCountry": "KE"
-    },
-    "areaServed": [
-      { "@type": "AdministrativeArea", "name": "Nairobi County" },
-      { "@type": "AdministrativeArea", "name": "Kwale County" },
-      { "@type": "AdministrativeArea", "name": "Mombasa County" }
-    ]
-  }
-  </script>
-
-  <!-- Google Fonts & Leaflet CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-  <style>
-    :root {
-      --bg: #faf7f0;
-      --bg-alt: #f2ede2;
-      --sf: #ffffff;
-      --tx: #141c2e;
-      --mu: #525d73;
-      --ac: #0b1e45;
-      --ac-mid: #16336e;
-      --ac2: #d49b27;
-      --ac2-light: #f6e7c1;
-      --emerald: #0f766e;
-      --bd: #e4dccb;
-      --ac-tx: #ffffff;
-      --shadow-sm: 0 4px 14px rgba(11, 30, 69, 0.05);
-      --shadow-md: 0 12px 30px rgba(11, 30, 69, 0.09);
-      --shadow-lg: 0 20px 45px rgba(7, 15, 36, 0.22);
-      color-scheme: light;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0b101b; --bg-alt: #111827; --sf: #161f33; --tx: #f1f4fa; --mu: #9ca7bd;
-        --ac: #8fb3f5; --ac-mid: #1e3a73; --ac2: #e6b445; --ac2-light: rgba(230, 180, 69, 0.16);
-        --emerald: #2dd4bf; --bd: #27334d; --ac-tx: #0b101b;
-        --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25); --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35); --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
-        color-scheme: dark;
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #0b101b; --bg-alt: #111827; --sf: #161f33; --tx: #f1f4fa; --mu: #9ca7bd;
-      --ac: #8fb3f5; --ac-mid: #1e3a73; --ac2: #e6b445; --ac2-light: rgba(230, 180, 69, 0.16);
-      --emerald: #2dd4bf; --bd: #27334d; --ac-tx: #0b101b;
-      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25); --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35); --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.5);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-
-    body {
-      margin: 0; background: var(--bg); color: var(--tx);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 17px; line-height: 1.72; position: relative; overflow-x: hidden;
-      padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    body::before {
-      content: ""; position: fixed; inset: 0;
-      background: url("Ecclessiah Ministries International Logo.png") center center / min(70vw, 620px) no-repeat;
-      opacity: 0.035; pointer-events: none; z-index: 0;
-    }
-
-    .goog-te-banner-frame.skiptranslate { display: none !important; }
-    body { top: 0px !important; }
-    #google_translate_element .goog-te-gadget-simple {
-      background: var(--bg-alt) !important;
-      border: 1px solid var(--bd) !important;
-      border-radius: 8px !important;
-      padding: 0.34rem 0.58rem !important;
-      font-size: 0.84rem !important;
-      font-family: 'Plus Jakarta Sans', sans-serif !important;
-      color: var(--tx) !important;
-    }
-    #google_translate_element .goog-te-gadget-simple span,
-    #google_translate_element .goog-te-gadget-simple a {
-      color: var(--tx) !important;
-      text-decoration: none !important;
-      font-weight: 700 !important;
-    }
-    #google_translate_element img { display: none !important; }
-
-    h1, h2 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.01em; }
-    h3, h4, nav, button, .btn, label { font-family: 'Plus Jakarta Sans', sans-serif; }
-    a { color: var(--ac); transition: color 0.2s ease; }
-
-    .top-ribbon {
-      background: linear-gradient(90deg, #07132c 0%, #102a5c 50%, #07132c 100%);
-      color: #f8e5b7; text-align: center; font-size: 0.86rem; font-weight: 600;
-      letter-spacing: 0.06em; padding: 0.52rem 1rem;
-      border-bottom: 1px solid rgba(212, 155, 39, 0.35); position: relative; z-index: 20;
-    }
-
-    header { position: sticky; top: 0; background: var(--sf); border-bottom: 2px solid var(--ac2); box-shadow: var(--shadow-sm); z-index: 15; }
-    .bar { max-width: 1320px; margin: auto; padding: 0.75rem 1.35rem; display: flex; gap: 0.9rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-    .logo { display: flex; align-items: center; gap: 0.85rem; font-weight: 800; font-size: 1.06rem; color: var(--ac); text-decoration: none; letter-spacing: 0.02em; }
-    .logo img { height: 54px; width: auto; border-radius: 9px; object-fit: contain; background: #07132c; padding: 3px; border: 1.5px solid var(--ac2); }
-    .logo small { display: block; font-weight: 700; color: var(--ac2); font-size: 0.72rem; letter-spacing: 0.12em; }
-    nav { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
-    nav a { padding: 0.48rem 0.72rem; border-radius: 8px; text-decoration: none; color: var(--tx); font-size: 0.9rem; font-weight: 600; transition: all 0.2s ease; }
-    nav a:hover { background: var(--ac2-light); color: var(--ac); }
-    nav a.on { background: var(--ac); color: var(--ac-tx); box-shadow: 0 3px 10px rgba(11, 30, 69, 0.2); }
-    .subscribe-nav-btn {
-      background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%) !important;
-      color: #140d00 !important;
-      font-weight: 800 !important;
-      padding: 0.5rem 0.95rem !important;
-      border-radius: 8px;
-      box-shadow: 0 3px 10px rgba(212, 155, 39, 0.35);
-    }
-    .subscribe-nav-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-    .theme-btn { background: var(--bg-alt); border: 1px solid var(--bd); color: var(--tx); border-radius: 8px; padding: 0.46rem 0.72rem; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-    .theme-btn:hover { border-color: var(--ac2); }
-
-    main { max-width: 1280px; margin: auto; padding: 2rem 1.35rem 4.5rem; position: relative; z-index: 1; }
-    .view { display: none; }
-    .view.on { display: block; animation: fadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .brand-spotlight {
-      background: radial-gradient(circle at top center, #183778 0%, #09152e 65%, #050b18 100%);
-      border: 2px solid var(--ac2); border-radius: 22px; padding: 2.6rem 1.75rem; margin-bottom: 1.9rem;
-      text-align: center; color: #ffffff; box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
-    }
-    .brand-spotlight .welcome-tag {
-      display: inline-block; background: rgba(212, 155, 39, 0.18); border: 1px solid var(--ac2);
-      color: #ffe08a; font-weight: 700; font-size: 0.82rem; text-transform: uppercase;
-      letter-spacing: 0.14em; padding: 0.4rem 1.15rem; border-radius: 999px; margin-bottom: 1.1rem;
-    }
-    .brand-spotlight img { max-width: 420px; width: 100%; height: auto; border-radius: 16px; border: 1.5px solid rgba(212, 155, 39, 0.55); margin: 0 auto 1.15rem; display: block; }
-    .brand-spotlight p { margin: 0 auto; max-width: 720px; color: #e2e8f0; font-size: 1.08rem; }
-
-    .hero {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(11, 30, 69, 0.93), rgba(7, 17, 41, 0.96)), url("Ecclessiah Ministries International Logo.png") center/cover no-repeat;
-      color: #ffffff; border-radius: 20px; padding: 3.4rem 2.35rem; margin-bottom: 2.2rem;
-      border: 1px solid rgba(212, 155, 39, 0.45); box-shadow: var(--shadow-md);
-    }
-    .hero-badge {
-      display: inline-block; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(212, 155, 39, 0.5);
-      color: #ffd97d; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
-      padding: 0.34rem 0.95rem; border-radius: 999px; margin-bottom: 0.95rem;
-    }
-    .hero h1 { margin: 0 0 0.95rem; font-size: clamp(2rem, 4.6vw, 3.15rem); line-height: 1.14; color: #ffffff; }
-    .hero p { max-width: 740px; color: #e5eaf5; font-size: 1.14rem; margin: 0 0 1.6rem; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%); color: #140d00;
-      padding: 0.78rem 1.4rem; border-radius: 11px; text-decoration: none; font-weight: 700;
-      border: 0; cursor: pointer; margin: 0.28rem 0.45rem 0.28rem 0; font-size: 0.98rem;
-      box-shadow: 0 4px 14px rgba(212, 155, 39, 0.28); transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 155, 39, 0.4); }
-    .btn.o { background: rgba(255, 255, 255, 0.08); border: 1.5px solid currentColor; color: inherit; box-shadow: none; }
-    .btn.navy { background: var(--ac); color: var(--ac-tx); box-shadow: 0 4px 14px rgba(11, 30, 69, 0.2); }
-    .btn.wa { background: #15803d; color: #ffffff; box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28); }
-    .btn.paystack { background: #00c3f7; color: #011b33; box-shadow: 0 4px 14px rgba(0, 195, 247, 0.3); }
-
-    h2 { color: var(--ac); margin: 2.25rem 0 1rem; border-bottom: 2px solid var(--bd); padding-bottom: 0.5rem; font-size: clamp(1.55rem, 3.1vw, 2.1rem); }
-    h3 { margin: 0.25rem 0 0.45rem; font-size: 1.24rem; color: var(--tx); }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.4rem; }
-    .card {
-      background: var(--sf); border: 1px solid var(--bd); border-top: 3px solid var(--ac2);
-      border-radius: 16px; padding: 1.45rem; box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease; display: flex; flex-direction: column;
-    }
-    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .card p { margin: 0.4rem 0; color: var(--mu); font-size: 1rem; }
-    .stat { font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-size: 2.5rem; line-height: 1.1; color: var(--ac2); margin-bottom: 0.4rem; }
-    .role { color: var(--ac2); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem; }
-
-    .ph {
-      width: 100%; aspect-ratio: 1; border-radius: 12px; background: var(--bg-alt);
-      border: 1.5px dashed var(--bd); display: flex; align-items: center; justify-content: center;
-      color: var(--mu); font-size: 0.88rem; font-weight: 600; text-align: center;
-      overflow: hidden; cursor: pointer; margin-bottom: 0.9rem;
-    }
-    .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
-    .card:hover .ph img { transform: scale(1.03); }
-
-    .bio { min-height: 3.5rem; outline: none; border-radius: 8px; padding: 0.4rem; font-size: 0.97rem; color: var(--mu); line-height: 1.65; }
-    .bio:focus { background: var(--bg-alt); box-shadow: inset 0 0 0 1px var(--ac2); }
-
-    .tier { margin: 2.2rem 0 0.85rem; font-weight: 800; font-size: 0.88rem; color: var(--ac); text-transform: uppercase; letter-spacing: 0.12em; display: flex; align-items: center; gap: 0.65rem; }
-    .tier::after { content: ""; flex: 1; height: 1px; background: var(--bd); }
-
-    .giving-card {
-      margin-top: 1.9rem; padding: 1.85rem; border: 2px solid var(--ac2); border-radius: 18px;
-      background: var(--sf); box-shadow: var(--shadow-md); display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.65rem; align-items: center;
-    }
-    .giving-badge { display: inline-block; background: rgba(15, 118, 110, 0.12); color: var(--emerald); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.85rem; border-radius: 999px; margin-bottom: 0.55rem; }
-    .pay-row { background: var(--bg-alt); border: 1px solid var(--bd); border-radius: 10px; padding: 0.85rem 1.1rem; margin: 0.6rem 0; font-size: 1rem; }
-    .giving-qr img { width: 100%; max-width: 360px; height: auto; border-radius: 12px; border: 1.5px solid var(--ac2); display: block; margin: auto; }
-
-    .emi-action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.45rem; margin: 1.65rem 0; }
-    .emi-action-card { background: var(--sf); border: 1px solid var(--bd); border-top: 4px solid var(--ac2); border-radius: 16px; padding: 1.45rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; }
-    .emi-action-img { width: 100%; height: 210px; object-fit: cover; border-radius: 12px; margin-bottom: 0.95rem; border: 1px solid var(--bd); }
-    .emi-partner-img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 0.95rem; border: 1.5px solid var(--ac2); display: block; }
-    .emi-price { font-size: 1.85rem; font-weight: 800; color: var(--ac); margin: 0.35rem 0 0.55rem; }
-    .emi-copy-btn { background: var(--bg-alt); color: var(--tx); border: 1px solid var(--bd); border-radius: 6px; padding: 3px 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: 6px; }
-
-    .emi-pdf-card {
-      background: linear-gradient(135deg, rgba(11, 30, 69, 0.04), rgba(212, 155, 39, 0.08));
-      border: 1.5px solid var(--ac2); border-radius: 16px; padding: 1.55rem; margin: 1.4rem 0;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem;
-    }
-
-    .emi-timeline { display: grid; gap: 1.35rem; margin: 1.35rem 0 2.1rem; }
-    .emi-story-card { background: var(--sf); border: 1px solid var(--bd); border-left: 5px solid var(--emerald); border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-sm); }
-    .emi-story-card.setback { border-left-color: #b45309; }
-    .emi-story-card.future { border-left-color: #1d4ed8; }
-    .emi-story-card h3 { margin: 0 0 0.5rem; color: var(--ac); font-family: 'Playfair Display', Georgia, serif; }
-    .emi-story-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; margin-top: 1.1rem; }
-    .emi-story-figure { margin: 0; background: var(--bg-alt); border: 1.5px solid var(--bd); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-    .emi-story-img-frame { width: 100%; height: 280px; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(11,30,69,0.03); }
-    .emi-story-figure img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
-    .emi-story-figure figcaption { padding: 0.72rem 0.9rem; font-size: 0.88rem; color: var(--mu); background: var(--sf); border-top: 1px solid var(--bd); line-height: 1.5; }
-
-    .emi-machine-img-wrap { background: #f8fafc; border-radius: 12px; border: 1px solid var(--bd); height: 230px; display: flex; align-items: center; justify-content: center; padding: 14px; margin-bottom: 0.95rem; overflow: hidden; }
-    .emi-machine-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-    .emi-popup-overlay { position: fixed; inset: 0; background: rgba(7, 15, 36, 0.72); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 9999; }
-    .emi-popup-overlay.open { display: flex; }
-    .emi-popup-box { background: var(--sf); color: var(--tx); border: 2px solid var(--ac2); border-radius: 18px; padding: 1.75rem; max-width: 500px; width: 100%; box-shadow: var(--shadow-lg); text-align: center; max-height: 92vh; overflow-y: auto; }
-    .emi-popup-paydetails { background: var(--bg-alt); border: 1px dashed var(--ac2); border-radius: 12px; padding: 0.9rem 1.1rem; margin: 0.85rem 0; text-align: left; font-size: 0.96rem; line-height: 1.7; }
-    .emi-popup-steps { text-align: left; font-size: 0.9rem; color: var(--mu); margin: 0 0 1.05rem; padding-left: 1.25rem; line-height: 1.6; }
-
-    form { display: grid; gap: 0.9rem; max-width: 600px; background: var(--sf); padding: 1.65rem; border-radius: 16px; border: 1px solid var(--bd); box-shadow: var(--shadow-sm); }
-    input, textarea, select { width: 100%; padding: 0.78rem 0.92rem; border: 1px solid var(--bd); border-radius: 10px; background: var(--bg); color: var(--tx); font: inherit; font-size: 0.98rem; }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ac2); box-shadow: 0 0 0 3px var(--ac2-light); }
-    .note { background: var(--sf); border-left: 4px solid var(--ac2); padding: 0.95rem 1.2rem; border-radius: 8px; font-size: 0.94rem; color: var(--mu); margin: 1.35rem 0; }
-
-    .emi-wrap { margin: 2.75rem 0 1.1rem; display: grid; gap: 1.65rem; }
-    .emi-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.4rem; }
-    .emi-box { background: var(--sf); color: var(--tx); border: 1px solid var(--bd); border-top: 3px solid var(--ac2); border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-sm); }
-    .emi-box h3 { margin: 0 0 0.45rem; color: var(--ac); font-size: 1.26rem; }
-    .emi-field { margin-bottom: 0.85rem; }
-    .emi-field label { display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.3rem; color: var(--mu); }
-    .emi-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.72rem 1.25rem; border: 0; border-radius: 10px; font-weight: 700; font-size: 0.96rem; cursor: pointer; text-decoration: none; background: linear-gradient(135deg, #e0a82e 0%, #c88d19 100%); color: #140d00; }
-    .emi-btn.navy { background: var(--ac); color: var(--ac-tx); }
-    .emi-btn.ghost { background: transparent; border: 1px solid var(--bd); color: var(--tx); }
-    .emi-btn.wa { background: #15803d; color: #ffffff; }
-    .emi-status { margin-top: 0.7rem; padding: 0.68rem 0.9rem; border-radius: 8px; font-size: 0.92rem; background: var(--bg-alt); color: var(--tx); }
-    .emi-member-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.9rem 1.1rem; border-radius: 10px; background: var(--bg-alt); border: 1px solid var(--bd); margin-bottom: 0.9rem; }
-    .emi-pay-highlight { background: var(--bg-alt); border: 1.5px solid var(--ac2); border-radius: 12px; padding: 1rem 1.1rem; margin: 0.8rem 0; }
-    .emi-reviews-list { display: grid; gap: 0.9rem; margin-top: 1.05rem; }
-    .emi-review-card { padding: 1rem 1.1rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--bd); }
-    .emi-review-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
+    .emi-review-meta { font-size: 0.82rem; color: var(--mu); display: flex; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.35rem; }
     .emi-stars { color: #d49b27; font-weight: 800; letter-spacing: 0.05em; }
     .emi-chat-log { height: 300px; overflow-y: auto; padding: 0.95rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--bd); display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 0.8rem; }
     .emi-msg { max-width: 86%; padding: 0.72rem 0.95rem; border-radius: 12px; font-size: 0.96rem; line-height: 1.55; }
@@ -1298,6 +679,12 @@
       stripeUrl: "https://buy.stripe.com/YOUR-LINK"
     };
 
+    var SUPABASE_CONFIG = {
+      ref: "inqhzohzfgwanuwvikgq",
+      url: "https://inqhzohzfgwanuwvikgq.supabase.co",
+      anonKey: "YOUR_SUPABASE_ANON_KEY"
+    };
+
     var STORAGE_KEYS = {
       theme: "emi_theme",
       member: "emi_github_member_v2",
@@ -1315,6 +702,18 @@
     function cleanText(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
     function buildWhatsAppUrl(m) { return "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(m); }
     function renderStars(n) { n = Math.max(1, Math.min(5, parseInt(n, 10) || 5)); return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); }
+
+    function isSupabaseReady() {
+      return Boolean(SUPABASE_CONFIG.anonKey && SUPABASE_CONFIG.anonKey !== "YOUR_SUPABASE_ANON_KEY");
+    }
+    function supabaseHeaders() {
+      return {
+        "apikey": SUPABASE_CONFIG.anonKey,
+        "Authorization": "Bearer " + SUPABASE_CONFIG.anonKey,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
+    }
 
     window.emiCopy = function (text, btn) {
       if (!navigator.clipboard) return;
@@ -1635,8 +1034,12 @@
     }).join("");
 
     var currentMember = loadJson(STORAGE_KEYS.member, null);
-    var publishedReviews = loadJson(STORAGE_KEYS.publishedReviews, null) || [{ id: "rev_1", author: "Grace Wanjiku", rating: 5, comment: "The teachings and outreach work have genuinely encouraged our family." }, { id: "rev_2", author: "David Mutua", rating: 5, comment: "Clear biblical guidance paired with practical community care." }];
+    var publishedReviews = loadJson(STORAGE_KEYS.publishedReviews, null) || [
+      { id: "rev_1", author: "Grace Wanjiku", category: "Girls’ Dignity Outreach", rating: 5, comment: "The teachings and outreach work have genuinely encouraged our family.", created_at: "2026-11-18" },
+      { id: "rev_2", author: "David Mutua", category: "Children’s Homes Support", rating: 5, comment: "Clear biblical guidance paired with practical community care.", created_at: "2026-12-04" }
+    ];
     var pendingReviews = loadJson(STORAGE_KEYS.pendingReviews, []);
+    var activeRatingFilter = "all";
     var chatMessages = loadJson(STORAGE_KEYS.chatHistory, null) || [{ sender: "bot", text: "Welcome! Ask about our 3 monthly subscription plans (Diamond KES 15,000/mo, Gold KES 10,000/mo, Silver KES 5,000/mo), KES 500 Girls' Dignity pads, or Paybill 544600 (Account 965815)." }];
 
     var BOT_KNOWLEDGE = [
@@ -1664,7 +1067,36 @@
         '<section class="emi-box"><h3>Member Sign In &amp; Registration</h3><div id="emi-member-status-slot"></div><form id="emi-signin-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;"><div class="emi-field"><label>Full Name</label><input id="emi-m-name" required></div><div class="emi-field"><label>Email or Phone</label><input id="emi-m-contact" required></div><div class="emi-field"><label>Membership / Subscription Plan</label><select id="emi-m-role"><option>Member</option><option>Executive Diamond Partner (KES 15,000/mo)</option><option>Gold Partner (KES 10,000/mo)</option><option>Silver Partner (KES 5,000/mo)</option><option>Ministry Partner (KES 1,000)</option><option>Volunteer</option></select></div><button type="submit" class="emi-btn navy">Sign In / Register</button></form><div class="emi-status" id="emi-m-cloud-status" style="display:none;"></div></section>' +
         '<section class="emi-box"><h3>Become a Partner — KES 1,000</h3><div class="emi-pay-highlight"><div><strong>Paybill:</strong> 544600 | <strong>Account:</strong> 965815</div><div><strong>Till:</strong> 3183707 | <strong>Sendwave/Remitly:</strong> +254 705 048 844</div></div><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;"><a class="btn paystack" style="flex:1;" href="' + CONFIG.paystackUrl + '" target="_blank" rel="noopener noreferrer">Paystack / Apple Pay</a><a class="btn navy" style="flex:1;" href="' + CONFIG.stripeUrl + '" target="_blank" rel="noopener noreferrer">Global Card (Stripe)</a></div><div class="emi-field"><label>Transaction Reference</label><input id="emi-p-ref" placeholder="M-Pesa / Sendwave code"></div><button type="button" class="emi-btn wa" id="emi-partner-wa-btn">Confirm KES 1,000 Partnership</button></section>' +
       '</div>' +
-      '<section class="emi-box"><h3>Public Reviews</h3><form id="emi-review-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;"><div class="emi-grid-2"><div class="emi-field"><label>Your Name</label><input id="emi-r-name" required></div><div class="emi-field"><label>Rating</label><select id="emi-r-rating"><option value="5">★★★★★ (5/5)</option><option value="4">★★★★☆ (4/5)</option><option value="3">★★★☆☆ (3/5)</option><option value="2">★★☆☆☆ (2/5)</option><option value="1">★☆☆☆☆ (1/5)</option></select></div></div><div class="emi-field"><label>Your Review</label><textarea id="emi-r-comment" rows="3" required></textarea></div><button type="submit" class="emi-btn">Post Public Review</button></form><div id="emi-review-feedback"></div><h4 style="margin:1.25rem 0 0.4rem;">Published Reviews</h4><div class="emi-reviews-list" id="emi-reviews-list"></div><h4 style="margin:1.25rem 0 0.4rem;">Pending Verification</h4><div class="emi-reviews-list" id="emi-pending-list"></div></section>' +
+      '<section class="emi-box">' +
+        '<h3>Public Reviews &amp; Ratings</h3>' +
+        '<div class="emi-rating-summary">' +
+          '<div><div class="emi-rating-score" id="emi-avg-rating">5.0 / 5</div><div class="emi-stars" id="emi-avg-stars">★★★★★</div></div>' +
+          '<div style="text-align:right;"><strong id="emi-review-count">2 Published Reviews</strong><div style="font-size:0.84rem;color:var(--mu);" id="emi-sync-badge">Local + Supabase sync ready</div></div>' +
+        '</div>' +
+        '<form id="emi-review-form" style="max-width:none;padding:0;background:transparent;border:0;box-shadow:none;">' +
+          '<div class="emi-grid-2">' +
+            '<div class="emi-field"><label>Your Name</label><input id="emi-r-name" placeholder="Full name" required></div>' +
+            '<div class="emi-field"><label>Rating</label><select id="emi-r-rating"><option value="5">★★★★★ (5/5 — Excellent)</option><option value="4">★★★★☆ (4/5 — Very Good)</option><option value="3">★★★☆☆ (3/5 — Fair)</option><option value="2">★★☆☆☆ (2/5 — Needs Work)</option><option value="1">★☆☆☆☆ (1/5 — Poor)</option></select></div>' +
+          '</div>' +
+          '<div class="emi-grid-2">' +
+            '<div class="emi-field"><label>Email or Phone (Optional, private)</label><input id="emi-r-contact" placeholder="email@example.com or +254..."></div>' +
+            '<div class="emi-field"><label>Ministry Area</label><select id="emi-r-category"><option>Girls’ Dignity Outreach</option><option>Children’s Homes Support</option><option>Partnership &amp; Subscriptions</option><option>Theology School &amp; Teachings</option><option>Sewing Machine Project</option></select></div>' +
+          '</div>' +
+          '<div class="emi-field"><label>Your Review</label><textarea id="emi-r-comment" rows="3" placeholder="Share your experience with Ecclessiah Ministries International..." required></textarea></div>' +
+          '<button type="submit" class="emi-btn">Submit Rating &amp; Review</button>' +
+        '</form>' +
+        '<div id="emi-review-feedback"></div>' +
+        '<h4 style="margin:1.25rem 0 0.45rem;">Published Reviews</h4>' +
+        '<div class="emi-filter-row" id="emi-review-filters">' +
+          '<button type="button" class="emi-filter-chip active" data-filter="all">All</button>' +
+          '<button type="button" class="emi-filter-chip" data-filter="5">5 ★</button>' +
+          '<button type="button" class="emi-filter-chip" data-filter="4">4 ★</button>' +
+          '<button type="button" class="emi-filter-chip" data-filter="3">3 ★</button>' +
+        '</div>' +
+        '<div class="emi-reviews-list" id="emi-reviews-list"></div>' +
+        '<h4 style="margin:1.25rem 0 0.4rem;">Pending Verification</h4>' +
+        '<div class="emi-reviews-list" id="emi-pending-list"></div>' +
+      '</section>' +
       '<section class="emi-box"><h3>Ministry AI Assistant &amp; Customer Care</h3><div class="emi-chat-log" id="emi-chat-log"></div><form class="emi-chat-row" id="emi-chat-form"><input id="emi-chat-input" placeholder="Ask about Diamond/Gold/Silver, pads, feeding, sewing machines..." required><button type="submit" class="emi-btn navy">Ask AI</button><button type="button" class="emi-btn wa" id="emi-forward-now-btn">Customer Care WhatsApp</button></form></section></div>';
 
     function renderMemberState() {
@@ -1680,20 +1112,135 @@
       var r = cleanText(document.getElementById("emi-p-ref").value);
       window.open(buildWhatsAppUrl("Hello EMI, confirming KES 1,000 partnership." + (r ? " | Ref: " + r : "")), "_blank", "noopener,noreferrer");
     };
+
     function renderReviews() {
-      document.getElementById("emi-reviews-list").innerHTML = publishedReviews.map(function (r) { return '<article class="emi-review-card"><div class="emi-review-head"><strong>' + escapeHTML(r.author) + '</strong><span class="emi-stars">' + renderStars(r.rating) + '</span></div><p style="margin:0.25rem 0;">' + escapeHTML(r.comment) + '</p></article>'; }).join("");
-      document.getElementById("emi-pending-list").innerHTML = pendingReviews.length ? pendingReviews.map(function (r) { return '<article class="emi-review-card" style="border-style:dashed;"><strong>Pending: ' + escapeHTML(r.author) + '</strong><p style="margin:0.25rem 0;">' + escapeHTML(r.comment) + '</p></article>'; }).join("") : '<div class="emi-status">No reviews awaiting verification.</div>';
+      var avgEl = document.getElementById("emi-avg-rating");
+      var avgStarsEl = document.getElementById("emi-avg-stars");
+      var countEl = document.getElementById("emi-review-count");
+      var syncEl = document.getElementById("emi-sync-badge");
+
+      var total = publishedReviews.length;
+      var sum = publishedReviews.reduce(function (acc, r) { return acc + (parseInt(r.rating, 10) || 5); }, 0);
+      var avg = total ? (sum / total) : 5;
+      if (avgEl) avgEl.textContent = avg.toFixed(1) + " / 5";
+      if (avgStarsEl) avgStarsEl.textContent = renderStars(Math.round(avg));
+      if (countEl) countEl.textContent = total + " Published Review" + (total === 1 ? "" : "s");
+      if (syncEl) syncEl.textContent = isSupabaseReady() ? "Connected to Supabase (" + SUPABASE_CONFIG.ref + ")" : "Local storage active (add Supabase anon key to sync)";
+
+      var filtered = activeRatingFilter === "all"
+        ? publishedReviews
+        : publishedReviews.filter(function (r) { return String(parseInt(r.rating, 10) || 5) === activeRatingFilter; });
+
+      document.getElementById("emi-reviews-list").innerHTML = filtered.length
+        ? filtered.map(function (r) {
+            var metaParts = [];
+            if (r.category) metaParts.push(escapeHTML(r.category));
+            if (r.created_at) metaParts.push(escapeHTML(String(r.created_at).slice(0, 10)));
+            return (
+              '<article class="emi-review-card">' +
+                '<div class="emi-review-head"><strong>' + escapeHTML(r.author) + '</strong><span class="emi-stars">' + renderStars(r.rating) + '</span></div>' +
+                (metaParts.length ? '<div class="emi-review-meta"><span>' + metaParts.join(" · ") + '</span></div>' : '') +
+                '<p style="margin:0.25rem 0;">' + escapeHTML(r.comment) + '</p>' +
+              '</article>'
+            );
+          }).join("")
+        : '<div class="emi-status">No published reviews match this rating filter yet.</div>';
+
+      document.getElementById("emi-pending-list").innerHTML = pendingReviews.length
+        ? pendingReviews.map(function (r) {
+            return (
+              '<article class="emi-review-card" style="border-style:dashed;">' +
+                '<div class="emi-review-head"><strong>Pending: ' + escapeHTML(r.author) + '</strong><span class="emi-stars">' + renderStars(r.rating) + '</span></div>' +
+                (r.category ? '<div class="emi-review-meta"><span>' + escapeHTML(r.category) + '</span></div>' : '') +
+                '<p style="margin:0.25rem 0;">' + escapeHTML(r.comment) + '</p>' +
+              '</article>'
+            );
+          }).join("")
+        : '<div class="emi-status">No reviews awaiting verification.</div>';
     }
-    document.getElementById("emi-review-form").onsubmit = function (e) {
-      e.preventDefault(); var en = { author: cleanText(document.getElementById("emi-r-name").value), rating: parseInt(document.getElementById("emi-r-rating").value, 10) || 5, comment: cleanText(document.getElementById("emi-r-comment").value) };
-      if (en.rating >= 4) { publishedReviews.unshift(en); saveJson(STORAGE_KEYS.publishedReviews, publishedReviews); document.getElementById("emi-review-feedback").innerHTML = '<div class="emi-status">Review published!</div>'; }
-      else { pendingReviews.unshift(en); saveJson(STORAGE_KEYS.pendingReviews, pendingReviews); document.getElementById("emi-review-feedback").innerHTML = '<div class="emi-status">Placed under verification.</div>'; }
-      document.getElementById("emi-r-comment").value = ""; renderReviews();
+
+    document.getElementById("emi-review-filters").addEventListener("click", function (e) {
+      var chip = e.target.closest("[data-filter]");
+      if (!chip) return;
+      activeRatingFilter = chip.getAttribute("data-filter");
+      document.querySelectorAll("#emi-review-filters .emi-filter-chip").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-filter") === activeRatingFilter);
+      });
+      renderReviews();
+    });
+
+    async function loadReviewsFromSupabase() {
+      if (!isSupabaseReady()) return;
+      try {
+        var res = await fetch(
+          SUPABASE_CONFIG.url + "/rest/v1/reviews?select=id,author,category,rating,comment,status,created_at&order=created_at.desc",
+          { headers: supabaseHeaders() }
+        );
+        if (!res.ok) return;
+        var rows = await res.json();
+        if (!Array.isArray(rows)) return;
+        publishedReviews = rows.filter(function (r) { return r.status !== "pending"; });
+        pendingReviews = rows.filter(function (r) { return r.status === "pending"; });
+        saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+        saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+        renderReviews();
+      } catch (e) {}
+    }
+
+    document.getElementById("emi-review-form").onsubmit = async function (e) {
+      e.preventDefault();
+      var author = cleanText(document.getElementById("emi-r-name").value);
+      var rating = Math.max(1, Math.min(5, parseInt(document.getElementById("emi-r-rating").value, 10) || 5));
+      var contact = cleanText(document.getElementById("emi-r-contact").value);
+      var category = document.getElementById("emi-r-category").value;
+      var comment = cleanText(document.getElementById("emi-r-comment").value);
+      if (!author || !comment) return;
+
+      var status = rating >= 4 ? "published" : "pending";
+      var entry = {
+        author: author,
+        contact: contact || null,
+        category: category,
+        rating: rating,
+        comment: comment,
+        status: status,
+        created_at: new Date().toISOString()
+      };
+      var fb = document.getElementById("emi-review-feedback");
+
+      if (isSupabaseReady()) {
+        try {
+          var res = await fetch(SUPABASE_CONFIG.url + "/rest/v1/reviews", {
+            method: "POST",
+            headers: supabaseHeaders(),
+            body: JSON.stringify(entry)
+          });
+          if (res.ok) {
+            await loadReviewsFromSupabase();
+            fb.innerHTML = '<div class="emi-status">' + (status === "published" ? "Review published to Supabase!" : "Submitted for verification in Supabase.") + '</div>';
+            document.getElementById("emi-r-comment").value = "";
+            return;
+          }
+        } catch (err) {}
+      }
+
+      if (status === "published") {
+        publishedReviews.unshift(entry);
+        saveJson(STORAGE_KEYS.publishedReviews, publishedReviews);
+        fb.innerHTML = '<div class="emi-status">Review published locally (add Supabase anon key to sync).</div>';
+      } else {
+        pendingReviews.unshift(entry);
+        saveJson(STORAGE_KEYS.pendingReviews, pendingReviews);
+        fb.innerHTML = '<div class="emi-status">Placed under verification locally.</div>';
+      }
+      document.getElementById("emi-r-comment").value = "";
+      renderReviews();
     };
+
     function renderChat() { var el = document.getElementById("emi-chat-log"); el.innerHTML = chatMessages.map(function (m) { return '<div class="emi-msg ' + (m.sender === "user" ? "user" : "bot") + '">' + escapeHTML(m.text).replace(/\n/g, "<br>") + '</div>'; }).join(""); el.scrollTop = el.scrollHeight; }
     document.getElementById("emi-chat-form").onsubmit = function (e) { e.preventDefault(); var i = document.getElementById("emi-chat-input"), q = cleanText(i.value); if (!q) return; chatMessages.push({ sender: "user", text: q }, { sender: "bot", text: getLocalBotReply(q).text }); saveJson(STORAGE_KEYS.chatHistory, chatMessages); renderChat(); i.value = ""; };
     document.getElementById("emi-forward-now-btn").onclick = function () { window.open(buildWhatsAppUrl(formatConversationForWhatsApp(chatMessages, currentMember)), "_blank", "noopener,noreferrer"); };
-    renderMemberState(); renderReviews(); renderChat();
+    renderMemberState(); renderReviews(); renderChat(); loadReviewsFromSupabase();
 
     var mapInit = false;
     function initMap() {
